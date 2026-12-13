@@ -292,3 +292,4 @@ body{padding-bottom:84px}
 .vpn__sep::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--ur-line-strong) 18%,var(--ur-line-strong) 82%,transparent)}
 .vpn__sep b{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--ur-accent);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 6px rgba(var(--ur-accent-rgb),.5))}
 @media (prefers-reduced-motion:reduce){.vpn__roll li{transition:none;animation:none}}
+.vpn ul.vpn__cards{padding-bottom:28px}
