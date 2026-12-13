@@ -1,5 +1,5 @@
 /* ==========================================================================
-   vanishing point : grille typographique v1.2.1
+   vanishing point : grille typographique v1.3.0
    ==========================================================================
 
    9 styles, 4 familles, minimum 12 px.
@@ -363,6 +363,49 @@
 :root .ur-subcard__name {
   font-weight: 400;
   letter-spacing: var(--vp-track-caps);
+}
+
+
+/* --------------------------------------------------------------------------
+   9c. Balises h1 à h4 écrites par les membres dans leurs messages
+   --------------------------------------------------------------------------
+   Le navigateur donnerait à un <h2> brut une taille hors grille (24 px).
+   On rattache chaque balise au style de même nom. */
+
+:root .ur-post__text h1,
+:root .postbody .content h1,
+:root .post .content h1 {
+  font: 400 var(--vp-h1-size)/var(--vp-lh-title) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0.5em 0;
+}
+
+:root .ur-post__text h2,
+:root .postbody .content h2,
+:root .post .content h2 {
+  font: 400 var(--vp-h2-size)/var(--vp-lh-title) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0.5em 0;
+}
+
+:root .ur-post__text h3,
+:root .postbody .content h3,
+:root .post .content h3 {
+  font: italic 400 var(--vp-h3-size)/var(--vp-lh-h3) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0.5em 0;
+}
+
+:root .ur-post__text h4,
+:root .postbody .content h4,
+:root .post .content h4 {
+  font: italic 400 var(--vp-h4-size)/var(--vp-lh-h4) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0.5em 0;
 }
 
 
