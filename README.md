@@ -41,7 +41,7 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 ## Publier une nouvelle version
 
 1. Modifier `typo.css`, commit, push.
-2. Créer une étiquette : `git tag v1.1.0 && git push --tags`.
-3. Changer `@v1.1.0` en `@v1.1.0` dans le lien du forum.
+2. Créer une étiquette : `git tag v1.2.0 && git push --tags`.
+3. Changer `@v1.1.0` en `@v1.2.0` dans le lien du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.
