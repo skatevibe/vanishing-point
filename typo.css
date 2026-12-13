@@ -1,5 +1,5 @@
 /* ==========================================================================
-   vanishing point : grille typographique v1.2.0
+   vanishing point : grille typographique v1.2.1
    ==========================================================================
 
    9 styles, 4 familles, minimum 12 px.
@@ -349,6 +349,18 @@
 
 :root .ur-hover__go {
   font-family: var(--ur-font-mono);
+  font-weight: 400;
+  letter-spacing: var(--vp-track-caps);
+}
+
+
+/* --------------------------------------------------------------------------
+   9b. Accueil : cartes de sous-forums (.ur-subcard)
+   --------------------------------------------------------------------------
+   Le titre de carte passe en meta-caps normal (il était en gras) ; la
+   description est déjà en p3. */
+
+:root .ur-subcard__name {
   font-weight: 400;
   letter-spacing: var(--vp-track-caps);
 }
