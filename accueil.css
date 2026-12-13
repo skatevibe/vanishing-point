@@ -273,4 +273,4 @@ body{padding-bottom:84px}
 .ur-light .vph-bg{opacity:.35;mix-blend-mode:multiply}
 @media (max-width:860px){.vph{min-height:0}.vph-main{grid-template-columns:1fr;padding-right:clamp(20px,5vw,64px)}.vph-vline{display:none}.vph-side{position:static;opacity:1;animation:none}.vph-tip{right:auto;left:0;top:calc(100% + 8px);border-right:1px solid var(--line);border-radius:10px}}
 @media (prefers-reduced-motion:reduce){.vph *,.vph *::before,.vph *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition:none !important}.vph-sub,.vph-eyebrow span{opacity:1 !important;transform:none !important}.vph h1 .vph-l{opacity:1;filter:none;transform:none}}
-.vpn--b{margin-top:14px}
+.vpn--b{width:100%;margin:14px 0 0}
