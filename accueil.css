@@ -143,7 +143,7 @@
 .vpn__leg li{display:flex;align-items:center;gap:10px;padding:3px 0;font:400 13px/1.2 var(--ur-font-sans);color:var(--ur-text)}
 .vpn__leg li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ur-accent);opacity:var(--o);flex:none}
 .vpn__leg span{margin-left:auto;font:500 11px/1 var(--ur-font-mono);letter-spacing:.1em;color:var(--ur-muted)}
-.vpn__ev{max-height:176px}
+.vpn__ev{max-height:128px}
 .vpn__ev li{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--ur-line)}
 .vpn__ev li:first-child{border-top:0;padding-top:0}
 .vpn__ev .dt{flex:none;width:46px;text-align:center}
