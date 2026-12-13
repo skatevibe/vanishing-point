@@ -33,7 +33,7 @@ Hors grille : Remon Demon, uniquement pour le grand titre de l'accueil (`.ur-her
 En première ligne du CSS principal (Affichage > Images et Couleurs > CSS principal) :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.0.1/typo.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.1.0/typo.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -42,6 +42,6 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 
 1. Modifier `typo.css`, commit, push.
 2. Créer une étiquette : `git tag v1.1.0 && git push --tags`.
-3. Changer `@v1.0.1` en `@v1.1.0` dans le lien du forum.
+3. Changer `@v1.1.0` en `@v1.1.0` dans le lien du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.

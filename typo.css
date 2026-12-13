@@ -1,5 +1,5 @@
 /* ==========================================================================
-   vanishing point : grille typographique v1.0.1
+   vanishing point : grille typographique v1.1.0
    ==========================================================================
 
    9 styles, 4 familles, minimum 12 px.
@@ -206,4 +206,114 @@
 :root .ur-pc__lasttopic,
 :root .ur-topbar__nav a {
   line-height: 1.6;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Boutons, onglets et actions
+   --------------------------------------------------------------------------
+   meta-caps, avec le gras en variante : ce sont des contrôles, le gras les
+   distingue des étiquettes statiques. Ils étaient en Manrope gras. */
+
+:root .ur-topicbar__actions a,
+:root .ur-btn,
+:root a.ur-btn,
+:root .ur-tab,
+:root .ur-actions a,
+:root .ur-actions span[onclick],
+:root .ur-actions span {
+  font-family: var(--ur-font-mono);
+  letter-spacing: 0.12em;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Accueil : onglets de catégories, sous-forums, compteur, pied de page
+   -------------------------------------------------------------------------- */
+
+/* Onglets "1. Règles & personnages" : numéro en meta, titre sans gras. */
+:root .ur-cattab span {
+  letter-spacing: 0.04em;
+}
+
+:root .ur-cattab b {
+  font-weight: 400;
+}
+
+/* Liens de sous-forums : meta-caps normal (étaient en gras). */
+:root .ur-forum__sub a {
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+/* Chiffre "en ligne" : h4 (italique 20 px) au lieu de capitales. */
+:root .ur-live b {
+  font: italic 400 20px/1.3 var(--ur-font-serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* "Haut de page" : meta-caps. Le sélecteur avec #page-footer est nécessaire,
+   le thème en utilise un équivalent. */
+:root #page-footer a.ur-foot__up {
+  font-family: var(--ur-font-mono);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+:root #page-footer .ur-foot__up span {
+  font: 400 12px/1 var(--ur-font-mono);
+}
+
+/* Crédits Forumactif et compteur de mots : pas de gras. */
+:root .ur-protect strong,
+:root .ur-protect a,
+:root .word-count strong,
+:root .ur-label strong {
+  font-weight: 400;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Sujet : posts, dates, cartes de survol
+   -------------------------------------------------------------------------- */
+
+/* Nom d'auteur : pas de gras sur une police serif. */
+:root .ur-post__name strong {
+  font-weight: 400;
+}
+
+/* Bloc date : "13" en p1, "déc" en meta-caps, "aujourd'hui 13:09" en meta. */
+:root .ur-date__tile b {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+:root .ur-date__tile small {
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+:root .ur-date__meta b,
+:root .ur-date__meta span {
+  letter-spacing: 0.04em;
+}
+
+/* Carte de survol d'un profil : h3 pour le nom, meta et meta-caps pour le reste. */
+:root .ur-hover__n {
+  font-style: italic;
+}
+
+:root .ur-hover__k {
+  letter-spacing: 0.12em;
+}
+
+:root .ur-hover__m {
+  letter-spacing: 0.04em;
+}
+
+:root .ur-hover__go {
+  font-family: var(--ur-font-mono);
+  font-weight: 400;
+  letter-spacing: 0.12em;
 }
