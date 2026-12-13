@@ -319,3 +319,6 @@ body{padding-bottom:84px}
 .vpn__sep::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:14px;transform:translate(-50%,-50%);background:none}
 @media (max-width:700px){.vpn__census{grid-template-columns:1fr;justify-items:center}}
 @media (prefers-reduced-motion:reduce){.vpn__roll li,.vpn__donut,.vpn__chip::before{transition:none;animation:none}}
+.vpn__rules-w,.vpn__ev,.vpn__census{height:176px}
+.vpn__rules-w,.vpn__ev{max-height:none}
+.vpn__census{align-content:center}
