@@ -1,5 +1,5 @@
 /* ==========================================================================
-   vanishing point : grille typographique v1.1.0
+   vanishing point : grille typographique v1.2.0
    ==========================================================================
 
    9 styles, 4 familles, minimum 12 px.
@@ -36,6 +36,41 @@
   --ur-font-display: "Instrument Serif", Georgia, serif;
 }
 
+/* --------------------------------------------------------------------------
+   1b. Variables de la grille (--vp-*)
+   --------------------------------------------------------------------------
+   Source unique des valeurs de la grille. Toutes les règles de ce fichier
+   les utilisent. Pour changer une taille, modifier la variable ici et nulle
+   part ailleurs. */
+
+:root {
+  /* Familles */
+  --vp-serif: "Instrument Serif", Georgia, serif;
+  --vp-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --vp-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Tailles : 7 valeurs, minimum 12 px */
+  --vp-h1-size: clamp(36px, 5vw, 56px);
+  --vp-h2-size: 40px;
+  --vp-h3-size: 28px;
+  --vp-h4-size: 20px;
+  --vp-p1-size: 16px;
+  --vp-p2-size: 14px;
+  --vp-p3-size: 12px;
+  --vp-meta-size: 12px;
+
+  /* Interlignes */
+  --vp-lh-title: 1.05;
+  --vp-lh-h3: 1.1;
+  --vp-lh-h4: 1.3;
+  --vp-lh-meta: 1.5;
+  --vp-lh-body: 1.6;
+
+  /* Interlettrage */
+  --vp-track-meta: 0.04em;
+  --vp-track-caps: 0.12em;
+}
+
 
 /* --------------------------------------------------------------------------
    2. Logo : seul usage de Remon Demon
@@ -55,8 +90,8 @@
 :root .ur-title,
 :root .ur-page-title,
 :root .ur-profile__name {
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.05;
+  font-size: var(--vp-h1-size);
+  line-height: var(--vp-lh-title);
 }
 
 /* h2 : 40 px en MAJUSCULES.
@@ -64,9 +99,9 @@
    Les titres du gabarit d'accueil (.ur-irp__title, .ur-pc__name) sont
    traités en section 6. */
 :root .ur-online__title {
-  font-size: 40px;
+  font-size: var(--vp-h2-size);
   font-style: normal;
-  line-height: 1.05;
+  line-height: var(--vp-lh-title);
   text-transform: uppercase;
 }
 
@@ -82,13 +117,13 @@
 /* h4 : 20 px en italique.
    Marque de pied de page, taglines, messages de liste vide. */
 :root #page-footer .ur-foot__name {
-  font: italic 400 20px/1.3 var(--ur-font-serif);
+  font: italic 400 var(--vp-h4-size)/var(--vp-lh-h4) var(--vp-serif);
 }
 
 :root .ur-foot__tagline,
 :root .ur-people__empty {
-  font-size: 20px;
-  line-height: 1.3;
+  font-size: var(--vp-h4-size);
+  line-height: var(--vp-lh-h4);
 }
 
 
@@ -106,7 +141,7 @@
 :root .postbody .content,
 :root .post .content,
 :root textarea {
-  line-height: 1.6;
+  line-height: var(--vp-lh-body);
 }
 
 /* Titres de sujets : ce sont des phrases, donc Manrope gras (p2)
@@ -157,14 +192,14 @@
 :root .ur-forum__kicker,
 :root .ur-annexes__label,
 :root .ur-forum__sub a {
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
 
 /* Onglets et titres de catégories : 12 px (étaient en 14 px mono). */
 :root .ur-cattab,
 :root .ur-cat__title,
 :root .ur-cat__title a {
-  font-size: 12px;
+  font-size: var(--vp-meta-size);
 }
 
 
@@ -177,23 +212,23 @@
 /* h2 : territoires et cartes de lieux. */
 :root .ur-irp__title,
 :root .ur-pc__name {
-  font-size: 40px;
+  font-size: var(--vp-h2-size);
   letter-spacing: 0;
-  line-height: 1.05;
+  line-height: var(--vp-lh-title);
 }
 
 /* meta : 12 px, interlettrage 0,04 em. */
 :root .ur-irp__kicker,
 :root .ur-pc__lastmeta,
 :root .ur-pc__stat {
-  font: 400 12px/1.5 var(--ur-font-mono);
-  letter-spacing: 0.04em;
+  font: 400 var(--vp-meta-size)/var(--vp-lh-meta) var(--vp-mono);
+  letter-spacing: var(--vp-track-meta);
 }
 
 /* meta-caps : "Dernier sujet" sur les cartes. */
 :root .ur-pc__kicker {
-  font: 400 12px/1.5 var(--ur-font-mono);
-  letter-spacing: 0.12em;
+  font: 400 var(--vp-meta-size)/var(--vp-lh-meta) var(--vp-mono);
+  letter-spacing: var(--vp-track-caps);
 }
 
 /* Lien "Haut de page" du pied. */
@@ -205,7 +240,7 @@
 /* p2 : dernier sujet d'une carte et liens du menu du haut. */
 :root .ur-pc__lasttopic,
 :root .ur-topbar__nav a {
-  line-height: 1.6;
+  line-height: var(--vp-lh-body);
 }
 
 
@@ -223,7 +258,7 @@
 :root .ur-actions span[onclick],
 :root .ur-actions span {
   font-family: var(--ur-font-mono);
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
 
 
@@ -233,7 +268,7 @@
 
 /* Onglets "1. Règles & personnages" : numéro en meta, titre sans gras. */
 :root .ur-cattab span {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--vp-track-meta);
 }
 
 :root .ur-cattab b {
@@ -243,12 +278,12 @@
 /* Liens de sous-forums : meta-caps normal (étaient en gras). */
 :root .ur-forum__sub a {
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
 
 /* Chiffre "en ligne" : h4 (italique 20 px) au lieu de capitales. */
 :root .ur-live b {
-  font: italic 400 20px/1.3 var(--ur-font-serif);
+  font: italic 400 var(--vp-h4-size)/var(--vp-lh-h4) var(--vp-serif);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -258,7 +293,7 @@
 :root #page-footer a.ur-foot__up {
   font-family: var(--ur-font-mono);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
 
 :root #page-footer .ur-foot__up span {
@@ -291,12 +326,12 @@
 
 :root .ur-date__tile small {
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
 
 :root .ur-date__meta b,
 :root .ur-date__meta span {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--vp-track-meta);
 }
 
 /* Carte de survol d'un profil : h3 pour le nom, meta et meta-caps pour le reste. */
@@ -305,15 +340,75 @@
 }
 
 :root .ur-hover__k {
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
 
 :root .ur-hover__m {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--vp-track-meta);
 }
 
 :root .ur-hover__go {
   font-family: var(--ur-font-mono);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--vp-track-caps);
 }
+
+
+/* --------------------------------------------------------------------------
+   10. Classes utilitaires (.vp-*)
+   --------------------------------------------------------------------------
+   Pour appliquer un style de la grille à un élément précis : gabarits,
+   fiches en HTML, BBCodes personnalisés. Elles ne règlent que la
+   typographie ; la couleur reste celle du contexte. */
+
+:root .vp-h1 {
+  font: 400 var(--vp-h1-size)/var(--vp-lh-title) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root .vp-h2 {
+  font: 400 var(--vp-h2-size)/var(--vp-lh-title) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+:root .vp-h3 {
+  font: italic 400 var(--vp-h3-size)/var(--vp-lh-h3) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root .vp-h4 {
+  font: italic 400 var(--vp-h4-size)/var(--vp-lh-h4) var(--vp-serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root .vp-p1 {
+  font: 400 var(--vp-p1-size)/var(--vp-lh-body) var(--vp-sans);
+}
+
+:root .vp-p2 {
+  font: 400 var(--vp-p2-size)/var(--vp-lh-body) var(--vp-sans);
+}
+
+:root .vp-p3 {
+  font: 400 var(--vp-p3-size)/var(--vp-lh-body) var(--vp-sans);
+}
+
+:root .vp-meta {
+  font: 400 var(--vp-meta-size)/var(--vp-lh-meta) var(--vp-mono);
+  letter-spacing: var(--vp-track-meta);
+  text-transform: none;
+}
+
+:root .vp-meta-caps {
+  font: 400 var(--vp-meta-size)/var(--vp-lh-meta) var(--vp-mono);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+}
+
+/* Variantes autorisées : gras (p2, p3, contrôles), italique (p2). */
+:root .vp-strong { font-weight: 700; }
+:root .vp-em { font-style: italic; }

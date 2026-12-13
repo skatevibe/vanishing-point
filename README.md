@@ -28,12 +28,40 @@ Hors grille : Remon Demon, uniquement pour le grand titre de l'accueil (`.ur-her
 6. Pas de gras sur les polices serif.
 7. Interlettrage : 0, 0,04 em ou 0,12 em. Interligne : 1,05, 1,5 ou 1,6.
 
+## Variables et classes
+
+Les valeurs de la grille sont des variables CSS (`--vp-*`), définies une seule fois dans `typo.css` :
+
+| Variable | Valeur | |
+|---|---|---|
+| `--vp-h1-size` | 56 px (fluide dès 36) | titre de page |
+| `--vp-h2-size` | 40 px | lieux, territoires |
+| `--vp-h3-size` | 28 px | noms mis en avant |
+| `--vp-h4-size` | 20 px | marque, taglines |
+| `--vp-p1-size` / `p2` / `p3` | 16 / 14 / 12 px | texte |
+| `--vp-meta-size` | 12 px | métadonnées |
+| `--vp-track-meta` / `--vp-track-caps` | 0,04 / 0,12 em | interlettrage |
+| `--vp-lh-title` / `h3` / `h4` / `meta` / `body` | 1,05 / 1,1 / 1,3 / 1,5 / 1,6 | interlignes |
+
+Pour changer une taille, modifier la variable et nulle part ailleurs.
+
+Des classes utilitaires appliquent un style entier : `.vp-h1`, `.vp-h2`, `.vp-h3`, `.vp-h4`, `.vp-p1`, `.vp-p2`, `.vp-p3`, `.vp-meta`, `.vp-meta-caps`, avec `.vp-strong` et `.vp-em` comme variantes. Elles ne règlent que la typographie, la couleur reste celle du contexte.
+
+```html
+<span class="vp-h2">La lisière</span>
+<span class="vp-meta-caps">Dernier sujet</span>
+```
+
+## Pour les membres
+
+Les membres n'écrivent pas de CSS : le HTML et les classes sont filtrés dans les messages. Ils accèdent à la grille par des BBCodes personnalisés créés par le staff (Administration > Modules > BBCodes), qui produisent un `<span class="vp-…">`.
+
 ## Brancher sur le forum
 
 En première ligne du CSS principal (Affichage > Images et Couleurs > CSS principal) :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.1.0/typo.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.2.0/typo.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -41,7 +69,7 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 ## Publier une nouvelle version
 
 1. Modifier `typo.css`, commit, push.
-2. Créer une étiquette : `git tag v1.2.0 && git push --tags`.
-3. Changer `@v1.1.0` en `@v1.2.0` dans le lien du forum.
+2. Créer une étiquette : `git tag v1.3.0 && git push --tags`.
+3. Changer `@v1.2.0` en `@v1.3.0` dans le lien du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.
