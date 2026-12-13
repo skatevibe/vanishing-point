@@ -68,6 +68,16 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
 
+## Header et panneau de ville (accueil.css)
+
+`accueil.css` contient le CSS du header de l'accueil (`.vph*`) et du panneau de ville (`.vpn*`), qui ne tenait plus dans le modèle overall_header. Il est chargé par un `<link>` placé dans ce modèle, à l'endroit où se trouvait le bloc `<style>` :
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.4.0/accueil.css">
+```
+
+Les textes du panneau (actualités, restrictions, quartiers, événements, disparitions, rumeurs, image) restent dans le script du modèle, section « MODIFIER ICI ».
+
 ## Publier une nouvelle version
 
 1. Modifier `typo.css`, commit, push.
