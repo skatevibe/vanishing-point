@@ -1,0 +1,199 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  MODÈLE DE FICHE : MODE D'EMPLOI                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+ 1. Collez TOUT ce code dans votre message (en mode source / HTML).
+ 2. Ne touchez qu'au TEXTE entre les balises. Exemple :
+        <b>Champ</b>   devient   <b>21 ans, née le 4 mars</b>
+    Les balises (< >) et les class="..." ne se modifient pas.
+ 3. Les repères « À REMPLIR » (dans les commentaires) disent quoi écrire.
+ 4. Pour AJOUTER une ligne : copiez une ligne complète (de <div> à </div>,
+    ou de <li> à </li>) et collez-la juste en dessous.
+    Pour SUPPRIMER une ligne : effacez-la en entier.
+ 5. Ces commentaires sont invisibles dans le message : inutile de les supprimer.
+ 6. Ne laissez jamais une balise ouverte sans sa fermeture (<div> ... </div>).
+
+ COULEUR : elle suit automatiquement le groupe du membre. Pour la forcer,
+ remplacez la première ligne par :
+        <div class="vpf" style="--vpf-grp: 176, 94, 88">
+ (trois nombres : rouge, vert, bleu)
+
+ IMAGES : mettez simplement l'adresse de l'image entre src=" et ".
+-->
+
+<div class="vpf">
+
+
+  <!-- ═══════════ 1. EN-TÊTE ═══════════
+       À REMPLIR :
+       - le GIF / l'image large : l'adresse dans src="..."
+       - le prénom et le nom (en lettres normales : la 1re lettre du prénom se met
+         toute seule en lettre ornée)
+       - la citation (sans guillemets)
+       - Faceclaim et Groupe
+       ATTENTION : la ligne <div class="vpf-ban"> reste sur UNE seule ligne. -->
+  <div class="vpf-head">
+
+    <div class="vpf-ban"><img src="ADRESSE-DU-GIF" alt=""><span class="vpf-tint"></span><span class="vpf-sp"></span><span class="vpf-sp"></span></div>
+
+    <div class="vpf-id">
+      <div class="vpf-logo">
+        <!-- À REMPLIR : prénom, puis nom de famille -->
+        <div class="vpf-l1"><span class="vpf-nom">Prénom</span></div>
+        <div class="vpf-nom vpf-l2">Nom</div>
+      </div>
+
+      <!-- À REMPLIR : citation (peut être longue) -->
+      <p class="vpf-cite">Votre citation</p>
+
+      <!-- À REMPLIR : les deux valeurs (laissez les intitulés « Faceclaim » et « Groupe ») -->
+      <div class="vpf-bar">
+        <div><span>Faceclaim</span><b>Champ</b></div>
+        <div><span>Groupe</span><b>Champ</b></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="vpf-sep"><span></span></div>
+
+
+  <!-- ═══════════ 2. LES 6 INFOS COURTES ═══════════
+       À REMPLIR : la valeur dans <b>…</b>. Vous pouvez aussi changer l'intitulé
+       dans <span>…</span> (ex. « Âge · naissance » devient « Âge »). -->
+  <div class="vpf-infos">
+    <div><span>Âge · naissance</span><b>Champ</b></div>
+    <div><span>En ville depuis</span><b>Champ</b></div>
+    <div><span>Lieu de résidence</span><b>Champ</b></div>
+    <div><span>Situation</span><b>Champ</b></div>
+    <div><span>Occupation</span><b>Champ</b></div>
+    <div><span>Pronoms</span><b>Champ</b></div>
+  </div>
+
+
+  <!-- ═══════════ 3. CARTE D'IDENTITÉ + AVATAR ═══════════
+       À gauche : les champs libres (la liste défile toute seule si elle est longue).
+       À droite : l'avatar.
+       À REMPLIR :
+       - chaque ligne : <span>Intitulé</span> puis le texte dans <div>…</div>
+       - pour ajouter un champ, copiez une ligne <div class="vpf-c">…</div>
+       - l'avatar : l'adresse dans src="..." (image de format portrait de préférence)
+       - la citation affichée au survol de l'avatar (<em>…</em>) -->
+  <div class="vpf-corps">
+
+    <div class="vpf-champs"><div class="vpf-scroll">
+      <p class="vpf-t"><span class="vpf-tl"><i>C</i>arte d'identité</span></p>
+      <div class="vpf-lst">
+        <div class="vpf-c"><span>Intitulé</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div></div>
+        <div class="vpf-c"><span>Intitulé</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div></div>
+        <div class="vpf-c"><span>Intitulé</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div></div>
+        <div class="vpf-c"><span>Intitulé</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div></div>
+        <div class="vpf-c"><span>Intitulé</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div></div>
+        <div class="vpf-c"><span>Intitulé</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div></div>
+      </div>
+    </div></div>
+
+    <div class="vpf-sep vpf-sep--v"><span></span></div>
+
+    <div class="vpf-av"><div class="vpf-in">
+      <img src="ADRESSE-DE-L-AVATAR" alt="">
+      <span class="vpf-hov"><em>Votre citation</em></span>
+    </div></div>
+
+  </div>
+
+
+  <!-- ═══════════ 4. ONGLETS : Chronologie · Anecdotes · Vie à Heavenfell · Compétences ═══════════
+       Il y a 4 onglets (les 4 <label>) et 4 blocs (les 4 <div class="vpf-box">),
+       DANS LE MÊME ORDRE : le 1er onglet ouvre le 1er bloc, etc.
+       Vous pouvez renommer un onglet (texte après <input …>) et le titre de son bloc.
+       Les 2 petits carrés à droite des onglets : un emplacement pour une image chacun.
+       Pour y mettre une image : <span><img src="ADRESSE" alt=""></span> -->
+  <div class="vpf-recit vpf-recit--onglets">
+
+    <aside class="vpf-nav">
+      <p class="vpf-tabs">
+        <label class="vpf-tab"><input type="radio" name="vpf-onglet" checked>Chronologie</label>
+        <label class="vpf-tab"><input type="radio" name="vpf-onglet">Anecdotes</label>
+        <label class="vpf-tab"><input type="radio" name="vpf-onglet">Vie à Heavenfell</label>
+        <label class="vpf-tab"><input type="radio" name="vpf-onglet">Compétences</label>
+      </p>
+      <div class="vpf-ico"><span></span><span></span></div>
+    </aside>
+
+    <!-- ── Bloc 1 : CHRONOLOGIE ──
+         À REMPLIR : une ligne <li> par événement : la date, le titre, le texte.
+         La DERNIÈRE ligne = le présent (sa date est mise en valeur). -->
+    <div class="vpf-box">
+      <p class="vpf-t"><span class="vpf-tl"><i>C</i>hronologie</span></p>
+      <ul class="vpf-frise">
+        <li><span>Date</span><b class="vpf-st">Intitulé</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li>
+        <li><span>Date</span><b class="vpf-st">Intitulé</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li>
+        <li><span>Date</span><b class="vpf-st">Intitulé</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li>
+        <li><span>Date</span><b class="vpf-st">Intitulé</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></li>
+      </ul>
+    </div>
+
+    <!-- ── Bloc 2 : ANECDOTES ──
+         À REMPLIR : un titre et un texte par anecdote. -->
+    <div class="vpf-box">
+      <p class="vpf-t"><span class="vpf-tl"><i>A</i>necdotes</span></p>
+      <div class="vpf-anec">
+        <div><b class="vpf-st">Titre</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></div>
+        <div><b class="vpf-st">Titre</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></div>
+        <div><b class="vpf-st">Titre</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></div>
+      </div>
+    </div>
+
+    <!-- ── Bloc 3 : VIE À HEAVENFELL ──
+         À REMPLIR : la question dans <b>…</b>, votre réponse dans <p>…</p>. -->
+    <div class="vpf-box">
+      <p class="vpf-t"><span class="vpf-tl"><i>V</i>ie à Heavenfell</span></p>
+      <div class="vpf-anec">
+        <div><b class="vpf-st">Question</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></div>
+        <div><b class="vpf-st">Question</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></div>
+        <div><b class="vpf-st">Question</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></div>
+      </div>
+    </div>
+
+    <!-- ── Bloc 4 : COMPÉTENCES ──
+         Chaque ligne est un curseur entre deux pôles.
+         À REMPLIR : le pôle de gauche, le pôle de droite (ex. « Discret » / « Expansif »),
+         et la position du point : --p:30% = plutôt à gauche, 50% = au milieu, 80% = plutôt à droite. -->
+    <div class="vpf-box">
+      <p class="vpf-t"><span class="vpf-tl"><i>C</i>ompétences</span></p>
+      <div class="vpf-curs">
+        <div><b>Intitulé</b><b>Intitulé</b><i style="--p:30%"></i></div>
+        <div><b>Intitulé</b><b>Intitulé</b><i style="--p:55%"></i></div>
+        <div><b>Intitulé</b><b>Intitulé</b><i style="--p:72%"></i></div>
+        <div><b>Intitulé</b><b>Intitulé</b><i style="--p:40%"></i></div>
+        <div><b>Intitulé</b><b>Intitulé</b><i style="--p:62%"></i></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="vpf-sep"><span></span></div>
+
+
+  <!-- ═══════════ 5. HRP (hors RP) ═══════════
+       À REMPLIR : pseudo, pronoms, crédits (valeur dans <b>…</b>),
+       puis le grand bloc « Petit plus » : écrivez-y ce que vous voulez.
+       Le petit carré à droite du titre : un emplacement pour une image
+       (<span><img src="ADRESSE" alt=""></span>). -->
+  <div class="vpf-hrp">
+    <div class="vpf-hrp-top">
+      <p class="vpf-t"><span class="vpf-tl"><i>H</i>RP</span></p>
+      <div class="vpf-ico"><span></span></div>
+    </div>
+    <div class="vpf-infos">
+      <div><span>Pseudo</span><b>Champ</b></div>
+      <div><span>Pronoms</span><b>Champ</b></div>
+      <div><span>Crédits</span><b>Champ</b></div>
+    </div>
+    <div class="vpf-plus"><span>Petit plus</span><div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Écrivez ici tout ce que vous voulez.</div></div>
+  </div>
+
+
+</div>

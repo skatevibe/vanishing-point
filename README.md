@@ -63,7 +63,8 @@ Les membres n'écrivent pas de CSS : le HTML et les classes sont filtrés dans l
 En première ligne du CSS principal (Affichage > Images et Couleurs > CSS principal) :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.10.0/typo.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.12.0/typo.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.12.0/fiche.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -78,10 +79,16 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 
 Les textes du panneau (actualités, restrictions, quartiers, événements, disparitions, rumeurs, image) restent dans le script du modèle, section « MODIFIER ICI ».
 
+## Fiche de personnage (fiche.css)
+
+`fiche.css` met en forme la fiche postée dans un sujet (préfixe `.vpf-*`). Il se charge après `typo.css` (voir l'import ci-dessus) et suit la largeur du message, pas celle de l'écran. La couleur suit le groupe de l'auteur.
+
+`modele-fiche.html` est le HTML à coller dans le message : un mode d'emploi en commentaire en tête, et des repères « À REMPLIR » par section. Il demande le réglage « HTML non protégé » du forum.
+
 ## Publier une nouvelle version
 
-1. Modifier `typo.css`, commit, push.
-2. Créer une étiquette : `git tag v1.11.0 && git push --tags`.
-3. Changer `@v1.10.0` en `@v1.11.0` dans le lien du forum.
+1. Modifier le CSS, commit, push.
+2. Créer une étiquette : `git tag v1.12.0 && git push --tags`.
+3. Changer le numéro de version dans les liens du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.

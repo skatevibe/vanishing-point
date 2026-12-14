@@ -1,0 +1,972 @@
+/* ==========================================================================
+   vanishing point — fiche de personnage (fiche.css)
+   --------------------------------------------------------------------------
+   Mise en page de la fiche, à coller dans un message de sujet.
+   Le HTML correspondant est dans modele-fiche.html.
+
+   - Toutes les classes commencent par .vpf (v-p-f = "vanishing point fiche").
+   - Les textes reprennent la grille de typo.css (variables --vp-*) :
+     ce fichier doit donc être chargé APRÈS typo.css.
+   - Les couleurs viennent du thème (--ur-*), avec une valeur de secours.
+   - COULEUR DE GROUPE : la fiche prend automatiquement la couleur du groupe
+     de l'auteur du message (voir section 0). Pour forcer une autre couleur :
+     <div class="vpf" style="--vpf-grp: 176, 94, 88">  (valeurs R, V, B)
+   - La fiche s'adapte à la largeur DU MESSAGE (container query), pas à
+     celle de l'écran : elle fonctionne dans la zone de texte d'un sujet.
+   - Tout est préfixé par :root pour passer devant les styles du thème.
+   ========================================================================== */
+
+/* Seule police ajoutée : l'initiale en script du logotype du nom */
+@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");
+
+
+/* ==========================================================================
+   0. Conteneur, variables locales et couleur de groupe
+   ========================================================================== */
+
+:root .vpf {
+  --vpf-bg:        var(--ur-surface, #172222);
+  --vpf-bg-deep:   var(--ur-bg, #0b1313);
+  --vpf-line:      var(--ur-line, rgba(206, 182, 174, .18));
+  --vpf-line-soft: var(--ur-line-soft, rgba(206, 182, 174, .10));
+  --vpf-text:      var(--ur-text, #ece6e2);
+  --vpf-muted:     var(--ur-muted, #b6b2af);
+  --vpf-well:      var(--ur-well, rgba(11, 19, 19, .55));
+  --vpf-line-strong: var(--ur-line-strong, rgba(206, 182, 174, .32));
+  --vpf-radius:    var(--ur-radius, 16px);
+  /* étoile à 4 branches (celle du thème si elle existe) */
+  --vpf-spark:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --vpf-star:      var(--ur-star, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 0c.8 6.6 4.5 10.4 12 12-7.5 1.6-11.2 5.4-12 12-.8-6.6-4.5-10.4-12-12C7.5 10.4 11.2 6.6 12 0z'/></svg>"));
+  --vpf-gap:       16px;
+
+  /* Couleur de groupe (triplet R, V, B) : par défaut l'accent du thème */
+  --vpf-grp:       var(--ur-accent-rgb, 206, 182, 174);
+  --vpf-accent:    rgb(var(--vpf-grp));
+
+  container-type: inline-size;
+  container-name: vpf;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--vpf-gap);
+  color: var(--vpf-text);
+  font-family: var(--vp-sans, "Geist", sans-serif);
+  font-size: var(--vp-p2-size, 14px);
+  line-height: var(--vp-lh-body, 1.6);
+  text-align: left;
+
+  /* Grand conteneur de toute la fiche : dégradés aux couleurs du groupe
+     (lueur en haut à gauche, en bas à droite, et un fondu vertical) */
+  position: relative;
+  padding: 20px;
+  /* bordure en dégradé : le trait s'éteint en diagonale (haut gauche -> bas droite) */
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 55% at 0% 0%, rgba(var(--vpf-grp), .17), transparent 62%) padding-box,
+    radial-gradient(110% 50% at 100% 100%, rgba(var(--vpf-grp), .12), transparent 60%) padding-box,
+    linear-gradient(180deg, rgba(var(--vpf-grp), .05), rgba(var(--vpf-grp), .015) 45%, rgba(var(--vpf-grp), .06)) padding-box,
+    linear-gradient(var(--vpf-bg-deep), var(--vpf-bg-deep)) padding-box,
+    linear-gradient(135deg, rgba(var(--vpf-grp), .6), rgba(var(--vpf-grp), .12) 45%, rgba(var(--vpf-grp), .38)) border-box;
+  box-shadow: 0 6px 24px rgba(var(--vpf-grp), .07);
+}
+
+/* La fiche reprend la couleur du groupe de l'auteur du message
+   (même couleurs que les noms dans les sujets). */
+:root .ur-post:has(.ur-post__name .group-2) .vpf { --vpf-grp: 178, 197, 155; } /* They are watching */
+:root .ur-post:has(.ur-post__name .group-3) .vpf { --vpf-grp: 176, 94, 88; }   /* Fear is the mind killer */
+:root .ur-post:has(.ur-post__name .group-4) .vpf { --vpf-grp: 127, 156, 195; } /* We know the truth of evil */
+:root .ur-post:has(.ur-post__name .group-5) .vpf { --vpf-grp: 170, 151, 181; } /* Gnawed to the bone */
+
+:root .vpf *,
+:root .vpf *::before,
+:root .vpf *::after { box-sizing: border-box; }
+
+:root .vpf p,
+:root .vpf ul { margin: 0; padding: 0; }
+
+/* Forumactif transforme chaque retour à la ligne du HTML en <br> :
+   dans les blocs de mise en page, ces <br> deviendraient des cases vides.
+   On les masque partout, sauf dans les textes où un retour à la ligne est voulu. */
+:root .vpf br { display: none; }
+:root .vpf-c > div br,
+:root .vpf-frise p br,
+:root .vpf-anec p br { display: inline; }
+
+/* Les blocs (cartes) partagent le même fond et le même liseré */
+:root .vpf-champs,
+:root .vpf-box,
+:root .vpf-hrp {
+  border: 1px solid var(--vpf-line);
+  border-radius: var(--vpf-radius);
+  background:
+    linear-gradient(180deg, rgba(var(--vpf-grp), .07), transparent 120px),
+    var(--vpf-bg);
+}
+
+/* Les contenus (lignes de la carte d'identité, chrono, anecdotes, questions, compétences)
+   sont posés dans un bloc intérieur plus foncé, sans changer la couleur du bloc qui les contient. */
+:root .vpf-lst,
+:root .vpf-anec,
+:root .vpf-frise {
+  padding: 0 18px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 12px;
+  background: rgba(11, 19, 19, .6);
+}
+
+
+/* ==========================================================================
+   1. Étiquettes et titres (grille typo)
+   ========================================================================== */
+
+/* Étiquette de champ = style "meta-caps" */
+:root .vpf-infos > div > span,
+:root .vpf-c > span,
+:root .vpf-tag {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  line-height: var(--vp-lh-meta, 1.5);
+  font-weight: 400;
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+}
+
+/* Titre de section : capitales Instrument Serif avec une initiale en script */
+:root .vpf-t {
+  display: grid;
+  row-gap: 10px;
+  margin: 0;
+  font-weight: 400;
+  color: var(--vpf-text);
+}
+/* l'initiale en script dépasse en haut : on garde de la place pour qu'elle ne soit pas coupée */
+:root .vpf-tl {
+  padding-top: 10px;
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+:root .vpf-tl i {
+  font-family: "Pinyon Script", cursive;
+  font-style: normal;
+  font-size: 1.75em;
+  line-height: .6;
+  text-transform: none;
+  margin-right: -.04em;
+  text-shadow: 0 0 22px rgba(var(--vpf-grp), .55);
+}
+
+/* Petit titre (anecdote, événement) = style "h4" */
+:root .vpf-st {
+  margin: 0;
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--vp-h4-size, 20px);
+  line-height: var(--vp-lh-h4, 1.3);
+  color: var(--vpf-text);
+}
+
+
+/* ==========================================================================
+   2. Header : photo pleine hauteur à gauche, nom + citation + barre à droite
+   --------------------------------------------------------------------------
+   À gauche, l'image (le gif) à bord franc, avec un cadre fin décalé aux
+   couleurs du groupe. À droite : surnom en haut, nom en grand, citation,
+   puis une barre en bas avec deux champs séparés par un trait vertical.
+   ========================================================================== */
+
+:root .vpf-head {
+  display: grid;
+  grid-template-columns: minmax(150px, 40%) 1fr;
+  gap: 28px;
+  align-items: stretch;
+  padding-top: 10px;
+  border-top: 1px solid var(--vpf-line-strong);
+}
+
+/* Double cadre du portrait des profils : deux contours arrondis décalés (l'un discret,
+   l'autre à la couleur du groupe, avec un fond sombre) ; l'image s'y place avec 15px
+   en haut et à gauche, 8px en bas et à droite. */
+:root .vpf-ban::before,
+:root .vpf-av::before {
+  content: "";
+  position: absolute;
+  inset: 0 7px 7px 0;
+  z-index: 0;
+  border: 1px solid var(--vpf-line);
+  border-radius: 18px;
+  pointer-events: none;
+}
+:root .vpf-ban::after,
+:root .vpf-av::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 0 7px;
+  z-index: 1;
+  border: 1px solid rgba(var(--vpf-grp), .9);
+  border-radius: 18px;
+  background: rgba(11, 19, 19, .86);
+  pointer-events: none;
+}
+
+/* L'image (le gif) : double cadre du profil, sur toute la hauteur du header,
+   avec un dégradé de la couleur du groupe par-dessus */
+:root .vpf-ban {
+  position: relative;
+  min-height: 190px;
+  padding: 15px 8px 8px 15px;
+}
+:root .vpf-ban img,
+:root .vpf-ban .vpf-tint {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: block;
+  width: calc(100% - 23px);
+  height: calc(100% - 23px);
+  border-radius: 10px;
+}
+:root .vpf-ban img { object-fit: cover; }
+/* dégradé : le rouge du groupe reste dans les coins (haut gauche, bas droite), portée courte */
+:root .vpf-ban .vpf-tint {
+  z-index: 3;
+  background:
+    radial-gradient(circle at 0 0, rgba(var(--vpf-grp), .62), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(var(--vpf-grp), .62), transparent 42%);
+  pointer-events: none;
+}
+/* étincelles aux coins du cadre : celles du portrait des profils de sujet (haut droite, bas gauche) */
+:root .vpf-ban .vpf-sp {
+  position: absolute;
+  z-index: 5;
+  width: 40px;
+  height: 65px;
+  background: rgba(var(--vpf-grp), .9);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 3px rgba(var(--vpf-grp), .35));
+  pointer-events: none;
+}
+/* 1re étincelle en haut à droite, 2e en bas à gauche (sélecteur « frère suivant » : insensible aux retours à la ligne du forum) */
+:root .vpf-ban .vpf-sp { top: 16px; right: -8px; }
+:root .vpf-ban .vpf-sp ~ .vpf-sp { top: auto; right: auto; bottom: 9px; left: -1px; }
+
+/* Le côté droit */
+:root .vpf-id { display: grid; align-content: start; gap: 10px; min-width: 0; }
+
+/* Logotype : exception à la grille, comme Remon Demon pour le logo du forum.
+   Initiale en script + capitales Instrument Serif, sur deux lignes
+   (prénom, puis nom de famille décalé). */
+:root .vpf-logo { display: grid; line-height: 1; white-space: nowrap; min-width: 0; padding-top: 18px; }
+:root .vpf-l1 { display: flex; align-items: baseline; }
+:root .vpf-ini {
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(68px, 15cqi, 104px);
+  line-height: .8;
+  margin-right: -.1em;
+  color: var(--vpf-accent);
+  text-shadow: 0 0 30px rgba(var(--vpf-grp), .55);
+}
+:root .vpf-nom {
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-size: clamp(38px, 9cqi, 60px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--vpf-accent);
+}
+/* Prénom écrit d'un bloc (<span class="vpf-nom">Prénom</span>) : la 1re lettre passe toute seule en script */
+:root .vpf-l1 > .vpf-nom:only-of-type::first-letter {
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.75em;
+  line-height: .8;
+  margin-right: -.1em;
+  color: var(--vpf-accent);
+  text-shadow: 0 0 30px rgba(var(--vpf-grp), .55);
+}
+:root .vpf-l2 { margin: -.04em 0 0 clamp(34px, 8cqi, 56px); }
+
+/* Citation = style « h4 » de la grille (peut être plus longue) */
+:root .vpf-cite {
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-style: italic;
+  font-size: var(--vp-h4-size, 20px);
+  line-height: var(--vp-lh-h4, 1.25);
+  color: var(--vpf-text);
+}
+
+/* Barre du bas : deux champs séparés par un trait vertical */
+:root .vpf-bar {
+  align-self: end;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: auto;
+  border-top: 1px solid var(--vpf-line-strong);
+}
+:root .vpf-id { grid-template-rows: auto auto 1fr; }
+:root .vpf-bar > div { display: grid; gap: 2px; padding: 12px 0 0; min-width: 0; }
+:root .vpf-bar > div + div { padding-left: 16px; border-left: 1px solid var(--vpf-line); }
+:root .vpf-bar > div > span {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  line-height: var(--vp-lh-meta, 1.5);
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-accent);
+}
+:root .vpf-bar > div > b { font-size: var(--vp-p2-size, 14px); line-height: var(--vp-lh-body, 1.6); font-weight: 400; }
+
+/* Séparateur du thème : filet, étoile, filet (comme sous le nom dans les sujets) */
+:root .vpf-sep { display: flex; align-items: center; gap: 14px; }
+:root .vpf-sep::before,
+:root .vpf-sep::after { content: ""; flex: 1; height: 1px; background: var(--vpf-line); }
+:root .vpf-sep--v { flex-direction: column; align-self: stretch; gap: 12px; }
+:root .vpf-sep--v::before,
+:root .vpf-sep--v::after { width: 1px; height: auto; background: var(--vpf-line-strong); }
+:root .vpf-sep span {
+  width: 11px;
+  height: 11px;
+  background: var(--vpf-accent);
+  -webkit-mask: var(--vpf-star) center / contain no-repeat;
+  mask: var(--vpf-star) center / contain no-repeat;
+}
+
+
+/* ==========================================================================
+   3. Ligne d'infos : des petits encadrés, comme les champs des profils de sujet
+   ========================================================================== */
+
+/* un seul container, 3 champs par ligne, séparés par des filets fins */
+:root .vpf-infos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--vpf-line);
+  border-radius: 12px;
+  background: var(--vpf-well);
+  overflow: hidden;
+}
+:root .vpf-infos > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+:root .vpf-infos > div:nth-of-type(3n+2),
+:root .vpf-infos > div:nth-of-type(3n) { border-left: 1px solid var(--vpf-line); }
+:root .vpf-infos > div:nth-of-type(n+4) { border-top: 1px solid var(--vpf-line); }
+:root .vpf-infos > div > span { color: var(--vpf-accent); }
+:root .vpf-infos > div > b {
+  font-size: var(--vp-p2-size, 14px);
+  line-height: var(--vp-lh-body, 1.6);
+  font-weight: 400;
+}
+
+
+/* ==========================================================================
+   4. Avatar (taille naturelle) + champs libres (défilent si besoin)
+   --------------------------------------------------------------------------
+   La hauteur du bloc = la hauteur de l'avatar, affiché en entier, sans coupe.
+   Les champs prennent cette même hauteur et défilent s'ils sont plus longs.
+   ========================================================================== */
+
+:root .vpf-corps {
+  display: grid;
+  /* champs à gauche, séparation verticale avec l'étoile, avatar à droite */
+  grid-template-columns: 1fr auto minmax(170px, 38%);
+  gap: 18px;
+  padding: 0;
+}
+
+/* Le cadre « portrait » des profils : marge, liseré, fond sombre, étincelle en haut */
+:root .vpf-av {
+  position: relative;
+  align-self: start;
+  padding: 15px 8px 8px 15px;
+}
+:root .vpf-av > .vpf-in { position: relative; z-index: 2; }
+/* l'intérieur du cadre : l'image, rognée aux coins arrondis, avec le survol */
+:root .vpf-in {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(170deg, #5d7f7b, #2e3b39 65%, #1d2726);
+  min-height: 200px;
+}
+:root .vpf-in img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1s cubic-bezier(.16, 1, .3, 1), filter .6s;
+}
+
+/* Survol (même idée que l'avatar des sujets) : l'image zoome et s'assombrit un peu,
+   un voile flou aux couleurs du groupe laisse apparaître un petit texte */
+:root .vpf-hov {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  gap: 2px;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(var(--vpf-grp), .8), rgba(var(--vpf-grp), .2) 55%, transparent);
+  backdrop-filter: blur(0);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s, transform .6s cubic-bezier(.16, 1, .3, 1), backdrop-filter .45s;
+  pointer-events: none;
+}
+:root .vpf-hov i {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-style: normal;
+  font-size: var(--vp-meta-size, 12px);
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .8);
+}
+:root .vpf-hov b {
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--vp-h4-size, 20px);
+  line-height: var(--vp-lh-h4, 1.3);
+  color: #fff;
+}
+:root .vpf-in:hover img { transform: scale(1.07); filter: brightness(.88) saturate(1.08); }
+/* au survol : une citation (sans guillemets) en petit titre h4, par-dessus le voile */
+:root .vpf-hov i,
+:root .vpf-hov b { display: none; }
+:root .vpf-hov em {
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-style: italic;
+  font-size: var(--vp-h4-size, 20px);
+  line-height: var(--vp-lh-h4, 1.3);
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(11, 19, 19, .55);
+}
+:root .vpf-in:hover .vpf-hov { opacity: 1; transform: none; backdrop-filter: blur(6px) saturate(1.2); }
+
+/* Survol décoratif de l'avatar : un reflet qui balaie l'image, deux étoiles qui apparaissent dans les coins,
+   et le cadre qui s'illumine aux couleurs du groupe */
+:root .vpf-in::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  z-index: 3;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .22), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+:root .vpf-in:hover::before { left: 130%; transition: left 1.1s cubic-bezier(.16, 1, .3, 1); }
+:root .vpf-hov::before,
+:root .vpf-hov::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 42px;
+  background: rgba(255, 255, 255, .92);
+  filter: drop-shadow(0 0 6px rgba(var(--vpf-grp), .9));
+  -webkit-mask: var(--vpf-spark) center / 100% 100% no-repeat;
+  mask: var(--vpf-spark) center / 100% 100% no-repeat;
+  opacity: 0;
+  transform: scale(.2) rotate(-90deg);
+  transition: opacity .4s, transform .7s cubic-bezier(.16, 1, .3, 1);
+}
+:root .vpf-hov::before { top: 12px; right: 12px; }
+:root .vpf-hov::after { top: 54px; right: 28px; width: 16px; height: 26px; transition-delay: .12s; }
+:root .vpf-in:hover .vpf-hov::before,
+:root .vpf-in:hover .vpf-hov::after { opacity: 1; transform: scale(1) rotate(0); }
+:root .vpf-av::after { transition: box-shadow .5s, border-color .5s; }
+:root .vpf-av:hover::after { box-shadow: 0 0 22px rgba(var(--vpf-grp), .45), inset 0 0 18px rgba(var(--vpf-grp), .18); }
+@media (prefers-reduced-motion: reduce) {
+  :root .vpf-in:hover::before { transition: none; }
+  :root .vpf-hov::before, :root .vpf-hov::after { transition: opacity .2s; transform: none; }
+}
+
+/* Les champs : la zone prend la hauteur de l'avatar et défile si besoin */
+:root .vpf-champs { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+
+:root .vpf-scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px 16px;
+  overflow: hidden;
+}
+/* le titre reste en haut ; seul le bloc foncé défile, avec sa barre à l'intérieur */
+:root .vpf-scroll > .vpf-t { flex: none; }
+:root .vpf-scroll > .vpf-lst {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  /* le thème impose scrollbar-color partout, ce qui désactive la barre personnalisée de Chrome : on le remet à auto */
+  scrollbar-color: auto;
+  scrollbar-width: auto;
+}
+/* Firefox seulement : Chrome/Edge/Safari ignoreraient sinon la barre personnalisée ci-dessous */
+@supports not selector(::-webkit-scrollbar) {
+  :root .vpf-scroll > .vpf-lst { scrollbar-width: thin; scrollbar-color: rgba(var(--vpf-grp), .6) transparent; }
+}
+/* la barre ne colle pas au bord du bloc : piste décalée, curseur détaché des côtés (Chrome/Edge/Safari) */
+:root .vpf-scroll > .vpf-lst::-webkit-scrollbar { width: 18px; }
+:root .vpf-scroll > .vpf-lst::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+:root .vpf-scroll > .vpf-lst::-webkit-scrollbar-track { margin: 14px 0; background: transparent; }
+:root .vpf-scroll > .vpf-lst::-webkit-scrollbar-thumb {
+  border: 7px solid transparent;
+  border-radius: 999px;
+  background: rgba(var(--vpf-grp), .6) padding-box;
+}
+:root .vpf-scroll > .vpf-t { margin-bottom: 4px; }
+
+/* Un champ = un encadré : intitulé (mono) puis valeur, comme le bloc « En jeu » des sujets */
+:root .vpf-c {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 12px;
+  background: var(--vpf-well);
+}
+:root .vpf-c > span { color: var(--vpf-muted); }
+:root .vpf-c > div {
+  font-size: var(--vp-p2-size, 14px);
+  line-height: var(--vp-lh-body, 1.6);
+  overflow-wrap: anywhere;
+}
+/* Le champ principal : encadré teinté aux couleurs du groupe */
+/* Dans la carte d'identité : un seul bloc, les champs sont des lignes séparées par des filets */
+/* rangée de champs de la carte d'identité, dans son bloc foncé */
+:root .vpf-lst { display: grid; }
+:root .vpf-lst > .vpf-c:first-of-type { border-top: 0; }
+:root .vpf-champs .vpf-c {
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--vpf-line);
+  border-radius: 0;
+  background: none;
+}
+/* .vpf-c--box : champ mis en avant, mêmes couleurs que les autres (le groupe ne le teinte plus) */
+:root .vpf-c--box { }
+
+
+/* ==========================================================================
+   5. Chronologie + anecdotes
+   ========================================================================== */
+
+:root .vpf-recit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vpf-gap); align-items: start; }
+
+:root .vpf-box { display: grid; gap: 18px; min-width: 0; padding: 22px 24px 26px; }
+
+/* --- Chronologie : dates en petit mono (capitales) à gauche, intitulé et texte à droite --- */
+:root .vpf-frise { list-style: none; display: grid; gap: 0; }
+/* le thème remet à zéro le padding des listes dans les messages : sélecteur renforcé */
+:root .vpf ul.vpf-frise { padding: 0 18px; margin: 0; }
+:root .vpf-frise li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  row-gap: 2px;
+  margin: 0;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--vpf-line);
+  transition: background .25s;
+}
+:root .vpf-frise li:first-of-type { border-top: 0; }
+:root .vpf-frise li > span {
+  grid-row: 1 / 3;
+  align-self: start;
+  padding-top: 5px;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  line-height: var(--vp-lh-meta, 1.5);
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-accent);
+  overflow-wrap: anywhere;
+}
+/* la dernière date (le présent) passe en couleur de texte */
+:root .vpf-frise li:last-of-type > span { color: var(--vpf-text); }
+:root .vpf-frise li > b { grid-column: 2; }
+:root .vpf-frise li > p { grid-column: 2; color: var(--vpf-muted); }
+
+/* --- Anecdotes : petites cartes teintées aux couleurs du groupe --- */
+/* Anecdotes : un seul bloc, les anecdotes sont des lignes séparées par des filets */
+:root .vpf-anec { display: grid; gap: 0; }
+:root .vpf-anec > div {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--vpf-line);
+}
+:root .vpf-anec > div:first-of-type { border-top: 0; }
+
+/* --- Onglets Chronologie / Anecdotes (classe vpf-recit--onglets) -----------
+   Une rangée au-dessus du bloc : les onglets dans une boîte arrondie (comme IRP / HRP des
+   profils de sujet), et à droite, hors de la boîte, des emplacements d'icônes-images. */
+:root .vpf-nav { display: none; }
+
+:root .vpf-recit--onglets { grid-template-columns: 1fr; gap: 14px; }
+:root .vpf-recit--onglets .vpf-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* les onglets prennent toute la largeur libre, jusqu'aux icônes */
+:root .vpf-recit .vpf-nav .vpf-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 14px;
+  background: var(--vpf-well);
+}
+/* Entrées et animation repris du menu de l'édition du profil (#tabs) :
+   fond et couleur en 0,22 s, décalage du texte au survol, barre d'accent qui se déploie. */
+:root .vpf-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: transparent;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  font-weight: 700;
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+  cursor: pointer;
+  transition: background .22s, color .22s;
+}
+:root .vpf-tab::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--vpf-accent);
+  transform: scaleX(0);
+  transform-origin: center center;
+  transition: transform .22s;
+}
+:root .vpf-tab:hover,
+:root .vpf-tab:focus-within { background: rgba(var(--vpf-grp), .1); color: var(--vpf-text); }
+:root .vpf-tab:hover::before,
+:root .vpf-tab:focus-within::before,
+:root .vpf-tab:has(input:checked)::before { transform: scaleX(1); }
+:root .vpf-tab:has(input:checked) { background: rgba(var(--vpf-grp), .14); color: var(--vpf-text); }
+:root .vpf-tab input { position: absolute; opacity: 0; pointer-events: none; }
+
+/* Emplacements d'icônes-images : 2 petites vignettes dans la rangée des onglets, à droite, hors de la boîte.
+   Chaque emplacement accepte une <img> ; vide, il affiche une étoile discrète. */
+:root .vpf-ico { display: flex; gap: 8px; margin-left: auto; }
+:root .vpf-ico > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--vpf-line);
+  border-radius: 10px;
+  background: var(--vpf-bg-deep, rgba(11, 19, 19, .6));
+  transition: border-color .25s;
+}
+:root .vpf-ico > span:hover { border-color: rgba(var(--vpf-grp), .6); }
+:root .vpf-ico > span img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root .vpf-ico > span:empty::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--vpf-muted);
+  opacity: .5;
+  -webkit-mask: var(--vpf-star) center / contain no-repeat;
+  mask: var(--vpf-star) center / contain no-repeat;
+}
+/* Un seul bloc visible, selon l'onglet coché (le 1er par défaut) */
+:root .vpf-recit--onglets > .vpf-box { display: none; }
+:root .vpf-recit--onglets > .vpf-box:nth-of-type(1) { display: grid; }
+:root .vpf-recit--onglets:has(.vpf-tab:nth-of-type(2) input:checked) > .vpf-box:nth-of-type(1),
+:root .vpf-recit--onglets:has(.vpf-tab:nth-of-type(3) input:checked) > .vpf-box:nth-of-type(1),
+:root .vpf-recit--onglets:has(.vpf-tab:nth-of-type(4) input:checked) > .vpf-box:nth-of-type(1) { display: none; }
+:root .vpf-recit--onglets:has(.vpf-tab:nth-of-type(2) input:checked) > .vpf-box:nth-of-type(2) { display: grid; }
+:root .vpf-recit--onglets:has(.vpf-tab:nth-of-type(3) input:checked) > .vpf-box:nth-of-type(3) { display: grid; }
+:root .vpf-recit--onglets:has(.vpf-tab:nth-of-type(4) input:checked) > .vpf-box:nth-of-type(4) { display: grid; }
+
+/* Compétences : curseurs entre deux pôles (libellé à gauche, libellé à droite, point placé avec --p en %) */
+:root .vpf-curs { display: grid; gap: 0; padding: 4px 18px; border: 1px solid var(--vpf-line); border-radius: 12px; background: rgba(11, 19, 19, .6); }
+:root .vpf-curs > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 12px;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--vpf-line);
+}
+:root .vpf-curs > div:first-of-type { border-top: 0; }
+:root .vpf-curs b {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  font-weight: 400;
+  line-height: var(--vp-lh-meta, 1.5);
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+}
+:root .vpf-curs b:nth-of-type(2) { text-align: right; }
+/* la ligne et son point */
+:root .vpf-curs i {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--vpf-line-strong);
+}
+:root .vpf-curs i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--p, 50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--vpf-accent);
+  box-shadow: 0 0 0 4px rgba(var(--vpf-grp), .18), 0 0 14px rgba(var(--vpf-grp), .5);
+  transform: translate(-50%, -50%);
+}
+
+
+/* ==========================================================================
+   6. HRP (hors RP)
+   ========================================================================== */
+
+/* Même carte que les autres blocs ; trois champs courts (comme la rangée d'infos) puis un grand bloc libre */
+:root .vpf-hrp { display: grid; gap: 14px; padding: 20px; }
+/* titre à gauche, emplacement d'icône-image (comme à droite des onglets) à droite */
+:root .vpf-hrp-top { display: flex; align-items: center; gap: 12px; }
+:root .vpf-hrp-top > .vpf-t { margin: 0; }
+:root .vpf-plus {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 170px;
+  padding: 16px 18px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 12px;
+  background: rgba(11, 19, 19, .6);
+}
+:root .vpf-plus > span { color: var(--vpf-accent); }
+:root .vpf-plus > div { color: var(--vpf-text); font-size: var(--vp-p2-size, 14px); line-height: 1.6; }
+:root .vpf-plus > div br { display: block; }
+
+
+/* ==========================================================================
+   7. Adaptation à la largeur du message (container query)
+   ========================================================================== */
+
+/* Message étroit : on empile, l'avatar reste entier, plus de défilement interne */
+@container vpf (max-width: 560px) {
+  :root .vpf-head { grid-template-columns: 1fr; }
+  :root .vpf-ban { min-height: 0; aspect-ratio: 4 / 3; }
+  :root .vpf-infos { grid-template-columns: 1fr 1fr; }
+  :root .vpf-infos > div { border: 0 !important; }
+  :root .vpf-infos > div:nth-of-type(even) { border-left: 1px solid var(--vpf-line) !important; }
+  :root .vpf-infos > div:nth-of-type(n+3) { border-top: 1px solid var(--vpf-line) !important; }
+  :root .vpf-hrp .vpf-infos > div:nth-of-type(3) { grid-column: 1 / -1; border-left: 0 !important; }
+  :root .vpf-corps { grid-template-columns: 1fr; }
+  :root .vpf-corps > .vpf-sep--v { display: none; }
+  :root .vpf-corps > .vpf-av { order: -1; }
+  :root .vpf-scroll { position: static; overflow: visible; padding: 16px; }
+  :root .vpf-scroll { display: grid; }
+  :root .vpf-scroll > .vpf-lst { overflow: visible; flex: none; }
+  :root .vpf-tl { font-size: 26px; white-space: normal; }
+  /* date au-dessus du texte */
+  :root .vpf-frise li { grid-template-columns: 1fr; }
+  :root .vpf-frise li > span { grid-row: auto; padding-top: 0; }
+  :root .vpf-frise li > b, :root .vpf-frise li > p { grid-column: 1; }
+  :root .vpf-av { justify-self: center; width: min(100%, 280px); }
+  :root .vpf-recit, :root .vpf-recit--onglets { grid-template-columns: 1fr; }
+  /* onglets sur 2 lignes (2 x 2) et icônes en dessous, alignées à droite */
+  :root .vpf-recit .vpf-nav { flex-wrap: wrap; }
+  :root .vpf-recit .vpf-nav .vpf-tabs { flex: 1 1 100%; flex-wrap: wrap; }
+  :root .vpf-tab { flex: 1 1 40%; padding: 0 10px; white-space: normal; text-align: center; }
+  :root .vpf-recit .vpf-nav .vpf-ico { display: none; }
+}
+
+
+/* ==========================================================================
+   8. Variante « éditoriale » (ajouter la classe vpf--edito à côté de vpf)
+   --------------------------------------------------------------------------
+   Même HTML, autre mise en page : nom très grand, filets fins à la place des
+   encadrés, champs en deux colonnes étiquette / valeur, chronologie et
+   anecdotes en lignes séparées par des filets, numérotation des titres,
+   avatar à bord franc avec un cadre fin décalé aux couleurs du groupe.
+   Inspirations : mises en page de CV et de portfolios éditoriaux.
+   ========================================================================== */
+
+:root .vpf--edito { --vpf-gap: 28px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+
+:root .vpf--edito .vpf-sep { display: none; }
+
+/* --- Ligne d'infos : une barre à filets, cellules séparées par des traits verticaux --- */
+:root .vpf--edito .vpf-infos {
+  gap: 0;
+  border-top: 1px solid var(--vpf-line-strong);
+  border-bottom: 1px solid var(--vpf-line-strong);
+}
+:root .vpf--edito .vpf-infos > div {
+  padding: 12px 16px;
+  border: 0;
+  border-left: 1px solid var(--vpf-line);
+  border-radius: 0;
+  background: none;
+}
+:root .vpf--edito .vpf-infos > div:nth-of-type(3n+1) { border-left: 0; padding-left: 0; }
+
+/* --- Avatar à bord franc + cadre fin décalé aux couleurs du groupe --- */
+:root .vpf--edito .vpf-corps {
+  gap: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+:root .vpf--edito .vpf-av { padding: 0; border: 0; border-radius: 0; background: none; }
+:root .vpf--edito .vpf-av::before { display: none; }
+:root .vpf--edito .vpf-in { border-radius: 0; }
+:root .vpf--edito .vpf-av::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  bottom: 22px;
+  z-index: 3;
+  width: 46%;
+  height: 28%;
+  border: 1px solid var(--vpf-accent);
+  pointer-events: none;
+}
+
+/* --- Titres : capitales Instrument Serif (style h2), filet au-dessus, numéro à droite --- */
+:root .vpf--edito .vpf-tl i { font: inherit; text-transform: uppercase; line-height: inherit; margin: 0; text-shadow: none; }
+:root .vpf--edito .vpf-tl { font-size: inherit; line-height: inherit; }
+:root .vpf--edito .vpf-t {
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--vpf-line-strong);
+  font-style: normal;
+  font-size: var(--vp-h2-size, 40px);
+  line-height: var(--vp-lh-title, 1.05);
+  text-transform: uppercase;
+}
+:root .vpf--edito .vpf-t::after {
+  content: "01";
+  flex: none;
+  height: auto;
+  background: none;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  letter-spacing: var(--vp-track-caps, .12em);
+  color: var(--vpf-muted);
+}
+
+/* numéro des titres, dans l'ordre de la page */
+:root .vpf--edito .vpf-box:nth-of-type(1) > .vpf-t::after { content: "02"; }
+:root .vpf--edito .vpf-box:nth-of-type(2) > .vpf-t::after { content: "03"; }
+:root .vpf--edito .vpf-hrp > .vpf-t::after { content: "04"; }
+
+/* --- Champs : deux colonnes étiquette / valeur, séparées par des filets --- */
+:root .vpf--edito .vpf-champs { border: 0; background: none; }
+:root .vpf--edito .vpf-lst,
+:root .vpf--edito .vpf-anec,
+:root .vpf--edito .vpf-frise { padding: 0; border: 0; border-radius: 0; background: none; }
+:root .vpf--edito .vpf-scroll { gap: 0; padding: 0 8px 0 0; }
+:root .vpf--edito .vpf-scroll > .vpf-lst { overflow-y: auto; }
+:root .vpf--edito .vpf-scroll > .vpf-t { margin-bottom: 8px; }
+:root .vpf--edito .vpf-c {
+  grid-template-columns: minmax(90px, 30%) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--vpf-line);
+  border-radius: 0;
+  background: none;
+}
+:root .vpf--edito .vpf-c > span { padding-top: 2px; color: var(--vpf-muted); }
+:root .vpf--edito .vpf-c--box { border-top-color: var(--vpf-line-strong); background: none; }
+:root .vpf--edito .vpf-c--box > div { font-size: var(--vp-p1-size, 16px); }
+
+/* --- Chronologie et anecdotes : lignes à filets, sans cartes --- */
+:root .vpf--edito .vpf-box { gap: 4px; padding: 0; border: 0; background: none; }
+:root .vpf--edito .vpf-box > .vpf-t { margin-bottom: 8px; }
+
+:root .vpf--edito .vpf-frise::before { display: none; }
+:root .vpf--edito .vpf-frise { gap: 0; }
+:root .vpf--edito .vpf-frise li {
+  grid-template-columns: 78px 1fr;
+  column-gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--vpf-line);
+  border-radius: 0;
+}
+:root .vpf--edito .vpf-frise li:hover { background: none; }
+:root .vpf--edito .vpf-frise li::before { display: none; }
+:root .vpf--edito .vpf-frise li > span {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  padding: 2px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--vpf-accent);
+}
+:root .vpf--edito .vpf-frise li > b,
+:root .vpf--edito .vpf-frise li > p { grid-column: 2; }
+
+:root .vpf--edito .vpf-anec { gap: 0; }
+:root .vpf--edito .vpf-anec > div {
+  grid-template-columns: 36% 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--vpf-line);
+  border-radius: 0;
+  background: none;
+}
+:root .vpf--edito .vpf-anec > div:hover { border-color: var(--vpf-line); background: none; }
+
+/* --- Onglets : on garde le contrôle segmenté, sans fond de carte --- */
+:root .vpf--edito.vpf-recit--onglets .vpf-box { border: 0; background: none; }
+
+/* --- HRP : même principe, étiquette au-dessus de la valeur dans la grille --- */
+:root .vpf--edito .vpf-hrp { padding: 24px 0 8px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; }
+:root .vpf--edito .vpf-hrp .vpf-c { grid-template-columns: 1fr; gap: 2px; }
+
+/* --- Message étroit --- */
+@container vpf (max-width: 560px) {
+  :root .vpf--edito .vpf-c { grid-template-columns: 1fr; gap: 2px; }
+  :root .vpf--edito .vpf-av::after { left: 8px; }
+  :root .vpf--edito .vpf-anec > div { grid-template-columns: 1fr; gap: 4px; }
+}
