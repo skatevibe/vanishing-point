@@ -1,12 +1,12 @@
 /* ==========================================================================
-   vanishing point : grille typographique v1.3.0
+   vanishing point : grille typographique v1.10.0
    ==========================================================================
 
    9 styles, 4 familles, minimum 12 px.
 
      h1  h2  h3  h4     Instrument Serif   titres
-     p1  p2  p3         Manrope            texte
-     meta  meta-caps    IBM Plex Mono      métadonnées et étiquettes
+     p1  p2  p3         Geist              texte
+     meta  meta-caps    Geist Mono         métadonnées et étiquettes
 
    Remon Demon n'est utilisé que pour le grand titre de l'accueil.
    Le détail de la grille et les règles d'usage sont dans README.md.
@@ -21,12 +21,18 @@
    Garder ce préfixe pour toute nouvelle règle.
    ========================================================================== */
 
+/* Polices : Geist (texte) et Geist Mono (métadonnées), via Google Fonts.
+   Un @import doit précéder toute règle du fichier. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap");
+
 
 /* --------------------------------------------------------------------------
    1. Variables du thème
    --------------------------------------------------------------------------
    Deux variables du thème sont recalées :
    - --ur-fs-xs passe de 10 px à 12 px (plus aucun texte sous 12 px) ;
+   - --ur-font-sans et --ur-font-mono suivent --vp-sans et --vp-mono
+     (Geist, Geist Mono) : tout le thème change de police d un coup ;
    - --ur-font-display devient Instrument Serif : tout ce qui utilisait la
      police "display" (titres, noms d'auteur, logo de pied de page) passe
      en serif. Remon Demon est réservé au hero (voir section 2). */
@@ -34,6 +40,13 @@
 :root {
   --ur-fs-xs: 12px;
   --ur-font-display: "Instrument Serif", Georgia, serif;
+}
+
+/* Doublé (:root:root) : le thème définit ces deux variables sur :root et,
+   chargé après ce fichier, gagnerait à spécificité égale. */
+:root:root {
+  --ur-font-sans: var(--vp-sans);
+  --ur-font-mono: var(--vp-mono);
 }
 
 /* --------------------------------------------------------------------------
@@ -46,8 +59,8 @@
 :root {
   /* Familles */
   --vp-serif: "Instrument Serif", Georgia, serif;
-  --vp-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --vp-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --vp-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --vp-mono: "Geist Mono", ui-monospace, monospace;
 
   /* Tailles : 7 valeurs, minimum 12 px */
   --vp-h1-size: clamp(36px, 5vw, 56px);
@@ -128,7 +141,7 @@
 
 
 /* --------------------------------------------------------------------------
-   4. Texte (Manrope)
+   4. Texte (Geist)
    -------------------------------------------------------------------------- */
 
 /* p2 : 14 px, interligne 1,6.
@@ -144,7 +157,7 @@
   line-height: var(--vp-lh-body);
 }
 
-/* Titres de sujets : ce sont des phrases, donc Manrope gras (p2)
+/* Titres de sujets : ce sont des phrases, donc Geist gras (p2)
    et non la police mono. */
 :root .ur-row__title,
 :root a.topictitle,
@@ -155,11 +168,11 @@
 
 
 /* --------------------------------------------------------------------------
-   5. Métadonnées et étiquettes (IBM Plex Mono)
+   5. Métadonnées et étiquettes (Geist Mono)
    -------------------------------------------------------------------------- */
 
 /* meta-caps : 12 px, MAJUSCULES, interlettrage 0,12 em.
-   Étiquettes qui étaient en Manrope gras : elles passent en mono normal
+   Étiquettes qui étaient en gras : elles passent en mono normal
    pour ne garder qu'un seul style d'étiquette. */
 :root .ur-label,
 :root .ur-tag,
@@ -248,7 +261,7 @@
    7. Boutons, onglets et actions
    --------------------------------------------------------------------------
    meta-caps, avec le gras en variante : ce sont des contrôles, le gras les
-   distingue des étiquettes statiques. Ils étaient en Manrope gras. */
+   distingue des étiquettes statiques. Ils étaient en gras. */
 
 :root .ur-topicbar__actions a,
 :root .ur-btn,

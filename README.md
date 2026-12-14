@@ -10,11 +10,11 @@ CSS externe du forum, chargé en plus de la feuille du thème. Il évite la limi
 | h2 | Instrument Serif | 40 px | MAJUSCULES | Territoires, lieux, blocs d'accueil |
 | h3 | Instrument Serif | 28 px | italique | Noms mis en avant, auteur du post |
 | h4 | Instrument Serif | 20 px | italique | Marque, taglines |
-| p1 | Manrope | 16 px | normale | Intro de section |
-| p2 | Manrope | 14 px | normale | Texte courant, posts, menu |
-| p3 | Manrope | 12 px | normale | Champs de profil, notes |
-| meta | IBM Plex Mono | 12 px, +0,04 em | normale | Dates, compteurs, fil d'ariane |
-| meta-caps | IBM Plex Mono | 12 px, +0,12 em | MAJUSCULES | Étiquettes, kickers, onglets |
+| p1 | Geist | 16 px | normale | Intro de section |
+| p2 | Geist | 14 px | normale | Texte courant, posts, menu |
+| p3 | Geist | 12 px | normale | Champs de profil, notes |
+| meta | Geist Mono | 12 px, +0,04 em | normale | Dates, compteurs, fil d'ariane |
+| meta-caps | Geist Mono | 12 px, +0,12 em | MAJUSCULES | Étiquettes, kickers, onglets |
 
 Hors grille : Remon Demon, uniquement pour le grand titre de l'accueil (`.ur-hero__title`).
 
@@ -63,7 +63,7 @@ Les membres n'écrivent pas de CSS : le HTML et les classes sont filtrés dans l
 En première ligne du CSS principal (Affichage > Images et Couleurs > CSS principal) :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.3.0/typo.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.10.0/typo.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -81,7 +81,7 @@ Les textes du panneau (actualités, restrictions, quartiers, événements, dispa
 ## Publier une nouvelle version
 
 1. Modifier `typo.css`, commit, push.
-2. Créer une étiquette : `git tag v1.4.0 && git push --tags`.
-3. Changer `@v1.3.0` en `@v1.4.0` dans le lien du forum.
+2. Créer une étiquette : `git tag v1.11.0 && git push --tags`.
+3. Changer `@v1.10.0` en `@v1.11.0` dans le lien du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.
