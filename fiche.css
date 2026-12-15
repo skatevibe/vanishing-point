@@ -234,7 +234,7 @@
   height: calc(100% - 23px);
   border-radius: 10px;
 }
-:root .vpf-ban img { object-fit: cover; }
+:root .vpf-ban img { object-fit: cover; width: calc(100% - 23px) !important; height: calc(100% - 23px) !important; max-width: none !important; }
 /* dégradé : le rouge du groupe reste dans les coins (haut gauche, bas droite), portée courte */
 :root .vpf-ban .vpf-tint {
   z-index: 3;
@@ -969,4 +969,212 @@
   :root .vpf--edito .vpf-c { grid-template-columns: 1fr; gap: 2px; }
   :root .vpf--edito .vpf-av::after { left: 8px; }
   :root .vpf--edito .vpf-anec > div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+
+/* ==========================================================================
+   9. Version 1.13 : étiquettes, onglet Aesthetic, curseurs « nom dans la coupe »,
+      infos HRP au survol de l'avatar
+   ========================================================================== */
+
+/* --- Petites étiquettes (en-tête, liens de l'onglet Aesthetic) --- */
+:root .vpf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+:root .vpf-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 999px;
+  background: var(--vpf-well);
+  color: var(--vpf-text);
+  text-decoration: none;
+  transition: border-color .25s, background .25s;
+}
+:root .vpf-tag > span {
+  flex: none;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-accent);
+}
+:root .vpf-tag > b,
+:root .vpf-astro > div > b { font-family: var(--vp-sans, "Geist", sans-serif); font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+:root a.vpf-tag:hover { border-color: rgba(var(--vpf-grp), .6); background: rgba(var(--vpf-grp), .12); }
+:root a.vpf-tag > b::after { content: " \2197"; color: var(--vpf-accent); }
+
+/* --- Onglet Aesthetic : titre + liens + astro à gauche, petit gif carré à droite (de la hauteur du titre vers le bas), zone libre dessous --- */
+:root .vpf-box--aes { grid-template-columns: minmax(0, 1fr) 176px; column-gap: 18px; align-items: start; }
+:root .vpf-box--aes > .vpf-t, :root .vpf-box--aes > .vpf-aes-l { grid-column: 1; }
+:root .vpf-box--aes > .vpf-aes-gif { grid-column: 2; grid-row: 1 / span 2; }
+:root .vpf-box--aes > .vpf-plus { grid-column: 1 / -1; }
+:root .vpf-aes-l { display: grid; gap: 14px; min-width: 0; }
+:root .vpf-tags--liens { margin-top: 0; }
+:root .vpf-astro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--vpf-line);
+  border-radius: 12px;
+  background: rgba(11, 19, 19, .6);
+}
+:root .vpf-astro > div { display: grid; gap: 2px; padding: 12px 14px; min-width: 0; }
+:root .vpf-astro > div:nth-of-type(n+2) { border-left: 1px solid var(--vpf-line); }
+:root .vpf-astro > div > span {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-accent);
+}
+:root .vpf-aes-gif {
+  position: relative;
+  width: 176px;
+  aspect-ratio: 1 / 1;
+  padding: 15px 8px 8px 15px;
+}
+/* même double cadre que le gif d'en-tête */
+:root .vpf-aes-gif::before {
+  content: "";
+  position: absolute;
+  inset: 0 7px 7px 0;
+  z-index: 0;
+  border: 1px solid var(--vpf-line);
+  border-radius: 14px;
+  pointer-events: none;
+}
+:root .vpf-aes-gif::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 0 7px;
+  z-index: 1;
+  border: 1px solid rgba(var(--vpf-grp), .9);
+  border-radius: 14px;
+  background: rgba(11, 19, 19, .86);
+  pointer-events: none;
+}
+:root .vpf-aes-gif img,
+:root .vpf-aes-gif .vpf-tint {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+  display: block;
+  width: calc(100% - 23px) !important;
+  height: calc(100% - 23px) !important;
+  max-width: none !important;
+  border-radius: 8px;
+  object-fit: cover;
+}
+:root .vpf-aes-gif .vpf-tint {
+  z-index: 3;
+  background:
+    radial-gradient(circle at 0 0, rgba(var(--vpf-grp), .55), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(var(--vpf-grp), .55), transparent 42%);
+  pointer-events: none;
+}
+/* étincelles : haut droite et bas gauche, comme le gif d'en-tête */
+:root .vpf-aes-gif .vpf-sp {
+  position: absolute;
+  z-index: 5;
+  width: 30px;
+  height: 48px;
+  background: rgba(var(--vpf-grp), .9);
+  -webkit-mask: var(--vpf-spark) 50% 50% / 100% 100% no-repeat;
+  mask: var(--vpf-spark) 50% 50% / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 3px rgba(var(--vpf-grp), .35));
+  pointer-events: none;
+  top: 15px;
+  right: 0;
+}
+:root .vpf-aes-gif .vpf-sp ~ .vpf-sp { top: auto; right: auto; bottom: 10px; left: 7px; }
+:root .vpf-plus--libre { min-height: 110px; }
+
+/* --- Curseurs « nom dans la coupe » (dans la carte d'identité) --- */
+:root .vpf-curs--mini { display: grid; gap: 14px; padding: 0; border: 0; background: none; margin: 4px 0 12px; }
+:root .vpf-curs--mini > span { position: relative; display: grid; grid-template-columns: 1fr 1fr; row-gap: 10px; }
+:root .vpf-curs--mini b { font-size: 11px; }
+:root .vpf-curs--mini b:nth-of-type(2) { text-align: right; }
+:root .vpf-c > div .vpf-curs br,
+:root .vpf-c > div > br:has(+ .vpf-curs),
+:root .vpf-c > div > .vpf-curs + br,
+:root .vpf-c > div > br:has(+ .vpf-sous) { display: none; }
+:root .vpf-sous { display: block; }
+
+/* --- Infos HRP au survol de l'avatar --- */
+:root .vpf-hrpi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .3);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(11, 19, 19, .55);
+}
+:root .vpf-hrpi > span:nth-child(odd) {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .75);
+}
+:root .vpf-hrpi br, :root .vpf-hov br { display: none; }
+/* sans survol possible (téléphone) : le voile reste affiché */
+@media (hover: none) {
+  :root .vpf-hov { opacity: 1; transform: none; }
+}
+
+/* --- Compétences : jauges de 10 cases --- */
+:root .vpf-niveaux { display: grid; padding: 4px 18px; border: 1px solid var(--vpf-line); border-radius: 12px; background: rgba(11, 19, 19, .6); }
+:root .vpf-niveaux > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--vpf-line); }
+:root .vpf-niveaux > div:first-of-type { border-top: 0; }
+:root .vpf-niveaux b {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  font-weight: 400;
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+}
+:root .vpf-jauge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  counter-reset: nv var(--n, 0);
+}
+/* les 10 cases : les premières (selon --n) dégradées vers la couleur du groupe, avec une lueur ; les autres vides */
+:root .vpf-jauge::before {
+  content: "";
+  display: block;
+  height: 12px;
+  background:
+    linear-gradient(90deg, rgba(var(--vpf-grp), .7), var(--vpf-accent) calc(var(--n, 0) * 10%), transparent calc(var(--n, 0) * 10%)),
+    rgba(var(--vpf-grp), .12);
+  /* chaque case est un rectangle aux coins arrondis (motif répété 10 fois) */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12' preserveAspectRatio='none'%3E%3Crect width='22' height='12' rx='3.5'/%3E%3C/svg%3E") 0 0 / 10% 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12' preserveAspectRatio='none'%3E%3Crect width='22' height='12' rx='3.5'/%3E%3C/svg%3E") 0 0 / 10% 100% repeat-x;
+  filter: drop-shadow(0 0 5px rgba(var(--vpf-grp), .35));
+}
+:root .vpf-jauge::after {
+  content: counter(nv) "/10";
+  min-width: 3.2em;
+  text-align: right;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--vpf-muted);
+}
+:root .vpf-niveaux br { display: none; }
+
+@container vpf (max-width: 560px) {
+  :root .vpf-niveaux > div { grid-template-columns: 1fr; gap: 8px; }
+  :root .vpf-box--aes { grid-template-columns: 1fr; }
+  :root .vpf-box--aes > .vpf-aes-gif { grid-column: 1; grid-row: auto; width: 100%; max-width: 220px; }
+  :root .vpf-astro { grid-template-columns: 1fr; }
+  :root .vpf-astro > div:nth-of-type(n+2) { border-left: 0; border-top: 1px solid var(--vpf-line); }
 }
