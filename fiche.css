@@ -39,8 +39,10 @@
   --vpf-star:      var(--ur-star, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 0c.8 6.6 4.5 10.4 12 12-7.5 1.6-11.2 5.4-12 12-.8-6.6-4.5-10.4-12-12C7.5 10.4 11.2 6.6 12 0z'/></svg>"));
   --vpf-gap:       16px;
 
-  /* Couleur de groupe (triplet R, V, B) : par défaut l'accent du thème */
-  --vpf-grp:       var(--ur-accent-rgb, 206, 182, 174);
+  /* Couleur de groupe (triplet R, V, B) : --grp est posée sur le message par
+     ajustements.css à partir des variables --grp-2 à --grp-5 du CSS du forum.
+     Par défaut : l'accent du thème. */
+  --vpf-grp:       var(--grp, var(--ur-accent-rgb, 206, 182, 174));
   --vpf-accent:    rgb(var(--vpf-grp));
 
   container-type: inline-size;
@@ -70,19 +72,17 @@
   box-shadow: 0 6px 24px rgba(var(--vpf-grp), .07);
 }
 
-/* La fiche reprend la couleur du groupe de l'auteur du message
-   (même couleurs que les noms dans les sujets). */
-:root .ur-post:has(.ur-post__name .group-2) .vpf { --vpf-grp: 178, 197, 155; } /* They are watching */
-:root .ur-post:has(.ur-post__name .group-3) .vpf { --vpf-grp: 176, 94, 88; }   /* Fear is the mind killer */
-:root .ur-post:has(.ur-post__name .group-4) .vpf { --vpf-grp: 127, 156, 195; } /* We know the truth of evil */
-:root .ur-post:has(.ur-post__name .group-5) .vpf { --vpf-grp: 170, 151, 181; } /* Gnawed to the bone */
+/* La fiche prend par défaut la couleur du groupe de l'auteur du message
+   (variable --grp, voir ajustements.css : mêmes couleurs que les pseudos).
 
-/* Couleur choisie à la main : une classe de groupe à côté de "vpf" (ex. <div class="vpf vpf-g3">) force la couleur,
-   quel que soit l'auteur du message. */
-:root .vpf.vpf-g2 { --vpf-grp: 178, 197, 155 !important; } /* They are watching : vert */
-:root .vpf.vpf-g3 { --vpf-grp: 176, 94, 88 !important; }   /* Fear is the mind killer : rouge */
-:root .vpf.vpf-g4 { --vpf-grp: 127, 156, 195 !important; } /* We know the truth of evil : bleu */
-:root .vpf.vpf-g5 { --vpf-grp: 170, 151, 181 !important; } /* Gnawed to the bone : violet */
+   Couleur choisie à la main : une classe de groupe à côté de "vpf"
+   (ex. <div class="vpf vpf-g3">) force la couleur, quel que soit l'auteur.
+   Les valeurs viennent des variables --grp-2 à --grp-5 du CSS du forum
+   (les valeurs de secours ne servent que si ces variables n'existent pas). */
+:root .vpf.vpf-g2 { --vpf-grp: var(--grp-2, 140, 177, 152) !important; } /* They are watching */
+:root .vpf.vpf-g3 { --vpf-grp: var(--grp-3, 176, 94, 88) !important; }   /* Fear is the mind killer */
+:root .vpf.vpf-g4 { --vpf-grp: var(--grp-4, 127, 156, 195) !important; } /* We know the truth of evil */
+:root .vpf.vpf-g5 { --vpf-grp: var(--grp-5, 170, 151, 181) !important; } /* Gnawed to the bone */
 
 :root .vpf *,
 :root .vpf *::before,

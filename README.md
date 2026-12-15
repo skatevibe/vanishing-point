@@ -63,8 +63,9 @@ Les membres n'écrivent pas de CSS : le HTML et les classes sont filtrés dans l
 En première ligne du CSS principal (Affichage > Images et Couleurs > CSS principal) :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.12.0/typo.css");
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.12.0/fiche.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/typo.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/fiche.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/ajustements.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -81,14 +82,22 @@ Les textes du panneau (actualités, restrictions, quartiers, événements, dispa
 
 ## Fiche de personnage (fiche.css)
 
-`fiche.css` met en forme la fiche postée dans un sujet (préfixe `.vpf-*`). Il se charge après `typo.css` (voir l'import ci-dessus) et suit la largeur du message, pas celle de l'écran. La couleur suit le groupe de l'auteur.
+`fiche.css` met en forme la fiche postée dans un sujet (préfixe `.vpf-*`). Il se charge après `typo.css` (voir l'import ci-dessus) et suit la largeur du message, pas celle de l'écran. La couleur suit le groupe de l'auteur (voir « Couleurs de groupe »).
 
-`modele-fiche.html` est le HTML à coller dans le message : un mode d'emploi en commentaire en tête, et des repères « À REMPLIR » par section. Il demande le réglage « HTML non protégé » du forum.
+`modele-fiche.html` est le HTML à coller dans le message, avec de courts commentaires au fil du code. Il ne doit contenir aucune ligne indentée : le forum transforme les espaces de début de ligne en espaces insécables, qui décalent la mise en page. Il demande le réglage « HTML non protégé » du forum.
+
+## Couleurs de groupe (ajustements.css)
+
+Les couleurs de groupe se règlent à un seul endroit : les variables `--grp-2` à `--grp-5` (triplets R, V, B) du CSS principal du forum, dans le bloc de variables en tête. `ajustements.css` les distribue aux pseudos, au profil de l'auteur dans chaque message, à la page de profil et à la fiche (variable `--grp`, lue par `fiche.css`). Le groupe 1 (administrateurs) n'a pas de couleur.
+
+Pour un nouveau groupe N : ajouter `--grp-N` dans le CSS du forum, puis recopier dans `ajustements.css` les règles d'un groupe existant en changeant le numéro.
+
+`ajustements.css` contient aussi trois réglages de mise en page : fond du modal « Associer un personnage », titre et statistiques du profil, bloc « Côté joueuse ».
 
 ## Publier une nouvelle version
 
 1. Modifier le CSS, commit, push.
-2. Créer une étiquette : `git tag v1.12.0 && git push --tags`.
+2. Créer une étiquette : `git tag v1.14.0 && git push --tags`.
 3. Changer le numéro de version dans les liens du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.

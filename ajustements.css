@@ -1,0 +1,81 @@
+/* ==========================================================================
+   vanishing point — ajustements du thème (ajustements.css)
+   --------------------------------------------------------------------------
+   Petits réglages par-dessus Urban Rust. À importer depuis le CSS du forum.
+
+   1. COULEURS DE GROUPE, une seule source
+      Les couleurs se modifient dans le CSS du forum, bloc de variables :
+        --grp-2 ... --grp-5   (triplet R, V, B, un par groupe)
+      Ce fichier les distribue partout :
+        - les pseudos (sujets, profil, listes) ;
+        - la barre et le profil de l'auteur dans chaque message ;
+        - la page de profil ;
+        - la fiche de personnage (variable --grp, lue par fiche.css).
+      Le groupe 1 (administrateurs) n'a pas de couleur : il garde celle des
+      réglages du forum. Pour lui en donner une, ajouter --grp-1 dans le CSS du
+      forum et recopier les règles du groupe 2 en changeant le numéro.
+
+   2. Réglages de mise en page (modal, profil).
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Couleurs de groupe
+   ========================================================================== */
+
+/* 1a. Le message / la page de profil porte la couleur de son groupe dans --grp
+       (hérité par tout ce qu'il contient, dont la fiche). */
+:root .ur-post:has(.ur-post__name .group-2),
+:root .ur-profile:has(.ur-profile__name .group-2) { --grp: var(--grp-2); }
+
+:root .ur-post:has(.ur-post__name .group-3),
+:root .ur-profile:has(.ur-profile__name .group-3) { --grp: var(--grp-3); }
+
+:root .ur-post:has(.ur-post__name .group-4),
+:root .ur-profile:has(.ur-profile__name .group-4) { --grp: var(--grp-4); }
+
+:root .ur-post:has(.ur-post__name .group-5),
+:root .ur-profile:has(.ur-profile__name .group-5) { --grp: var(--grp-5); }
+
+
+/* 1b. Variables du thème (--ur-grp, --ur-grp-rgb) : le script du forum les pose
+       en style inline d'après la couleur réglée dans l'administration, on les
+       remplace par nos variables. */
+:root .ur-post:has(.ur-post__name .group-2) :is(.ur-post__profile, .ur-post__bar),
+:root .ur-profile:has(.ur-profile__name .group-2) { --ur-grp-rgb: var(--grp-2) !important; --ur-grp: rgb(var(--grp-2)) !important; }
+
+:root .ur-post:has(.ur-post__name .group-3) :is(.ur-post__profile, .ur-post__bar),
+:root .ur-profile:has(.ur-profile__name .group-3) { --ur-grp-rgb: var(--grp-3) !important; --ur-grp: rgb(var(--grp-3)) !important; }
+
+:root .ur-post:has(.ur-post__name .group-4) :is(.ur-post__profile, .ur-post__bar),
+:root .ur-profile:has(.ur-profile__name .group-4) { --ur-grp-rgb: var(--grp-4) !important; --ur-grp: rgb(var(--grp-4)) !important; }
+
+:root .ur-post:has(.ur-post__name .group-5) :is(.ur-post__profile, .ur-post__bar),
+:root .ur-profile:has(.ur-profile__name .group-5) { --ur-grp-rgb: var(--grp-5) !important; --ur-grp: rgb(var(--grp-5)) !important; }
+
+
+/* 1c. Pseudos : la couleur réglée dans l'administration des groupes est
+       remplacée par la variable (sauf le grand titre du profil, volontairement
+       clair avec un halo de la couleur du groupe). */
+:root .usr_grp_clr.group-2:not(.ur-profile__name *) { color: rgb(var(--grp-2)) !important; }
+:root .usr_grp_clr.group-3:not(.ur-profile__name *) { color: rgb(var(--grp-3)) !important; }
+:root .usr_grp_clr.group-4:not(.ur-profile__name *) { color: rgb(var(--grp-4)) !important; }
+:root .usr_grp_clr.group-5:not(.ur-profile__name *) { color: rgb(var(--grp-5)) !important; }
+
+
+/* ==========================================================================
+   2. Réglages de mise en page
+   ========================================================================== */
+
+/* Modal « Associer un personnage » : fond pleine largeur
+   (le thème limite tout ce qui suit le pied de page à la largeur de la page) */
+#page-footer ~ .monomer-overlay { max-width: none; margin: 0; }
+
+/* Profil : titre du personnage moins grand (noms longs) */
+:root .ur-profile__head h1.ur-profile__name { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* Profil : valeurs des statistiques plus sobres */
+:root .ur-stats .ur-statbox__n { font-size: 14px !important; line-height: 1.3; }
+
+/* Profil : « Côté joueuse » sous les stats, sans grand vide */
+:root .ur-profile__main > [data-ur-player] { margin-top: 28px; }
