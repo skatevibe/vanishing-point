@@ -77,6 +77,13 @@
 :root .ur-post:has(.ur-post__name .group-4) .vpf { --vpf-grp: 127, 156, 195; } /* We know the truth of evil */
 :root .ur-post:has(.ur-post__name .group-5) .vpf { --vpf-grp: 170, 151, 181; } /* Gnawed to the bone */
 
+/* Couleur choisie à la main : une classe de groupe à côté de "vpf" (ex. <div class="vpf vpf-g3">) force la couleur,
+   quel que soit l'auteur du message. */
+:root .vpf.vpf-g2 { --vpf-grp: 178, 197, 155 !important; } /* They are watching : vert */
+:root .vpf.vpf-g3 { --vpf-grp: 176, 94, 88 !important; }   /* Fear is the mind killer : rouge */
+:root .vpf.vpf-g4 { --vpf-grp: 127, 156, 195 !important; } /* We know the truth of evil : bleu */
+:root .vpf.vpf-g5 { --vpf-grp: 170, 151, 181 !important; } /* Gnawed to the bone : violet */
+
 :root .vpf *,
 :root .vpf *::before,
 :root .vpf *::after { box-sizing: border-box; }
