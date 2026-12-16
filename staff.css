@@ -55,3 +55,7 @@
 @container vpf (max-width: 520px) {
   :root .vpf.vpf--staff .vpf-head { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* --- Étincelles : seulement celles à l'extérieur des deux icônes (haut droite de la 2e, bas gauche de la 1re) --- */
+:root .vpf.vpf--staff .vpf-ico2 > .vpf-ban:first-of-type .vpf-sp:not(.vpf-sp ~ .vpf-sp) { display: none; }
+:root .vpf.vpf--staff .vpf-ico2 > .vpf-ban ~ .vpf-ban .vpf-sp ~ .vpf-sp { display: none; }
