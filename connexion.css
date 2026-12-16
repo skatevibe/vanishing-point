@@ -1,0 +1,516 @@
+/* ==========================================================================
+   vanishing point — connexion, inscription, conditions (connexion.css)
+   --------------------------------------------------------------------------
+   Trois pages, une même carte : double cadre et étincelles du portrait des
+   profils, titre en serif, champs empilés (intitulé au-dessus), un seul
+   gros bouton.
+     · Connexion   : .login-tabbed (page /login, modèle non modifiable)
+     · Conditions  : #frmAgreement (modèle agreement)
+     · Inscription : #ucp          (modèle profile_add_body)
+   ========================================================================== */
+
+/* --- la carte : double cadre + étincelles (les deux <span class="corners-*">
+       du forum, d'ordinaire invisibles, servent d'étincelles) ------------- */
+:root .login-tabbed,
+:root #frmAgreement > .panel,
+:root #ucp > .panel {
+  --au-rgb: var(--ur-accent-rgb, 206, 182, 174);
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  isolation: isolate;
+}
+:root #frmAgreement > .panel:first-of-type { max-width: 760px; }
+
+:root .login-tabbed::before,
+:root #frmAgreement > .panel:first-of-type::before,
+:root #ucp > .panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 7px 7px 0;
+  z-index: 0;
+  border: 1px solid var(--ur-line-strong);
+  border-radius: 20px;
+  pointer-events: none;
+}
+:root .login-tabbed::after,
+:root #frmAgreement > .panel:first-of-type::after,
+:root #ucp > .panel::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 0 7px;
+  z-index: 1;
+  border: 1px solid rgba(var(--au-rgb), .85);
+  border-radius: 20px;
+  background: var(--ur-surface, rgba(11, 19, 19, .92));
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .8);
+  pointer-events: none;
+}
+:root .login-tabbed > .inner,
+:root #frmAgreement > .panel:first-of-type > .inner,
+:root #ucp > .panel > .inner {
+  position: relative;
+  z-index: 2;
+  padding: 34px 34px 32px 41px;
+  background: none;
+  border: 0;
+}
+
+/* étincelles : haut droite, bas gauche */
+:root .login-tabbed .corners-top,
+:root .login-tabbed .corners-bottom,
+:root #frmAgreement > .panel:first-of-type .corners-top,
+:root #frmAgreement > .panel:first-of-type .corners-bottom,
+:root #ucp > .panel .corners-top,
+:root #ucp > .panel .corners-bottom {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  width: 30px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  background: rgba(var(--au-rgb), .9);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 3px rgba(var(--au-rgb), .4));
+  pointer-events: none;
+  font-size: 0;
+}
+:root .login-tabbed .corners-top,
+:root #frmAgreement > .panel:first-of-type .corners-top,
+:root #ucp > .panel .corners-top { top: 12px; right: -4px; }
+:root .login-tabbed .corners-bottom,
+:root #frmAgreement > .panel:first-of-type .corners-bottom,
+:root #ucp > .panel .corners-bottom { bottom: 10px; left: 2px; }
+:root .login-tabbed .corners-top span,
+:root .login-tabbed .corners-bottom span,
+:root #frmAgreement .corners-top span,
+:root #frmAgreement .corners-bottom span,
+:root #ucp .corners-top span,
+:root #ucp .corners-bottom span { display: none; }
+
+/* --- titres ---------------------------------------------------------- */
+:root .login-tabbed .h3,
+:root #ucp .page-title,
+:root #frmAgreement .ur-pagehead .ur-title {
+  margin: 0 0 6px;
+  text-align: center;
+  font: 400 42px/1.05 var(--ur-font-serif, "Instrument Serif", serif);
+  font-style: normal;
+  color: var(--ur-text);
+}
+:root .login-tabbed .h3::after {
+  content: "Reprenez votre personnage là où vous l'avez laissé.";
+  display: block;
+  margin: 12px auto 24px;
+  max-width: 30ch;
+  font: 400 14px/1.5 var(--ur-font-sans, inherit);
+  color: var(--ur-muted);
+}
+:root #ucp .page-title { max-width: 480px; margin: 8px auto 4px; }
+:root #ucp .page-title::after {
+  content: "Quelques informations, puis la ville vous ouvre ses portes.";
+  display: block;
+  margin: 12px auto 26px;
+  max-width: 34ch;
+  font: 400 14px/1.5 var(--ur-font-sans, inherit);
+  color: var(--ur-muted);
+}
+:root #ucp > .panel > .inner > p:first-of-type {
+  margin: 0 0 18px;
+  text-align: center;
+  font: 400 11px/1.4 var(--ur-font-mono, monospace);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ur-muted);
+}
+
+/* --- onglets de connexion : un interrupteur à deux positions ---------- */
+:root .login-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 4px;
+  border: 1px solid var(--ur-line);
+  border-radius: 14px;
+  background: var(--ur-well, rgba(255, 255, 255, .03));
+}
+:root .login-tabs .login-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--ur-muted);
+  font: 600 11px/1 var(--ur-font-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .35s ease, color .35s ease, border-color .35s ease;
+}
+:root .login-tabs .login-tab:hover { color: var(--ur-text); }
+:root .login-tabs .login-tab[aria-selected="true"] {
+  background: rgba(var(--au-rgb, var(--ur-accent-rgb)), .14);
+  border-color: rgba(var(--ur-accent-rgb), .55);
+  color: var(--ur-text);
+}
+:root .login-tabs .login-tab i { font-size: 14px; }
+
+/* --- champs : intitulé au-dessus, pleine largeur ---------------------- */
+:root .login-body fieldset,
+:root #ucp fieldset,
+:root #frmAgreement fieldset { margin: 0; padding: 0; border: 0; }
+:root .login-body dl,
+:root #ucp .panel dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+:root .login-body dt,
+:root .login-body dd,
+:root #ucp .panel dt,
+:root #ucp .panel dd { float: none; width: auto; margin: 0; padding: 0; min-width: 0; }
+:root .login-body dt:empty,
+:root #ucp .panel dt:empty { display: none; }
+:root .login-body dt label,
+:root #ucp .panel dt label {
+  display: block;
+  font: 600 10px/1.2 var(--ur-font-mono, monospace);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ur-muted);
+}
+:root .login-body input.inputbox,
+:root .login-body input[type="text"],
+:root .login-body input[type="password"],
+:root .login-body input[type="email"],
+:root #ucp input.inputbox {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid var(--ur-line-strong);
+  border-radius: 12px;
+  background: var(--ur-well, rgba(255, 255, 255, .03));
+  color: var(--ur-text);
+  font: 400 15px/1 var(--ur-font-sans, inherit);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+:root .login-body input.inputbox:focus,
+:root #ucp input.inputbox:focus {
+  outline: 0;
+  border-color: rgb(var(--ur-accent-rgb));
+  box-shadow: 0 0 0 4px rgba(var(--ur-accent-rgb), .16);
+}
+:root .login-body .password-container { position: relative; }
+:root .login-body .password-container .password-container { position: static; }
+:root .login-body .show_hide_pwd {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0;
+  opacity: .55;
+  cursor: pointer;
+  filter: invert(1);
+  transition: opacity .2s ease;
+}
+:root .login-body .show_hide_pwd:hover { opacity: 1; }
+:root .login-body dd a {
+  font-size: 12.5px;
+  color: var(--ur-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ur-line-strong);
+}
+:root .login-body dd a:hover { color: var(--ur-text); border-color: rgb(var(--ur-accent-rgb)); }
+:root .login-body label[for="autologin"],
+:root #ucp label[for],
+:root #ucp dd > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ur-muted);
+  cursor: pointer;
+}
+:root .login-body input[type="checkbox"],
+:root #ucp input[type="checkbox"],
+:root #frmAgreement input[type="checkbox"] { flex: none; }
+:root .login-hint { margin: 0 0 18px; font-size: 13.5px; line-height: 1.5; color: var(--ur-muted); text-align: center; }
+
+/* --- boutons : un seul gros bouton par formulaire -------------------- */
+:root .login-body input[type="submit"],
+:root #ucp input[type="submit"],
+:root #frmAgreement input[type="submit"] {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  border: 1px solid rgb(var(--ur-accent-rgb));
+  border-radius: 12px;
+  background: rgb(var(--ur-accent-rgb));
+  color: var(--ur-bg, #0b1313);
+  font: 700 12px/1 var(--ur-font-mono, monospace);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, background .25s ease;
+}
+:root .login-body input[type="submit"]:hover,
+:root #ucp input[type="submit"]:hover,
+:root #frmAgreement input[type="submit"]:hover {
+  background: var(--ur-text);
+  border-color: var(--ur-text);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -14px rgba(var(--ur-accent-rgb), .8);
+}
+:root .login-body dl:last-of-type { margin-bottom: 0; }
+
+/* « Ou » : filet avec un mot au milieu ; la zone des connexions externes, vide, disparaît */
+:root .login-body .social_btn { margin: 22px 0 0; }
+:root .login-body .fb_or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 600 10px/1 var(--ur-font-mono, monospace);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ur-muted);
+}
+:root .login-body .fb_or::before,
+:root .login-body .fb_or::after { content: ""; flex: 1; height: 1px; background: var(--ur-line); }
+:root .login-body .ti-connect:empty { display: none; }
+:root .login-body .social_btn:has(.ti-connect:empty) { display: none; }
+
+/* --- « S'enregistrer » sous la carte de connexion : une ligne discrète -- */
+:root .login-tabbed ~ .panel,
+:root #main-content > .panel:not(.login-tabbed):has(a[href="/register"]) {
+  max-width: 480px;
+  margin: 0 auto 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-align: center;
+}
+:root .login-tabbed ~ .panel .inner { padding: 0; background: none; border: 0; }
+:root .login-tabbed ~ .panel .corners-top,
+:root .login-tabbed ~ .panel .corners-bottom { display: none; }
+:root .login-tabbed ~ .panel .h3 {
+  margin: 0 0 4px;
+  font: italic 400 22px/1.2 var(--ur-font-serif, serif);
+  color: var(--ur-text);
+}
+:root .login-tabbed ~ .panel p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--ur-muted); }
+:root .login-tabbed ~ .panel hr { display: none; }
+:root .login-tabbed ~ .panel a.button2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid var(--ur-line-strong);
+  border-radius: 12px;
+  background: none;
+  color: var(--ur-text);
+  font: 700 12px/1 var(--ur-font-mono, monospace);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color .25s ease, background .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+:root .login-tabbed ~ .panel a.button2:hover {
+  border-color: rgb(var(--ur-accent-rgb));
+  background: rgba(var(--ur-accent-rgb), .1);
+  transform: translateY(-1px);
+}
+
+/* --- inscription ------------------------------------------------------ */
+:root #ucp .panel dd[style*="flex"] { display: grid !important; gap: 10px; }
+:root #ucp #cont_pwd { display: flex; gap: 6px; float: none; margin: 0; }
+:root #ucp .pwd_img {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: 8px;
+  background: var(--ur-well, rgba(255, 255, 255, .04));
+  text-align: center;
+  font: 600 10px/1 var(--ur-font-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ur-muted);
+}
+:root #ucp .social_btn:has(.ti-connect:empty) { display: none; }
+:root #ucp dl:has(.ti-connect:empty) { display: none !important; }
+/* le panneau du centre de profil qui entoure le formulaire : on le retire, la carte du formulaire suffit */
+:root .panel:has(> .inner > #cp-main > #ucp) {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root #ucp .panel dd { position: relative; }
+:root #ucp .show_hide_pwd {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  opacity: .55;
+  cursor: pointer;
+  filter: invert(1);
+}
+:root #ucp .submit-buttons {
+  max-width: 480px;
+  margin: 0 auto 40px;
+  padding: 0 7px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+:root #ucp .submit-buttons input[type="submit"] { width: 100%; justify-self: stretch; }
+:root #ucp .submit-buttons input[type="reset"] {
+  width: auto;
+  justify-self: center;
+  height: auto;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--ur-muted);
+  font: 600 10px/1 var(--ur-font-mono, monospace);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+:root #ucp .submit-buttons input[type="reset"]:hover { color: var(--ur-text); }
+
+/* --- conditions d'utilisation ----------------------------------------- */
+:root #frmAgreement .ur-pagehead { margin: 8px auto 26px; text-align: center; }
+:root #frmAgreement .ur-pagehead .ur-lede {
+  max-width: 52ch;
+  margin: 10px auto 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ur-muted);
+}
+:root #frmAgreement > .panel:first-of-type > .inner { padding: 30px 38px 30px 45px; }
+:root #frmAgreement > .panel:first-of-type .inner > br { display: none; }
+:root #frmAgreement > .panel:first-of-type p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ur-muted);
+}
+:root #frmAgreement > .panel:first-of-type strong,
+:root #frmAgreement > .panel:first-of-type b { color: var(--ur-text); font-weight: 600; }
+:root #frmAgreement > .panel:first-of-type a { color: var(--ur-text); border-bottom: 1px solid rgba(var(--ur-accent-rgb), .6); text-decoration: none; }
+:root #frmAgreement [align="center"] > div { display: grid !important; gap: 12px; text-align: left !important; margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--ur-line); }
+:root #frmAgreement [align="center"] p { margin: 0; }
+:root #frmAgreement label { display: inline-flex; align-items: flex-start; gap: 10px; color: var(--ur-text); cursor: pointer; font-size: 13.5px; line-height: 1.5; }
+:root #frmAgreement label input { margin-top: 3px; }
+:root #frmAgreement > .panel:last-of-type {
+  max-width: 480px;
+  margin: 0 auto 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root #frmAgreement > .panel:last-of-type .inner { padding: 0; background: none; border: 0; }
+:root #frmAgreement > .panel:last-of-type .corners-top,
+:root #frmAgreement > .panel:last-of-type .corners-bottom { display: none; }
+:root #frmAgreement > .panel:last-of-type p { margin: 0; }
+
+/* l'encadré rouge du règlement : un bloc à la couleur du thème */
+:root #frmAgreement > .panel:first-of-type span[style*="color:red"] {
+  display: block;
+  margin-top: 6px;
+  padding: 14px 18px;
+  border: 1px solid rgba(var(--ur-accent-rgb), .45);
+  border-radius: 12px;
+  background: rgba(var(--ur-accent-rgb), .07);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ur-text) !important;
+}
+
+/* cases à cocher : carrées arrondies, remplies à la couleur du thème une fois cochées */
+:root .login-body input[type="checkbox"],
+:root #ucp input[type="checkbox"],
+:root #frmAgreement input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--ur-line-strong);
+  border-radius: 6px;
+  background: var(--ur-well, rgba(255, 255, 255, .03));
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+:root .login-body input[type="checkbox"]::after,
+:root #ucp input[type="checkbox"]::after,
+:root #frmAgreement input[type="checkbox"]::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid var(--ur-bg, #0b1313);
+  border-bottom: 2px solid var(--ur-bg, #0b1313);
+  transform: rotate(-45deg) scale(0);
+  transition: transform .2s ease;
+}
+:root .login-body input[type="checkbox"]:checked,
+:root #ucp input[type="checkbox"]:checked,
+:root #frmAgreement input[type="checkbox"]:checked { background: rgb(var(--ur-accent-rgb)); border-color: rgb(var(--ur-accent-rgb)); }
+:root .login-body input[type="checkbox"]:checked::after,
+:root #ucp input[type="checkbox"]:checked::after,
+:root #frmAgreement input[type="checkbox"]:checked::after { transform: rotate(-45deg) scale(1); }
+:root .login-body input[type="checkbox"]:focus-visible,
+:root #ucp input[type="checkbox"]:focus-visible,
+:root #frmAgreement input[type="checkbox"]:focus-visible { outline: 0; box-shadow: 0 0 0 4px rgba(var(--ur-accent-rgb), .2); }
+
+/* --- petits écrans ---------------------------------------------------- */
+@media (max-width: 560px) {
+  :root .login-tabbed > .inner,
+  :root #ucp > .panel > .inner { padding: 26px 20px 24px 27px; }
+  :root #frmAgreement > .panel:first-of-type > .inner { padding: 24px 20px 24px 27px; }
+  :root .login-tabbed .h3,
+  :root #ucp .page-title,
+  :root #frmAgreement .ur-pagehead .ur-title { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .login-tabs .login-tab,
+  :root .login-body input,
+  :root #ucp input,
+  :root #frmAgreement input,
+  :root .login-tabbed ~ .panel a.button2 { transition: none; }
+}
