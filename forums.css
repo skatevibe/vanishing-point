@@ -1,47 +1,135 @@
 /* ==========================================================================
    Urban Rust · en-tête de forum
-   - une image dans la description du forum devient une bannière au-dessus du texte
-   - les raccourcis (nouveaux messages, sans réponses…) deviennent de petites pastilles
+   Une carte encadrée : fil d'Ariane, titre, description, bouton. L'image mise
+   dans la description du forum devient la couverture de la carte (elle se
+   fond dans le fond à gauche). Sans image, la carte reste sobre.
+   Les raccourcis passent dessous, en simple ligne discrète.
    ========================================================================== */
 
-:root .ur-pagehead .ur-lede img {
-  display: block;
-  width: auto;
-  max-width: min(100%, 420px);
-  max-height: 220px;
-  margin: 0 0 14px;
-  border-radius: 14px;
+:root .ur-pagehead:has(.ur-pagehead__row > .ur-btn--primary) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 24px 32px 30px;
   border: 1px solid var(--ur-line, rgba(255, 255, 255, .1));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
-  object-fit: cover;
+  border-radius: 20px;
+  background: rgba(var(--ur-accent-rgb, 206, 182, 174), .03);
 }
-:root .ur-pagehead .ur-lede { font-size: 15px; line-height: 1.6; color: var(--ur-muted, #b8c2bf); }
+:root .ur-pagehead:has(.ur-pagehead__row > .ur-btn--primary) .ur-pagehead__star { display: none; }
+:root .ur-pagehead:has(.ur-pagehead__row > .ur-btn--primary) .ur-crumbs { margin-bottom: 26px; }
 
+/* l'image de la description = couverture, à droite, fondue vers la gauche */
+:root .ur-pagehead .ur-lede img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: 62%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+  opacity: .6;
+  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+}
+
+:root .ur-pagehead:has(.ur-pagehead__row > .ur-btn--primary) .ur-pagehead__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 110px;
+}
+:root .ur-pagehead .ur-lede {
+  max-width: 48ch;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ur-text, #eee);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
+
+/* raccourcis : une ligne discrète, pas des boutons */
 :root .ur-quicklinks {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 8px;
-  margin: 6px 0 22px;
+  gap: 6px 22px;
+  margin: 0 0 22px;
+  padding: 0 6px;
   text-align: left;
 }
 :root .ur-quicklinks a {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border: 1px solid var(--ur-line, rgba(255, 255, 255, .12));
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .02);
-  color: var(--ur-text, #eee);
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ur-muted, #9aa8a4);
   font-size: 11px;
-  line-height: 1.2;
   letter-spacing: .1em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background .2s ease, border-color .2s ease;
+  transition: color .2s ease;
 }
-:root .ur-quicklinks a:hover { background: rgba(255, 255, 255, .07); border-color: var(--ur-line-strong, rgba(255, 255, 255, .3)); }
+:root .ur-quicklinks a:hover { background: none; color: var(--ur-text, #eee); text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 640px) {
-  :root .ur-pagehead .ur-lede img { max-width: 100%; max-height: 170px; }
+  :root .ur-pagehead:has(.ur-pagehead__row > .ur-btn--primary) { padding: 18px 18px 22px; }
+  :root .ur-pagehead:has(.ur-pagehead__row > .ur-btn--primary) .ur-pagehead__row { flex-direction: column; align-items: flex-start; }
+  :root .ur-pagehead .ur-lede img { width: 100%; opacity: .35; }
 }
+
+/* ==========================================================================
+   Liste des sujets : une carte par sujet, plus d'air, dernier message lisible
+   ========================================================================== */
+:root .ur-topics .ur-list {
+  display: grid;
+  gap: 10px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+:root .ur-topics .ur-row {
+  border: 1px solid var(--ur-line, rgba(255, 255, 255, .1));
+  border-radius: 16px;
+  background: rgba(var(--ur-accent-rgb, 206, 182, 174), .035);
+  transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+:root .ur-topics .ur-row:hover {
+  border-color: rgba(var(--ur-accent-rgb, 206, 182, 174), .4);
+  background: rgba(var(--ur-accent-rgb, 206, 182, 174), .07);
+}
+:root .ur-topics .ur-row__title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+:root .ur-topics .ur-row__info { margin-top: 5px; font-size: 12.5px; color: var(--ur-muted, #9aa8a4); }
+
+/* compteurs : discrets, côte à côte */
+:root .ur-topics .ur-row__stats { gap: 20px; justify-content: flex-end; }
+:root .ur-topics .ur-num b { font-size: 15px; font-weight: 600; }
+:root .ur-topics .ur-num span { font-size: 10px; letter-spacing: .12em; color: var(--ur-muted, #9aa8a4); }
+
+/* dernier message : avatar rond, nom et date sur deux lignes sans coupure */
+:root .ur-topics .ur-row__last { gap: 12px; padding-left: 20px; border-left: 1px solid var(--ur-line, rgba(255, 255, 255, .1)); align-items: center; }
+:root .ur-topics .ur-row__avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; }
+:root .ur-topics .ur-row__avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+:root .ur-topics .ur-row__who { display: grid; gap: 2px; min-width: 0; font-size: 13px; }
+:root .ur-topics .ur-row__when { overflow: visible; text-overflow: clip; white-space: normal; font-size: 11.5px; }
+
+@media (min-width: 861px) {
+  :root .ur-topics .ur-row { grid-template-columns: 22px minmax(0, 1fr) auto 250px 24px; padding: 16px 18px 16px 14px; }
+}
+
+/* barre d'outils : boutons discrets, seul « Poster » reste plein */
+:root .ur-toolbar .ur-btn:not(.ur-btn--primary) {
+  border-color: transparent !important;
+  background: none !important;
+  color: var(--ur-muted, #9aa8a4) !important;
+}
+:root .ur-toolbar .ur-btn:not(.ur-btn--primary):hover { border-color: var(--ur-line-strong, rgba(255, 255, 255, .3)) !important; color: var(--ur-text, #eee) !important; }
