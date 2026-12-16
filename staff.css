@@ -108,3 +108,15 @@
 
 /* Mode clair : le cadre coloré des icônes avait un fond sombre fixe, on le remplace par un fond clair */
 :root.ur-light .vpf.vpf--staff .vpf-ban::after { background: rgba(255, 255, 255, .85); }
+
+
+/* ==========================================================================
+   Couleur par défaut des posts de staff (staff, chronologie, bottin)
+   --------------------------------------------------------------------------
+   Elle est indépendante de la couleur de groupe de l'auteur : un post de staff
+   garde toujours cette couleur. Pour la changer : modifier --vp-staff (R, V, B).
+   Pour forcer la couleur d'un groupe sur un post précis : ajouter vpf-g2 à vpf-g5
+   à côté de « vpf vpf--staff » (ces classes l'emportent sur ce réglage).
+   ========================================================================== */
+:root { --vp-staff: 140, 177, 152; }
+:root .vpf.vpf--staff { --vpf-grp: var(--vp-staff); }
