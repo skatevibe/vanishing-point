@@ -120,3 +120,14 @@
    ========================================================================== */
 :root { --vp-staff: 140, 177, 152; }
 :root .vpf.vpf--staff { --vpf-grp: var(--vp-staff); }
+
+
+/* Date du message (tuile « DÉC 16 ») : sur un post de staff, elle prend aussi la
+   couleur par défaut du staff et non celle du groupe de l'auteur */
+:root .ur-post:has(.vpf--staff) .ur-date {
+  --ur-accent-rgb: var(--vp-staff);
+  --ur-accent: rgb(var(--vp-staff));
+}
+:root.ur-light .ur-post:has(.vpf--staff) .ur-date {
+  --ur-accent: color-mix(in srgb, rgb(var(--vp-staff)) 62%, #000);
+}
