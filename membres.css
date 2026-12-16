@@ -1,7 +1,8 @@
 /* ==========================================================================
    vanishing point — liste des membres (membres.css)
    --------------------------------------------------------------------------
-   Cartes plein cadre : l'avatar remplit toute la carte et la délimite.
+   Cartes plein cadre : l'avatar remplit la carte, avec le double cadre et les
+   étincelles du portrait des profils, à la couleur du groupe.
    Toujours visibles : prénom nom (couleur du groupe) et faceclaim.
    Au survol : joueur·se, dernière connexion, inscription.
    Le faceclaim et le pseudo du joueur sont lus sur les profils par un petit
@@ -11,83 +12,162 @@
 :root .ur-members {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 20px;
+  gap: 26px 22px;
 }
 :root .ur-members__head { display: none; }
 
-/* la carte : l'avatar est le cadre */
+/* couleur du groupe (triplet R, V, B, variables --grp-N du CSS du forum) */
+:root .ur-members .ur-member { --m-grp: var(--grp, var(--ur-accent-rgb, 206, 182, 174)); }
+:root .ur-members .ur-member:has(.group-2) { --m-grp: var(--grp-2); }
+:root .ur-members .ur-member:has(.group-3) { --m-grp: var(--grp-3); }
+:root .ur-members .ur-member:has(.group-4) { --m-grp: var(--grp-4); }
+:root .ur-members .ur-member:has(.group-5) { --m-grp: var(--grp-5); }
+
+/* la carte : plus de fond ni de bordure propres, le double cadre s'en charge */
 :root .ur-members .ur-member {
   position: relative;
   display: block;
   aspect-ratio: 3 / 4.3;
   padding: 0;
-  overflow: hidden;
-  border-radius: 18px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   text-align: left;
   isolation: isolate;
-  transition: border-color .25s, transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s;
 }
-:root .ur-members .ur-member:hover,
-:root .ur-members .ur-member:focus-within {
-  transform: translateY(-3px);
-  border-color: var(--ur-line-strong);
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
-}
+:root .ur-members .ur-member::before,
+:root .ur-members .ur-member::after { display: block; }
 
-/* avatar plein cadre */
+/* double cadre : un contour discret, un contour à la couleur du groupe sur fond sombre */
+:root .ur-members .ur-member::before {
+  content: "";
+  position: absolute;
+  inset: 0 7px 7px 0;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 18px;
+  pointer-events: none;
+  transition: border-color .5s ease;
+}
+:root .ur-members .ur-member::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 0 7px;
+  z-index: 1;
+  border: 1px solid rgba(var(--m-grp), .9);
+  border-radius: 18px;
+  background: rgba(11, 19, 19, .86);
+  pointer-events: none;
+  transition: box-shadow .6s ease;
+}
+:root .ur-members .ur-member:hover::after,
+:root .ur-members .ur-member:focus-within::after { box-shadow: 0 0 26px -4px rgba(var(--m-grp), .55); }
+:root .ur-members .ur-member:hover::before,
+:root .ur-members .ur-member:focus-within::before { border-color: rgba(var(--m-grp), .45); }
+
+/* avatar : dans le cadre, 15px en haut et à gauche, 8px en bas et à droite */
 :root .ur-members .ur-member .ur-portrait {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  inset: 15px 8px 8px 15px;
+  z-index: 2;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
   margin: 0;
   padding: 0;
   border: 0;
   background: rgba(255, 255, 255, .04);
   box-shadow: none;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 10px;
+  transform: translateZ(0);
 }
-:root .ur-members .ur-member .ur-portrait::before { display: none; }
+/* dessous : dégradé sombre en bas + couleur du groupe dans les coins (haut gauche, bas droite) */
+:root .ur-members .ur-member .ur-portrait::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(10, 12, 11, .92) 0%, rgba(10, 12, 11, .5) 30%, transparent 56%),
+    radial-gradient(circle at 0 0, rgba(var(--m-grp), .55), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(var(--m-grp), .5), transparent 42%);
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+  pointer-events: none;
+}
+/* survol : voile plus sombre, fondu enchaîné (on anime l'opacité, jamais le dégradé) */
 :root .ur-members .ur-member .ur-portrait::after {
   content: "";
   display: block;
   position: absolute;
   inset: 0;
   height: 100%;
-  background: linear-gradient(to top, rgba(10, 12, 11, .94) 0%, rgba(10, 12, 11, .55) 32%, transparent 58%);
+  z-index: 1;
+  background: linear-gradient(to top, rgba(10, 12, 11, .97) 0%, rgba(10, 12, 11, .84) 50%, rgba(10, 12, 11, .25) 88%);
+  opacity: 0;
+  transition: opacity .6s ease;
   pointer-events: none;
 }
+:root .ur-members .ur-member:hover .ur-portrait::after,
+:root .ur-members .ur-member:focus-within .ur-portrait::after { opacity: 1; }
 :root .ur-members .ur-member .ur-portrait img {
   display: block;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   max-height: none !important;
+  aspect-ratio: auto;
   object-fit: cover;
   border-radius: 0;
-  transition: transform .7s cubic-bezier(.16, 1, .3, 1), filter .5s;
+  transform: scale(1.001);
+  transition: transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
 }
-:root .ur-members .ur-member:hover .ur-portrait img { transform: scale(1.05); filter: brightness(.7); }
-:root .ur-members .ur-member:hover .ur-portrait::after,
-:root .ur-members .ur-member:focus-within .ur-portrait::after {
-  background: linear-gradient(to top, rgba(10, 12, 11, .97) 0%, rgba(10, 12, 11, .82) 48%, rgba(10, 12, 11, .2) 85%);
-}
+:root .ur-members .ur-member:hover .ur-portrait img,
+:root .ur-members .ur-member:focus-within .ur-portrait img { transform: scale(1.06); }
 
-/* bloc d'infos collé en bas, par-dessus l'avatar */
+/* étincelles des coins : haut droite, bas gauche */
+:root .ur-members .ur-sp {
+  position: absolute;
+  z-index: 5;
+  width: 26px;
+  height: 42px;
+  top: 14px;
+  right: -6px;
+  background: rgba(var(--m-grp), .9);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 3px rgba(var(--m-grp), .4));
+  pointer-events: none;
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+:root .ur-members .ur-sp ~ .ur-sp { top: auto; right: auto; bottom: 9px; left: -1px; }
+:root .ur-members .ur-member:hover .ur-sp { transform: rotate(18deg) scale(1.12); }
+
+/* bloc d'infos, par-dessus le bas de l'avatar */
 :root .ur-members .ur-member__info {
   position: absolute;
-  inset: auto 0 0 0;
-  z-index: 1;
+  inset: auto 8px 8px 15px;
+  z-index: 3;
   display: grid;
-  gap: 4px;
+  gap: 5px;
   padding: 18px;
   pointer-events: none;
 }
 :root .ur-members .ur-member__info a { pointer-events: auto; }
-:root .ur-members .ur-member__id { display: grid; gap: 3px; min-width: 0; }
+:root .ur-members .ur-member__id { display: grid; gap: 4px; min-width: 0; }
 :root .ur-members .ur-member__name {
   margin: 0;
   font-family: var(--ur-font-display, "Instrument Serif", serif);
@@ -103,38 +183,38 @@
   font-size: 10px;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .6);
+  color: rgb(var(--m-grp));
 }
 :root .ur-members .ur-member__grp:empty { display: none; }
 
-/* faceclaim : toujours visible, sous le nom */
+/* faceclaim : toujours visible, sous le nom, avec un petit trait lumineux */
 :root .ur-members .ur-mcell--face { display: block; min-width: 0; padding: 0; border: 0; }
 :root .ur-members .ur-mcell--face .ur-mcell__l { display: none; }
 :root .ur-members .ur-mcell--face .ur-mcell__v {
   display: block;
   font-size: 13px;
   line-height: 1.3;
-  color: rgba(255, 255, 255, .78);
+  color: rgba(255, 255, 255, .82);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 :root .ur-members .ur-mcell--face .ur-mcell__v:empty { display: none; }
 
-/* détails : apparaissent au survol, sous le nom */
+/* détails : la hauteur passe de 0 à sa taille réelle (grille 0fr > 1fr), l'opacité suit en léger décalé */
 :root .ur-members .ur-member__more {
   display: grid;
-  max-height: 0;
+  grid-template-rows: 0fr;
   opacity: 0;
-  overflow: hidden;
-  margin-top: 0;
-  transition: max-height .45s cubic-bezier(.16, 1, .3, 1), opacity .3s, margin-top .3s;
+  transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1), opacity .45s ease, margin-top .6s cubic-bezier(.22, 1, .36, 1);
 }
+:root .ur-members .ur-member__rows { min-height: 0; overflow: hidden; }
 :root .ur-members .ur-member:hover .ur-member__more,
 :root .ur-members .ur-member:focus-within .ur-member__more {
-  max-height: 150px;
+  grid-template-rows: 1fr;
   opacity: 1;
   margin-top: 12px;
+  transition-delay: 0s, .08s, 0s;
 }
 :root .ur-members .ur-member__more .ur-mcell {
   display: flex;
@@ -142,7 +222,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 7px 0;
-  border-top: 1px solid rgba(255, 255, 255, .16);
+  border-top: 1px solid rgba(var(--m-grp), .4);
 }
 :root .ur-members .ur-member__more .ur-mcell__l {
   display: block;
@@ -167,20 +247,22 @@
 
 /* écrans tactiles : pas de survol, les détails restent affichés */
 @media (hover: none) {
-  :root .ur-members .ur-member__more { max-height: 150px; opacity: 1; margin-top: 10px; }
-  :root .ur-members .ur-member .ur-portrait img { filter: brightness(.8); }
+  :root .ur-members .ur-member__more { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; }
 }
 
 @media (max-width: 520px) {
-  :root .ur-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  :root .ur-members .ur-member { aspect-ratio: 3 / 5; border-radius: 14px; }
-  :root .ur-members .ur-member__info { padding: 12px; }
+  :root .ur-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  :root .ur-members .ur-member { aspect-ratio: 3 / 5; }
+  :root .ur-members .ur-member::before, :root .ur-members .ur-member::after { border-radius: 14px; }
+  :root .ur-members .ur-member .ur-portrait { border-radius: 8px; }
+  :root .ur-members .ur-member__info { padding: 10px; }
   :root .ur-members .ur-member__name { font-size: 21px; }
   :root .ur-members .ur-member__more .ur-mcell { flex-direction: column; gap: 1px; padding: 5px 0; }
   :root .ur-members .ur-member__more .ur-mcell__v { text-align: left; font-size: 11.5px; }
+  :root .ur-members .ur-sp { width: 20px; height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root .ur-members .ur-member, :root .ur-members .ur-portrait img, :root .ur-members .ur-member__more { transition: none; }
-  :root .ur-members .ur-member:hover, :root .ur-members .ur-member:hover .ur-portrait img { transform: none; }
+  :root .ur-members .ur-member *, :root .ur-members .ur-member::before, :root .ur-members .ur-member::after { transition: none !important; }
+  :root .ur-members .ur-member:hover .ur-portrait img { transform: none; }
 }
