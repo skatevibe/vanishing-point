@@ -192,8 +192,8 @@
   grid-template-columns: minmax(150px, 40%) 1fr;
   gap: 28px;
   align-items: stretch;
-  padding-top: 10px;
-  border-top: 1px solid var(--vpf-line-strong);
+  padding-top: 7px;
+  /* plus de barre au-dessus du GIF et du prenom nom ; le double cadre est remonte de 7px (voir .vpf-ban) */
 }
 
 /* Double cadre du portrait des profils : deux contours arrondis décalés (l'un discret,
@@ -227,6 +227,7 @@
   position: relative;
   min-height: 190px;
   padding: 15px 8px 8px 15px;
+  margin-top: -7px; /* remonte le double cadre : le cadre de couleur s'aligne sur la colonne du nom */
 }
 :root .vpf-ban img,
 :root .vpf-ban .vpf-tint {
