@@ -55,7 +55,7 @@
   height: 40px;
   overflow: hidden;
   border: 1px solid rgb(var(--vpb));
-  border-radius: 8px;
+  border-radius: 50%;
   background: var(--vpf-bg-deep);
 }
 :root .vpf.vpf--staff .vpb-img img {
@@ -102,3 +102,6 @@
   :root .vpf.vpf--staff .vpb-row > span { grid-column: 2; }
   :root .vpf.vpf--staff .vpb-row--tete { display: none; }
 }
+
+/* Avatar en niveaux de gris quand le statut est « Pris » (ni libre, ni réservé) */
+:root .vpf.vpf--staff .vpb-row:has(> em:not(.vpb-libre):not(.vpb-reserve)) .vpb-img img { filter: grayscale(.85); }
