@@ -3,15 +3,50 @@
    --------------------------------------------------------------------------
    Cartes plein cadre : l'avatar remplit la carte, avec le double cadre et les
    étincelles du portrait des profils, à la couleur du groupe.
-   Toujours visibles : prénom nom (couleur du groupe) et faceclaim.
-   Au survol : joueur·se, dernière connexion, inscription.
+   Toujours visibles : prénom nom (couleur du groupe) et nom du joueur.
+   Au survol : faceclaim, dernière connexion, inscription.
    Le faceclaim et le pseudo du joueur sont lus sur les profils par un petit
    script de la page (memberlist_body).
    ========================================================================== */
 
+/* mise en page : filtre en colonne à gauche, cartes à droite */
+:root .ur-mlayout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+:root .ur-mlayout .ur-filter {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 18px;
+  padding: 20px 18px 18px;
+  border-radius: 18px;
+}
+:root .ur-mlayout .ur-filter::before {
+  content: "Filtrer";
+  font-family: var(--ur-font-display, "Instrument Serif", serif);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ur-text);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ur-line);
+}
+:root .ur-mlayout .ur-filter .ur-filter__field { display: grid; gap: 7px; width: 100%; min-width: 0; margin: 0; }
+:root .ur-mlayout .ur-filter input[type="text"],
+:root .ur-mlayout .ur-filter select { width: 100%; min-width: 0; box-sizing: border-box; }
+:root .ur-mlayout .ur-filter .ur-btn { width: 100%; justify-content: center; }
+@media (max-width: 900px) {
+  :root .ur-mlayout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  :root .ur-mlayout .ur-filter { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root .ur-mlayout .ur-filter::before { grid-column: 1 / -1; }
+  :root .ur-mlayout .ur-filter .ur-btn { grid-column: 1 / -1; }
+}
+
 :root .ur-members {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 26px 22px;
 }
 :root .ur-members__head { display: none; }
@@ -144,8 +179,8 @@
   z-index: 5;
   width: 26px;
   height: 42px;
-  top: 14px;
-  right: -6px;
+  top: 15px;
+  right: 0;
   background: rgba(var(--m-grp), .9);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C51.6 38 62 48.4 95 50C62 51.6 51.6 62 50 95C48.4 62 38 51.6 5 50C38 48.4 48.4 38 50 5Z' fill='%23000' stroke='%23000' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat;
@@ -153,7 +188,7 @@
   pointer-events: none;
   transition: transform .8s cubic-bezier(.22, 1, .36, 1);
 }
-:root .ur-members .ur-sp ~ .ur-sp { top: auto; right: auto; bottom: 9px; left: -1px; }
+:root .ur-members .ur-sp ~ .ur-sp { top: auto; right: auto; bottom: 10px; left: 7px; }
 :root .ur-members .ur-member:hover .ur-sp { transform: rotate(18deg) scale(1.12); }
 
 /* bloc d'infos, par-dessus le bas de l'avatar */
@@ -187,7 +222,7 @@
 }
 :root .ur-members .ur-member__grp:empty { display: none; }
 
-/* faceclaim : toujours visible, sous le nom, avec un petit trait lumineux */
+/* nom du joueur : toujours visible, sous le nom du personnage */
 :root .ur-members .ur-mcell--face { display: block; min-width: 0; padding: 0; border: 0; }
 :root .ur-members .ur-mcell--face .ur-mcell__l { display: none; }
 :root .ur-members .ur-mcell--face .ur-mcell__v {
@@ -200,6 +235,7 @@
   white-space: nowrap;
 }
 :root .ur-members .ur-mcell--face .ur-mcell__v:empty { display: none; }
+:root .ur-members .ur-mcell--face .ur-mcell__v::before { content: "par "; color: rgba(var(--m-grp), 1); font-style: italic; }
 
 /* détails : la hauteur passe de 0 à sa taille réelle (grille 0fr > 1fr), l'opacité suit en léger décalé */
 :root .ur-members .ur-member__more {
@@ -217,31 +253,28 @@
   transition-delay: 0s, .08s, 0s;
 }
 :root .ur-members .ur-member__more .ur-mcell {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 0;
+  display: grid;
+  gap: 2px;
+  padding: 7px 0 6px;
   border-top: 1px solid rgba(var(--m-grp), .4);
 }
 :root .ur-members .ur-member__more .ur-mcell__l {
   display: block;
-  flex: none;
   font-family: var(--ur-font-mono, "Geist Mono", monospace);
-  font-size: 10px;
-  letter-spacing: .14em;
+  font-size: 9.5px;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, .55);
 }
 :root .ur-members .ur-member__more .ur-mcell__v {
   min-width: 0;
-  text-align: right;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.3;
   color: #fff;
-  white-space: normal;
-  text-overflow: clip;
-  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 :root .ur-members .ur-mcell__v:empty::before { content: "—"; opacity: .5; }
 
@@ -257,8 +290,8 @@
   :root .ur-members .ur-member .ur-portrait { border-radius: 8px; }
   :root .ur-members .ur-member__info { padding: 10px; }
   :root .ur-members .ur-member__name { font-size: 21px; }
-  :root .ur-members .ur-member__more .ur-mcell { flex-direction: column; gap: 1px; padding: 5px 0; }
-  :root .ur-members .ur-member__more .ur-mcell__v { text-align: left; font-size: 11.5px; }
+  :root .ur-members .ur-member__more .ur-mcell { padding: 5px 0 4px; }
+  :root .ur-members .ur-member__more .ur-mcell__v { font-size: 11.5px; }
   :root .ur-members .ur-sp { width: 20px; height: 32px; }
 }
 
