@@ -1,0 +1,60 @@
+/* ==========================================================================
+   vanishing point — chronologie (chrono.css)
+   --------------------------------------------------------------------------
+   Variante du post de staff : <div class="vpf vpf--staff"> avec une frise
+   chronologique (<ul class="vpf-frise">, la même liste que la fiche).
+   Charger avec fiche.css et staff.css. Le HTML est dans modele-chrono.html.
+   ========================================================================== */
+
+/* Frise : date à gauche, trait vertical avec un point par événement, texte à droite */
+:root .vpf.vpf--staff ul.vpf-frise {
+  --vpc-date: 104px;
+  --vpc-gap: 30px;
+  position: relative;
+  padding: 0;
+  margin: 0;
+}
+/* le trait vertical */
+:root .vpf.vpf--staff ul.vpf-frise::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: calc(var(--vpc-date) + var(--vpc-gap) / 2);
+  width: 1px;
+  background: linear-gradient(180deg, rgba(var(--vpf-grp), .7), var(--vpf-line-strong) 30%, var(--vpf-line-strong));
+}
+:root .vpf.vpf--staff .vpf-frise li {
+  position: relative;
+  grid-template-columns: var(--vpc-date) minmax(0, 1fr);
+  column-gap: var(--vpc-gap);
+  padding: 14px 0 18px;
+  border-top: 0;
+}
+/* le point de chaque événement */
+:root .vpf.vpf--staff .vpf-frise li::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: calc(var(--vpc-date) + var(--vpc-gap) / 2 - 4px);
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--vpf-accent);
+  border-radius: 50%;
+  background: var(--vpf-bg);
+}
+/* le dernier (le présent) : point plein */
+:root .vpf.vpf--staff .vpf-frise li:last-of-type::before { background: var(--vpf-accent); box-shadow: 0 0 10px rgba(var(--vpf-grp), .6); }
+:root .vpf.vpf--staff .vpf-frise li > span { text-align: right; padding-top: 4px; }
+:root .vpf.vpf--staff .vpf-frise li > b { font-weight: 500; }
+:root .vpf.vpf--staff .vpf-frise li > p { margin: 0; line-height: var(--vp-lh-body, 1.6); }
+
+/* Message étroit : trait à gauche, date au-dessus du texte */
+@container vpf (max-width: 560px) {
+  :root .vpf.vpf--staff ul.vpf-frise::before { left: 4px; }
+  :root .vpf.vpf--staff .vpf-frise li { grid-template-columns: minmax(0, 1fr); padding-left: 24px; }
+  :root .vpf.vpf--staff .vpf-frise li::before { left: 0; }
+  :root .vpf.vpf--staff .vpf-frise li > span { grid-row: auto; text-align: left; padding-top: 0; }
+  :root .vpf.vpf--staff .vpf-frise li > b,
+  :root .vpf.vpf--staff .vpf-frise li > p { grid-column: 1; }
+}
