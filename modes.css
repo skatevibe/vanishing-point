@@ -30,19 +30,15 @@
 
 /* profil réduit : seulement le prénom et le nom, écrits à la verticale (lus de bas en haut) */
 :root.vp-read:has(.ur-post) .ur-post__profile { align-items: center; gap: 0; padding: 22px 6px 22px 0; }
+/* tout le reste de la colonne (avatar, rang, panneau de champs, liens, contact…) disparaît */
 :root.vp-read:has(.ur-post) .ur-post__profile::after,
-:root.vp-read:has(.ur-post) .ur-portrait,
-:root.vp-read:has(.ur-post) .ur-post__rank,
-:root.vp-read:has(.ur-post) .ur-post__sep,
-:root.vp-read:has(.ur-post) .ur-tabs,
-:root.vp-read:has(.ur-post) .ur-links,
-:root.vp-read:has(.ur-post) .ur-contact { display: none !important; }
+:root.vp-read:has(.ur-post) .ur-post__profile > :not(.ur-post__name) { display: none !important; }
 :root.vp-read:has(.ur-post) .ur-post__name {
-  max-height: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-height: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; line-height: 1.2;
 }
 /* le thème donne au lien du pseudo sa propre taille : on la fixe ici */
-:root.vp-read:has(.ur-post) .ur-post__name a { font-size: 17px !important; line-height: 1.2 !important; }
+:root.vp-read:has(.ur-post) .ur-post__name a { font-size: 23px !important; line-height: 1.2 !important; }
 
 /* moins de distractions autour (la barre du haut et le bandeau du message restent comme d'habitude) */
 :root.vp-read:has(.ur-post) .ur-annexes,
