@@ -192,8 +192,7 @@
   grid-template-columns: minmax(150px, 40%) 1fr;
   gap: 28px;
   align-items: stretch;
-  padding-top: 10px;
-  border-top: 1px solid var(--vpf-line-strong);
+  padding-top: 0; /* plus de barre au-dessus du GIF et du prenom nom */
 }
 
 /* Double cadre du portrait des profils : deux contours arrondis décalés (l'un discret,
