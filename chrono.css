@@ -10,6 +10,7 @@
 :root .vpf.vpf--staff ul.vpf-frise {
   --vpc-date: 104px;
   --vpc-gap: 30px;
+  --vpc-pad: 18px;
   position: relative;
   padding: 0;
   margin: 0;
@@ -20,7 +21,7 @@
   position: absolute;
   top: 18px;
   bottom: 18px;
-  left: calc(var(--vpc-date) + var(--vpc-gap) / 2);
+  left: calc(var(--vpc-pad) + var(--vpc-date) + var(--vpc-gap) / 2);
   width: 1px;
   background: linear-gradient(180deg, rgba(var(--vpf-grp), .7), var(--vpf-line-strong) 30%, var(--vpf-line-strong));
 }
@@ -28,7 +29,7 @@
   position: relative;
   grid-template-columns: var(--vpc-date) minmax(0, 1fr);
   column-gap: var(--vpc-gap);
-  padding: 14px 0 18px;
+  padding: 14px var(--vpc-pad) 18px;
   border-top: 0;
 }
 /* le point de chaque événement */
@@ -36,7 +37,7 @@
   content: "";
   position: absolute;
   top: 19px;
-  left: calc(var(--vpc-date) + var(--vpc-gap) / 2 - 4px);
+  left: calc(var(--vpc-pad) + var(--vpc-date) + var(--vpc-gap) / 2 - 4px);
   width: 9px;
   height: 9px;
   border: 1px solid var(--vpf-accent);
@@ -51,10 +52,17 @@
 
 /* Message étroit : trait à gauche, date au-dessus du texte */
 @container vpf (max-width: 560px) {
-  :root .vpf.vpf--staff ul.vpf-frise::before { left: 4px; }
-  :root .vpf.vpf--staff .vpf-frise li { grid-template-columns: minmax(0, 1fr); padding-left: 24px; }
-  :root .vpf.vpf--staff .vpf-frise li::before { left: 0; }
+  :root .vpf.vpf--staff ul.vpf-frise::before { left: calc(var(--vpc-pad) + 4px); }
+  :root .vpf.vpf--staff .vpf-frise li { grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--vpc-pad) + 24px); }
+  :root .vpf.vpf--staff .vpf-frise li::before { left: var(--vpc-pad); }
   :root .vpf.vpf--staff .vpf-frise li > span { grid-row: auto; text-align: left; padding-top: 0; }
   :root .vpf.vpf--staff .vpf-frise li > b,
   :root .vpf.vpf--staff .vpf-frise li > p { grid-column: 1; }
 }
+
+/* Fond de la frise : celui du thème (le fond sombre fixe de la fiche ne convient pas au mode clair) */
+:root .vpf.vpf--staff ul.vpf-frise { background: var(--vpf-well); }
+
+/* Mode clair : dates plus foncées pour rester lisibles */
+:root.ur-light .vpf.vpf--staff .vpf-frise li > span { color: color-mix(in srgb, var(--vpf-accent) 55%, var(--vpf-text)); }
+:root.ur-light .vpf.vpf--staff .vpf-frise li:last-of-type > span { color: var(--vpf-text); }
