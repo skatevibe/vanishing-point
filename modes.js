@@ -1,6 +1,6 @@
 /* vanishing point — modes d'affichage (modes.js)
    - bouton « Animations » à 3 niveaux : complètes → réduites → aucune
-   - bouton « Mode lecture » sur les pages de sujet
+   - bouton « Mode lecture » sur les pages de sujet (en haut, à côté de « Répondre au sujet »)
    Le choix est gardé dans le navigateur du membre (localStorage). Le style est dans modes.css. */
 (function () {
   "use strict";
@@ -43,17 +43,19 @@
     dock.insertBefore(b, apres ? apres.nextSibling : null);
   }
 
-  function boutonLecture(dock, apres) {
-    if (!document.querySelector(".ur-post") || dock.querySelector(".vd-read")) return;
+  // bouton « Mode lecture » : en haut du sujet, à côté de « Répondre au sujet »
+  function boutonLecture() {
+    if (!document.querySelector(".ur-post") || document.querySelector(".vd-read")) return;
+    var zone = document.querySelector(".ur-topicbar__actions");
+    if (!zone) return;
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "vd-read";
-    b.innerHTML = "<i></i>";
+    b.className = "ur-btn vd-read";
+    b.innerHTML = "<i></i><span>Mode lecture</span>";
     function maj() {
       var on = R.classList.contains("vp-read");
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.title = on ? "Quitter le mode lecture" : "Mode lecture : profil réduit, moins de décor";
-      b.setAttribute("aria-label", b.title);
     }
     b.addEventListener("click", function () {
       var on = R.classList.toggle("vp-read");
@@ -61,11 +63,14 @@
       maj();
     });
     maj();
-    dock.insertBefore(b, apres ? apres.nextSibling : null);
+    var rep = zone.querySelector("a[href*='mode=reply']");
+    zone.insertBefore(b, rep || zone.firstChild);
   }
 
   appliquerAnim(niveau());
   if (lire("vp-read", "off") === "on") R.classList.add("vp-read");
+
+  boutonLecture();
 
   // le dock est construit un peu plus tard par le thème : on attend qu'il soit prêt
   var essais = 0;
@@ -73,9 +78,7 @@
     var dock = document.querySelector(".vdock");
     var theme = dock && dock.querySelector(".ur-theme");
     if (theme) {
-      var ancien = dock.querySelector(".vd-anim");
       boutonAnim(dock, theme);
-      boutonLecture(dock, dock.querySelector(".vd-anim") || theme);
       return;
     }
     if (++essais < 60) setTimeout(attendre, 150);
