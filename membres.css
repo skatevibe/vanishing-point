@@ -198,7 +198,7 @@
   z-index: 3;
   display: grid;
   gap: 5px;
-  padding: 18px 18px 34px 22px;
+  padding: 18px 18px 26px 22px;
   pointer-events: none;
 }
 :root .ur-members .ur-member__info a { pointer-events: auto; }
@@ -288,7 +288,7 @@
   :root .ur-members .ur-member { aspect-ratio: 3 / 5; }
   :root .ur-members .ur-member::before, :root .ur-members .ur-member::after { border-radius: 14px; }
   :root .ur-members .ur-member .ur-portrait { border-radius: 8px; }
-  :root .ur-members .ur-member__info { padding: 10px 10px 26px 14px; }
+  :root .ur-members .ur-member__info { padding: 10px 10px 20px 14px; }
   :root .ur-members .ur-member__name { font-size: 21px; }
   :root .ur-members .ur-member__more .ur-mcell { padding: 5px 0 4px; }
   :root .ur-members .ur-member__more .ur-mcell__v { font-size: 11.5px; }
