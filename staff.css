@@ -101,8 +101,7 @@
   mask: var(--vpf-star) center / contain no-repeat;
 }
 :root .vpf.vpf--staff .vpf-intro > div {
-  font-family: var(--vp-serif, "Instrument Serif", serif);
-  font-size: 19px;
-  line-height: 1.35;
+  font-size: 15.5px;
+  line-height: var(--vp-lh-body, 1.6);
   color: var(--vpf-text);
 }
