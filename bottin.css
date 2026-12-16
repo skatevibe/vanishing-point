@@ -1,35 +1,60 @@
 /* ==========================================================================
    vanishing point — bottin d'avatars (bottin.css)
    --------------------------------------------------------------------------
-   Variante du post de staff : <div class="vpf vpf--staff"> avec une grille de
-   cartes (.vpb-*). Charger avec fiche.css et staff.css. Le HTML est dans
-   modele-bottin-avatars.html.
+   Variante du post de staff : <div class="vpf vpf--staff"> avec une liste
+   (une ligne par avatar). Charger avec fiche.css et staff.css.
+   Le HTML est dans modele-bottin-avatars.html.
+   Couleur de groupe de la ligne : vpb-g2 (vert), vpb-g3 (rouge), vpb-g4 (bleu),
+   vpb-g5 (violet). Sans classe : la couleur du message.
    ========================================================================== */
 
-/* Grille : autant de colonnes que la largeur du message le permet */
-:root .vpf.vpf--staff .vpb-grid {
+/* Liste : un seul bloc, une ligne par avatar */
+:root .vpf.vpf--staff .vpb-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-  gap: 14px;
+  gap: 8px;
 }
 
-/* Carte : portrait, puis nom et faceclaim dessous */
-:root .vpf.vpf--staff .vpb-card {
-  position: relative;
+/* Ligne : mini image | faceclaim | personnage | joueur | statut */
+:root .vpf.vpf--staff .vpb-row {
+  --vpb: var(--vpf-grp);
   display: grid;
-  gap: 2px;
+  grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) 84px;
+  gap: 14px;
+  align-items: center;
   min-width: 0;
-  padding: 8px 8px 10px;
+  padding: 8px 14px 8px 10px;
   border: 1px solid var(--vpf-line);
-  border-radius: 12px;
+  border-left: 3px solid rgb(var(--vpb));
+  border-radius: 10px;
   background: var(--vpf-well);
 }
+:root .vpf.vpf--staff .vpb-g2 { --vpb: var(--grp-2, 140, 177, 152); }
+:root .vpf.vpf--staff .vpb-g3 { --vpb: var(--grp-3, 176, 94, 88); }
+:root .vpf.vpf--staff .vpb-g4 { --vpb: var(--grp-4, 127, 156, 195); }
+:root .vpf.vpf--staff .vpb-g5 { --vpb: var(--grp-5, 170, 151, 181); }
+
+/* Ligne d'intitulés */
+:root .vpf.vpf--staff .vpb-row--tete {
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 0;
+  background: none;
+}
+:root .vpf.vpf--staff .vpb-row--tete > span {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+}
+
+/* Mini image */
 :root .vpf.vpf--staff .vpb-img {
   position: relative;
-  margin-bottom: 8px;
-  aspect-ratio: 3 / 4;
+  width: 40px;
+  height: 40px;
   overflow: hidden;
-  border: 1px solid rgba(var(--vpf-grp), .55);
+  border: 1px solid rgb(var(--vpb));
   border-radius: 8px;
   background: var(--vpf-bg-deep);
 }
@@ -42,51 +67,38 @@
   max-width: none !important;
   object-fit: cover;
 }
-/* léger dégradé de groupe dans les coins, comme les icônes */
-:root .vpf.vpf--staff .vpb-img::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 0 0, rgba(var(--vpf-grp), .35), transparent 45%),
-    radial-gradient(circle at 100% 100%, rgba(var(--vpf-grp), .35), transparent 45%);
-}
-:root .vpf.vpf--staff .vpb-card > b {
-  font-family: var(--vp-serif, "Instrument Serif", serif);
-  font-weight: 400;
-  font-size: 19px;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: .02em;
-  overflow-wrap: anywhere;
-}
-:root .vpf.vpf--staff .vpb-card > span {
-  font-family: var(--vp-mono, "Geist Mono", monospace);
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--vpf-muted);
-  overflow-wrap: anywhere;
-}
 
-/* Pastille d'état sur l'image : libre (couleur du groupe) ou pris (discret) */
-:root .vpf.vpf--staff .vpb-card > em {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  padding: 2px 8px;
-  border: 1px solid var(--vpf-accent);
+/* Textes */
+:root .vpf.vpf--staff .vpb-row > b {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+:root .vpf.vpf--staff .vpb-row > span { overflow-wrap: anywhere; color: var(--vpf-text); }
+:root .vpf.vpf--staff .vpb-row > span:last-of-type { color: var(--vpf-muted); }
+
+/* Statut : réservé / pris (libre : à la couleur du groupe) */
+:root .vpf.vpf--staff .vpb-row > em {
+  justify-self: end;
+  padding: 2px 10px;
+  border: 1px solid var(--vpf-line-strong);
   border-radius: 999px;
-  background: rgba(11, 19, 19, .78);
   font-style: normal;
   font-family: var(--vp-mono, "Geist Mono", monospace);
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--vpf-accent);
+  color: var(--vpf-muted);
+  white-space: nowrap;
 }
-:root .vpf.vpf--staff .vpb-card--pris { opacity: .72; }
-:root .vpf.vpf--staff .vpb-card--pris > em { border-color: var(--vpf-line-strong); color: var(--vpf-muted); }
-:root .vpf.vpf--staff .vpb-card--pris .vpb-img img { filter: grayscale(.85); }
+:root .vpf.vpf--staff .vpb-row > em.vpb-libre { border-color: rgb(var(--vpb)); color: rgb(var(--vpb)); }
+:root .vpf.vpf--staff .vpb-row > em.vpb-reserve { border-style: dashed; color: var(--vpf-text); }
+
+/* Message étroit : deux lignes par avatar */
+@container vpf (max-width: 560px) {
+  :root .vpf.vpf--staff .vpb-row { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 2px; }
+  :root .vpf.vpf--staff .vpb-row > .vpb-img { grid-row: 1 / span 3; }
+  :root .vpf.vpf--staff .vpb-row > em { grid-column: 3; grid-row: 1; }
+  :root .vpf.vpf--staff .vpb-row > b,
+  :root .vpf.vpf--staff .vpb-row > span { grid-column: 2; }
+  :root .vpf.vpf--staff .vpb-row--tete { display: none; }
+}

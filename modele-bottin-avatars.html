@@ -29,27 +29,21 @@
 <div>Comment réserver un avatar, ce qu'il faut préciser, à qui s'adresser.</div>
 </div>
 
-<!-- ===== AVATARS LIBRES : une carte par avatar. Copiez une carte (de <div class="vpb-card"> jusqu'à son </div> final) pour en ajouter. ===== -->
+<!-- ===== LISTE : une ligne par avatar. Copiez une ligne (de <div class="vpb-row"> jusqu'à son </div> final) pour en ajouter. ===== -->
 <div class="vpf-box">
-<p class="vpf-t"><span class="vpf-tl"><i>A</i>vatars libres</span></p>
-<div class="vpb-grid">
+<p class="vpf-t"><span class="vpf-tl"><i>L</i>es avatars</span></p>
+<div class="vpb-list">
 
-<!-- Image : adresse dans src, sur UNE seule ligne. Format portrait de préférence. -->
-<div class="vpb-card"><em>Libre</em><div class="vpb-img"><img src="ADRESSE-AVATAR" alt=""></div><b>Prénom Nom</b><span>Faceclaim · 25 ans</span></div>
-<div class="vpb-card"><em>Libre</em><div class="vpb-img"><img src="ADRESSE-AVATAR" alt=""></div><b>Prénom Nom</b><span>Faceclaim · 30 ans</span></div>
-<div class="vpb-card"><em>Libre</em><div class="vpb-img"><img src="ADRESSE-AVATAR" alt=""></div><b>Prénom Nom</b><span>Faceclaim · 22 ans</span></div>
-<div class="vpb-card"><em>Libre</em><div class="vpb-img"><img src="ADRESSE-AVATAR" alt=""></div><b>Prénom Nom</b><span>Faceclaim · 28 ans</span></div>
+<!-- Intitulés (laissez tel quel) -->
+<div class="vpb-row vpb-row--tete"><i></i><span>Faceclaim</span><span>Personnage</span><span>Joueur</span><span></span></div>
 
-</div>
-</div>
-
-<!-- ===== AVATARS PRIS : même carte avec vpb-card--pris et la pastille « Pris » ===== -->
-<div class="vpf-box">
-<p class="vpf-t"><span class="vpf-tl"><i>A</i>vatars pris</span></p>
-<div class="vpb-grid">
-
-<div class="vpb-card vpb-card--pris"><em>Pris</em><div class="vpb-img"><img src="ADRESSE-AVATAR" alt=""></div><b>Prénom Nom</b><span>Faceclaim · Pseudo du joueur</span></div>
-<div class="vpb-card vpb-card--pris"><em>Pris</em><div class="vpb-img"><img src="ADRESSE-AVATAR" alt=""></div><b>Prénom Nom</b><span>Faceclaim · Pseudo du joueur</span></div>
+<!-- Mini image : adresse dans src, sur UNE seule ligne.
+Couleur du groupe (facultative) : ajoutez vpb-g2 (vert), vpb-g3 (rouge), vpb-g4 (bleu) ou vpb-g5 (violet) après vpb-row.
+Statut : <em>Pris</em>, <em class="vpb-reserve">Réservé</em> ou <em class="vpb-libre">Libre</em> (laissez les champs joueur et personnage vides si libre). -->
+<div class="vpb-row vpb-g2"><div class="vpb-img"><img src="ADRESSE-IMAGE" alt=""></div><b>Nom du faceclaim</b><span>Prénom Nom</span><span>Pseudo</span><em>Pris</em></div>
+<div class="vpb-row vpb-g3"><div class="vpb-img"><img src="ADRESSE-IMAGE" alt=""></div><b>Nom du faceclaim</b><span>Prénom Nom</span><span>Pseudo</span><em class="vpb-reserve">Réservé</em></div>
+<div class="vpb-row vpb-g4"><div class="vpb-img"><img src="ADRESSE-IMAGE" alt=""></div><b>Nom du faceclaim</b><span>Prénom Nom</span><span>Pseudo</span><em>Pris</em></div>
+<div class="vpb-row"><div class="vpb-img"><img src="ADRESSE-IMAGE" alt=""></div><b>Nom du faceclaim</b><span></span><span></span><em class="vpb-libre">Libre</em></div>
 
 </div>
 </div>
