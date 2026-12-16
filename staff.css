@@ -21,8 +21,8 @@
 }
 :root .vpf.vpf--staff .vpf-ban img { width: calc(100% - 19px) !important; height: calc(100% - 19px) !important; }
 :root .vpf.vpf--staff .vpf-ban .vpf-sp { width: 22px; height: 34px; }
-:root .vpf.vpf--staff .vpf-ban .vpf-sp { top: 6px; right: -6px; }
-:root .vpf.vpf--staff .vpf-ban .vpf-sp ~ .vpf-sp { top: auto; right: auto; bottom: 3px; left: -5px; }
+:root .vpf.vpf--staff .vpf-ban .vpf-sp { top: -11px; right: -11px; }
+:root .vpf.vpf--staff .vpf-ban .vpf-sp ~ .vpf-sp { top: auto; right: auto; bottom: -17px; left: -6px; }
 
 /* --- Titre plus petit, collé à gauche --- */
 :root .vpf.vpf--staff .vpf-id { grid-template-rows: auto auto; gap: 8px; }
