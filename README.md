@@ -66,7 +66,7 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/typo.css");
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/fiche.css");
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/ajustements.css");
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.26.0/aesthetic.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.27.0/aesthetic.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -97,12 +97,12 @@ Pour un nouveau groupe N : ajouter `--grp-N` dans le CSS du forum, puis recopier
 
 ## Codes aesthetic (aesthetic.css)
 
-`aesthetic.css` donne aux membres des balises courtes pour mettre en forme leurs messages, sans `class` : `<vx>texte</vx>`. Chaque balise a un dessin à elle (24 codes : texte, couleurs, blocs) et suit la grille de typo.css et les variables du forum. Les couleurs de groupe lisent `--grp-2` à `--grp-5`. Les balises sont listées dans le sujet « Aesthetic » du forum. Elles demandent le réglage « HTML non protégé ».
+`aesthetic.css` donne aux membres des balises courtes pour mettre en forme leurs messages, sans `class` : `<vx>texte</vx>`. Chaque balise a un dessin à elle (24 codes : polices, décors, couleurs, blocs ; le spoiler reste celui du forum) et suit la grille de typo.css et les variables du forum. Les couleurs de groupe lisent `--grp-2` à `--grp-5`. Les balises sont listées dans le sujet « Aesthetic » du forum. Elles demandent le réglage « HTML non protégé ».
 
 ## Publier une nouvelle version
 
 1. Modifier le CSS, commit, push.
-2. Créer une étiquette : `git tag v1.26.0 && git push --tags`.
+2. Créer une étiquette : `git tag v1.27.0 && git push --tags`.
 3. Changer le numéro de version dans les liens du forum.
 
 jsDelivr garde les branches en cache jusqu'à 12 h. Les étiquettes évitent l'attente.
