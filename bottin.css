@@ -18,7 +18,7 @@
 :root .vpf.vpf--staff .vpb-row {
   --vpb: var(--vpf-grp);
   display: grid;
-  grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr) 84px;
+  grid-template-columns: 40px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.1fr) 84px;
   gap: 14px;
   align-items: center;
   min-width: 0;
@@ -163,3 +163,11 @@
 :root .vpf.vpf--staff .vpb-tri[data-tri]::after { content: " ▲"; color: var(--vpf-accent); font-size: 9px; }
 :root .vpf.vpf--staff .vpb-tri[data-tri="desc"]::after { content: " ▼"; }
 :root .vpf.vpf--staff .vpb-vide { padding: 14px; text-align: center; color: var(--vpf-muted); }
+
+/* Nom du faceclaim sur une seule ligne (les noms trop longs sont coupés avec « … ») */
+:root .vpf.vpf--staff .vpb-row > b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
