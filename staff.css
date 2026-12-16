@@ -105,3 +105,6 @@
   line-height: var(--vp-lh-body, 1.6);
   color: var(--vpf-text);
 }
+
+/* Mode clair : le cadre coloré des icônes avait un fond sombre fixe, on le remplace par un fond clair */
+:root.ur-light .vpf.vpf--staff .vpf-ban::after { background: rgba(255, 255, 255, .85); }
