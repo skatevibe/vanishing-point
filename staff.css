@@ -59,3 +59,22 @@
 /* --- Étincelles : seulement celles à l'extérieur des deux icônes (haut droite de la 2e, bas gauche de la 1re) --- */
 :root .vpf.vpf--staff .vpf-ico2 > .vpf-ban:first-of-type .vpf-sp:not(.vpf-sp ~ .vpf-sp) { display: none; }
 :root .vpf.vpf--staff .vpf-ico2 > .vpf-ban ~ .vpf-ban .vpf-sp ~ .vpf-sp { display: none; }
+
+/* --- Trait vertical entre les deux champs sous le titre (le sélecteur « ~ » passe par-dessus les <br> du forum) --- */
+:root .vpf.vpf--staff .vpf-bar > div ~ div { padding-left: 16px; border-left: 1px solid var(--vpf-line); }
+
+/* --- Introduction / note, avant le premier encadré --- */
+:root .vpf.vpf--staff .vpf-intro {
+  display: grid;
+  gap: 4px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid rgba(var(--vpf-grp), .6);
+}
+:root .vpf.vpf--staff .vpf-intro > span {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: var(--vp-meta-size, 12px);
+  letter-spacing: var(--vp-track-caps, .12em);
+  text-transform: uppercase;
+  color: var(--vpf-accent);
+}
+:root .vpf.vpf--staff .vpf-intro > div { line-height: var(--vp-lh-body, 1.6); overflow-wrap: anywhere; }
