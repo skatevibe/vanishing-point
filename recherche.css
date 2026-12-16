@@ -82,3 +82,24 @@
   :root .ur-hit__body { padding: 18px 18px 22px; }
   :root .ur-hit__msg { max-height: 190px; }
 }
+
+/* « Voir tout le message » : le message s'ouvre en entier, à taille réelle */
+:root .ur-hit__more {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--ur-line-strong, rgba(255, 255, 255, .2));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ur-text, #eee);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+:root .ur-hit__more[hidden] { display: none; }
+:root .ur-hit__more:hover { background: rgba(255, 255, 255, .06); border-color: var(--ur-text, #eee); }
+:root .ur-hit.is-open .ur-hit__msg { max-height: none; -webkit-mask-image: none; mask-image: none; }
+:root .ur-hit.is-open .ur-hit__msg .vpf { zoom: 1; pointer-events: auto; }
