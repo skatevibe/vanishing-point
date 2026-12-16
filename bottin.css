@@ -105,3 +105,61 @@
 
 /* Avatar en niveaux de gris quand le statut est « Pris » (ni libre, ni réservé) */
 :root .vpf.vpf--staff .vpb-row:has(> em:not(.vpb-libre):not(.vpb-reserve)) .vpb-img img { filter: grayscale(.85); }
+
+/* ==========================================================================
+   Recherche, filtres et tri (bottin.js)
+   ========================================================================== */
+:root .vpf.vpf--staff .vpb-row[hidden] { display: none; }
+
+:root .vpf.vpf--staff .vpb-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+:root .vpf.vpf--staff .vpb-q {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 10px;
+  background: var(--vpf-well);
+  color: var(--vpf-text);
+  font: inherit;
+  font-size: 13.5px;
+}
+:root .vpf.vpf--staff .vpb-q:focus { outline: none; border-color: var(--vpf-accent); }
+:root .vpf.vpf--staff .vpb-q::placeholder { color: var(--vpf-muted); }
+
+:root .vpf.vpf--staff .vpb-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+:root .vpf.vpf--staff .vpb-puce {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--vpf-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vpf-muted);
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+:root .vpf.vpf--staff .vpb-puce:hover { color: var(--vpf-text); }
+:root .vpf.vpf--staff .vpb-puce.is-on { border-color: var(--vpf-accent); color: var(--vpf-accent); background: rgba(var(--vpf-grp), .1); }
+:root .vpf.vpf--staff .vpb-nb {
+  margin-left: auto;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+}
+
+/* intitulés cliquables pour trier */
+:root .vpf.vpf--staff .vpb-tri { cursor: pointer; user-select: none; }
+:root .vpf.vpf--staff .vpb-tri:hover { color: var(--vpf-text); }
+:root .vpf.vpf--staff .vpb-tri[data-tri]::after { content: " ▲"; color: var(--vpf-accent); font-size: 9px; }
+:root .vpf.vpf--staff .vpb-tri[data-tri="desc"]::after { content: " ▼"; }
+:root .vpf.vpf--staff .vpb-vide { padding: 14px; text-align: center; color: var(--vpf-muted); }
