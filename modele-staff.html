@@ -1,45 +1,60 @@
-<div class="vps">
-<!-- Modèle de post de staff : ne changez que les TEXTES, jamais les balises ni les class="...". -->
-<!-- ATTENTION : aucun espace en début de ligne (le forum les transforme en espaces insécables). -->
-<!-- Couleur : celle du groupe de l'auteur. Pour la forcer : <div class="vps vps-g3"> (g2 vert, g3 rouge, g4 bleu, g5 violet). -->
+<div class="vpf">
+<!-- Modèle de post de staff : ne changez que les TEXTES, jamais les balises ni les class="...". Ces commentaires sont invisibles. -->
+<!-- ATTENTION : ne mettez AUCUN espace en début de ligne (pas d'indentation). Le forum les transforme en espaces insécables et la mise en page se décale. -->
+<!-- Couleur : elle suit le groupe de l'auteur. Pour la choisir à la main, changez la 1re ligne en <div class="vpf vpf-g3"> : vpf-g2 vert, vpf-g3 rouge, vpf-g4 bleu, vpf-g5 violet. -->
 
-<!-- ===== EN-TÊTE ===== Gif facultatif : sans gif, supprimez la ligne vps-ban ET écrivez <div class="vps-head vps-head--nogif"> -->
-<div class="vps-head">
-<div class="vps-ban"><img src="ADRESSE-DU-GIF" alt=""></div>
-<div>
-<p class="vps-kick">Annonce du staff</p>
-<p class="vps-titre"><i>L</i>e titre de l'annonce</p>
+<!-- ===== EN-TÊTE : gif à gauche, titre à droite ===== -->
+<div class="vpf-head">
+
+<!-- GIF : remplacez ADRESSE-DU-GIF. Gardez cette ligne sur UNE seule ligne. -->
+<div class="vpf-ban"><img src="ADRESSE-DU-GIF" alt=""><span class="vpf-tint"></span><span class="vpf-sp"></span><span class="vpf-sp"></span></div>
+
+<div class="vpf-id">
+<div class="vpf-logo">
+<!-- Titre sur deux lignes : la 1re lettre de la 1re ligne devient la lettre ornée -->
+<div class="vpf-l1"><span class="vpf-nom">Le forum</span></div>
+<div class="vpf-nom vpf-l2">passe en V1</div>
 </div>
-<span class="vps-badge">Épinglé</span>
-</div>
 
-<p class="vps-chapo">Une phrase d'introduction, en une ou deux lignes.</p>
+<!-- Phrase d'introduction, sans guillemets -->
+<p class="vpf-cite">Nouveau design, nouveaux outils : voici ce qui change.</p>
 
-<!-- ===== BARRE D'INFOS ===== -->
-<div class="vps-infos">
-<div><span>Auteur</span><b>Pseudo</b></div>
-<div><span>Groupe</span><b>Administration</b></div>
+<!-- Type d'annonce (note, patch, maj, règlement, événement...) et date -->
+<div class="vpf-bar">
+<div><span>Type d'annonce</span><b>Mise à jour</b></div>
 <div><span>Date</span><b>14 déc. 2026</b></div>
+</div>
+</div>
+
+</div>
+
+<div class="vpf-sep"><span></span></div>
+
+<!-- ===== INFOS COURTES ===== -->
+<div class="vpf-infos">
+<div><span>Auteur</span><b>Pseudo</b></div>
 <div><span>Concerne</span><b>Tout le monde</b></div>
+<div><span>Statut</span><b>Épinglé</b></div>
+<div><span>Action requise</span><b>Oui</b></div>
 </div>
 
-<!-- ===== SECTION ===== Copiez de <p class="vps-t"> jusqu'à la fin de </div> pour ajouter une section -->
-<p class="vps-t"><span><i>L</i>es nouveautés</span><em>01</em></p>
-<div class="vps-lst">
-<div class="vps-l"><span>Intitulé</span><div>Texte de la ligne.</div></div>
-<div class="vps-l"><span>Intitulé</span><div>Texte de la ligne.</div></div>
-<div class="vps-l"><span>Intitulé</span><div>Texte de la ligne.</div></div>
+<!-- ===== SECTION : une ligne = l'intitulé dans <span>, le texte dans <div>. Copiez une ligne pour en ajouter. ===== -->
+<div class="vpf-box">
+<p class="vpf-t"><span class="vpf-tl"><i>L</i>es nouveautés</span></p>
+<div class="vpf-lst">
+<div class="vpf-c"><span>Design</span><div>Nouvelle page d'accueil, fiches refaites, liste des sujets plus lisible.</div></div>
+<div class="vpf-c"><span>Outils</span><div>Aperçu des messages dans la recherche, et bouton pour tout lire.</div></div>
+<div class="vpf-c"><span>Règlement</span><div>Relisez-le avant de poster votre fiche.</div></div>
+</div>
 </div>
 
-<!-- ===== TEXTE LIBRE (facultatif) ===== -->
-<p class="vps-t"><span><i>D</i>étails</span><em>02</em></p>
-<div class="vps-txt">Écrivez ici tout ce que vous voulez.</div>
-
-<!-- ===== ENCADRÉS (facultatif) ===== -->
-<div class="vps-duo">
-<div class="vps-note vps-note--act"><span class="vps-kick">À faire</span>Ce que les membres doivent faire.</div>
-<div class="vps-note"><span class="vps-kick">Questions</span>Où poser ses questions.</div>
+<!-- ===== SECTION EN PETITES CARTES : un titre et un texte par ligne ===== -->
+<div class="vpf-box">
+<p class="vpf-t"><span class="vpf-tl"><i>À</i> savoir</span></p>
+<div class="vpf-anec">
+<div><b class="vpf-st">À faire</b><p>Mettre à jour votre fiche avant le 21 déc.</p></div>
+<div><b class="vpf-st">Questions</b><p>Répondez dans ce sujet ou écrivez au staff.</p></div>
+</div>
 </div>
 
-<p class="vps-sig">— Pseudo, pour le staff</p>
 </div>
