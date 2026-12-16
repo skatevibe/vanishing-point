@@ -1185,3 +1185,24 @@
   :root .vpf-astro { grid-template-columns: 1fr; }
   :root .vpf-astro > div:nth-of-type(n+2) { border-left: 0; border-top: 1px solid var(--vpf-line); }
 }
+
+
+/* ==========================================================================
+   Mode clair
+   --------------------------------------------------------------------------
+   Plusieurs fonds (blocs intérieurs, cadre coloré des avatars et des gifs) sont
+   sombres en dur : en mode clair, on les remplace par les fonds du thème.
+   ========================================================================== */
+
+:root.ur-light .vpf-lst,
+:root.ur-light .vpf-anec,
+:root.ur-light .vpf-frise,
+:root.ur-light .vpf-curs,
+:root.ur-light .vpf-niveaux,
+:root.ur-light .vpf-astro,
+:root.ur-light .vpf-plus { background: var(--vpf-well); }
+
+/* cadre coloré des avatars et des gifs : fond clair derrière l'image */
+:root.ur-light .vpf-ban::after,
+:root.ur-light .vpf-av::after,
+:root.ur-light .vpf-aes-gif::after { background: rgba(255, 255, 255, .85); }
