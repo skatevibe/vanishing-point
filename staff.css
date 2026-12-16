@@ -10,7 +10,7 @@
 /* --- En-tête : deux icônes carrées à gauche, titre + barre à droite --- */
 :root .vpf.vpf--staff .vpf-head { grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
 :root .vpf.vpf--staff .vpf-ico2 { display: flex; gap: 10px; }
-:root .vpf.vpf--staff .vpf-ban { flex: none; width: clamp(84px, 21cqi, 150px); height: auto; aspect-ratio: 1; min-height: 0; padding: 12px 6px 6px 12px; }
+:root .vpf.vpf--staff .vpf-ban { flex: none; width: clamp(72px, 17cqi, 122px); height: auto; aspect-ratio: 1; min-height: 0; padding: 12px 6px 6px 12px; }
 :root .vpf.vpf--staff .vpf-ban::before { inset: 0 5px 5px 0; border-radius: 14px; }
 :root .vpf.vpf--staff .vpf-ban::after { inset: 5px 0 0 5px; border-radius: 14px; }
 :root .vpf.vpf--staff .vpf-ban img,
@@ -27,7 +27,7 @@
 /* --- Titre plus petit, collé à gauche --- */
 :root .vpf.vpf--staff .vpf-id { grid-template-rows: auto auto; gap: 8px; }
 :root .vpf.vpf--staff .vpf-logo { white-space: normal; padding-top: 0; }
-:root .vpf.vpf--staff .vpf-nom { font-size: clamp(26px, 5.4cqi, 38px); }
+:root .vpf.vpf--staff .vpf-nom { font-size: clamp(22px, 4.4cqi, 31px); }
 :root .vpf.vpf--staff .vpf-l1 > .vpf-nom:only-of-type::first-letter { font-size: 1.6em; }
 :root .vpf.vpf--staff .vpf-l2 { margin-left: 0; }
 
