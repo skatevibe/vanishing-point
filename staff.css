@@ -10,16 +10,16 @@
 /* --- En-tête : deux icônes carrées à gauche, titre + barre à droite --- */
 :root .vpf.vpf--staff .vpf-head { grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
 :root .vpf.vpf--staff .vpf-ico2 { display: flex; gap: 10px; }
-:root .vpf.vpf--staff .vpf-ban { flex: none; width: clamp(72px, 17cqi, 122px); height: auto; aspect-ratio: 1; min-height: 0; padding: 12px 6px 6px 12px; }
-:root .vpf.vpf--staff .vpf-ban::before { inset: 0 5px 5px 0; border-radius: 14px; }
-:root .vpf.vpf--staff .vpf-ban::after { inset: 5px 0 0 5px; border-radius: 14px; }
+:root .vpf.vpf--staff .vpf-ban { flex: none; width: clamp(72px, 17cqi, 122px); height: auto; aspect-ratio: 1; min-height: 0; padding: 12px 7px 7px 12px; }
+:root .vpf.vpf--staff .vpf-ban::before { inset: 0 5px 5px 0; border-radius: 11px; }
+:root .vpf.vpf--staff .vpf-ban::after { inset: 5px 0 0 5px; border-radius: 9px; }
 :root .vpf.vpf--staff .vpf-ban img,
 :root .vpf.vpf--staff .vpf-ban .vpf-tint {
-  top: 12px; left: 12px; right: 6px; bottom: 6px;
-  width: calc(100% - 18px); height: calc(100% - 18px);
-  border-radius: 8px;
+  top: 12px; left: 12px; right: 7px; bottom: 7px;
+  width: calc(100% - 19px); height: calc(100% - 19px);
+  border-radius: 4px;
 }
-:root .vpf.vpf--staff .vpf-ban img { width: calc(100% - 18px) !important; height: calc(100% - 18px) !important; }
+:root .vpf.vpf--staff .vpf-ban img { width: calc(100% - 19px) !important; height: calc(100% - 19px) !important; }
 :root .vpf.vpf--staff .vpf-ban .vpf-sp { width: 22px; height: 34px; }
 :root .vpf.vpf--staff .vpf-ban .vpf-sp { top: 6px; right: -6px; }
 :root .vpf.vpf--staff .vpf-ban .vpf-sp ~ .vpf-sp { top: auto; right: auto; bottom: 3px; left: -5px; }
