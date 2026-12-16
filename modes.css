@@ -1,0 +1,102 @@
+/* ==========================================================================
+   vanishing point — modes d'affichage (modes.css)
+   --------------------------------------------------------------------------
+   1. Animations « réduites » (html.vp-calm) : plus de fonds ni de décors qui
+      bougent en boucle, mais les apparitions et les survols restent.
+      (« Aucune » = html.vp-noanim, déjà défini dans accueil.css.)
+   2. Mode lecture (html.vp-read, pages de sujet seulement) : profil latéral
+      réduit, plus de place pour le message, moins de décor autour.
+   3. Les deux boutons du dock (.vd-anim, .vd-read), posés par modes.js.
+   ========================================================================== */
+
+
+/* ---------- 1. Animations réduites ---------- */
+
+/* fond qui dérive (body::before), grain, particules, étoiles qui scintillent, point « en ligne » */
+:root.vp-calm body::before,
+:root.vp-read body::before { animation: none; }
+:root.vp-calm .vph-grain,
+:root.vp-calm .vph-sp,
+:root.vp-calm .ur-live__dot { animation: none; }
+:root.vp-calm .vph-fly { display: none; }
+/* lettres du titre : plus de va-et-vient, mais elles restent visibles */
+:root.vp-calm .vph-l { animation: none; opacity: 1; filter: none; transform: none; }
+
+
+/* ---------- 2. Mode lecture ---------- */
+
+/* plus de place : page élargie, colonne de profil étroite */
+:root.vp-read:has(.ur-post) #main-content { max-width: min(1320px, 100%); }
+:root.vp-read:has(.ur-post) .ur-post__grid { grid-template-columns: 92px minmax(0, 1fr); }
+
+/* profil réduit : rond de 56 px et pseudo, rien d'autre (le thème impose ses tailles avec !important : on fait de même) */
+:root.vp-read:has(.ur-post) .ur-post__profile { gap: 8px; padding: 22px 14px 22px 0; }
+:root.vp-read:has(.ur-post) .ur-post__profile::after,
+:root.vp-read:has(.ur-post) .ur-portrait::before,
+:root.vp-read:has(.ur-post) .ur-portrait::after,
+:root.vp-read:has(.ur-post) .ur-portrait a::before,
+:root.vp-read:has(.ur-post) .ur-portrait a::after { display: none !important; }
+:root.vp-read:has(.ur-post) .ur-post__profile .ur-portrait { align-self: center !important; width: 56px !important; max-width: none !important; margin: 0 !important; padding: 3px !important; border-radius: 50% !important; }
+:root.vp-read:has(.ur-post) .ur-post__profile .ur-portrait img { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 1 !important; border-radius: 50% !important; object-fit: cover; }
+:root.vp-read:has(.ur-post) .ur-portrait .ur-hover { display: none; }
+:root.vp-read:has(.ur-post) .ur-post__name { max-width: 100%; text-align: center; line-height: 1.2; }
+:root.vp-read:has(.ur-post) .ur-post__name,
+:root.vp-read:has(.ur-post) .ur-post__name a { font-size: 14px !important; line-height: 1.2 !important; overflow-wrap: break-word; }
+:root.vp-read:has(.ur-post) .ur-post__rank,
+:root.vp-read:has(.ur-post) .ur-post__sep,
+:root.vp-read:has(.ur-post) .ur-tabs,
+:root.vp-read:has(.ur-post) .ur-links,
+:root.vp-read:has(.ur-post) .ur-contact { display: none; }
+/* la petite pastille du haut du message répète l'avatar : on l'enlève */
+:root.vp-read:has(.ur-post) .ur-post__bar { display: none; }
+
+/* moins de distractions autour */
+:root.vp-read:has(.ur-post) .ur-annexes,
+:root.vp-read:has(.ur-post) #page-footer,
+:root.vp-read:has(.ur-post) .vblur,
+:root.vp-read:has(.ur-post) #vp-bg { display: none; }
+:root.vp-read:has(.ur-post) .ur-topbar { opacity: .45; transition: opacity .25s; }
+:root.vp-read:has(.ur-post) .ur-topbar:hover,
+:root.vp-read:has(.ur-post) .ur-topbar:focus-within { opacity: 1; }
+/* dock : on garde seulement les boutons de réglage */
+:root.vp-read:has(.ur-post) .vdock > a.vd,
+:root.vp-read:has(.ur-post) .vdock > .vd-sep { display: none; }
+
+/* écran étroit : le profil reste une simple ligne avec le rond et le pseudo */
+@media (max-width: 860px) {
+  :root.vp-read:has(.ur-post) .ur-post__grid { grid-template-columns: minmax(0, 1fr); }
+  :root.vp-read:has(.ur-post) .ur-post__profile { flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--ur-line); }
+  :root.vp-read:has(.ur-post) .ur-post__profile > * { flex-basis: auto; }
+  :root.vp-read:has(.ur-post) .ur-post__name { text-align: left; }
+}
+
+
+/* ---------- 3. Boutons du dock ---------- */
+
+.vd-anim,
+.vd-read {
+  flex: none; position: relative; width: 38px; height: 38px; margin-left: 4px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ur-line-strong); border-radius: 50%; background: transparent;
+  color: var(--ur-muted); cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+}
+.vd-anim:hover,
+.vd-read:hover { color: var(--ur-text); border-color: var(--ur-accent); }
+.vd-anim i,
+.vd-read i { width: 16px; height: 16px; background: currentColor; }
+.vd-anim i {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 8c3-3 6 3 9 0s6 3 9 0%27/%3E%3Cpath d=%27M3 16c3-3 6 3 9 0s6 3 9 0%27/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 8c3-3 6 3 9 0s6 3 9 0%27/%3E%3Cpath d=%27M3 16c3-3 6 3 9 0s6 3 9 0%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* livre ouvert */
+.vd-read i {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z%27/%3E%3Cpath d=%27M12 6.5v13%27/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z%27/%3E%3Cpath d=%27M12 6.5v13%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* animations : complètes = accent ; réduites = accent + petit trait dessous ; aucune = barré */
+.vd-anim[aria-pressed="true"],
+.vd-read[aria-pressed="true"] { color: var(--ur-accent); }
+.vd-read[aria-pressed="true"] { border-color: var(--ur-accent); background: rgba(var(--ur-accent-rgb), .12); }
+.vd-anim[aria-pressed="mixed"] { color: var(--ur-accent); }
+.vd-anim[aria-pressed="mixed"]::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 10px; height: 2px; margin-left: -5px; border-radius: 2px; background: currentColor; }
+.vd-anim[aria-pressed="false"]::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 1.5px; border-radius: 2px; background: currentColor; transform: rotate(-45deg); }
