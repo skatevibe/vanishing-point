@@ -101,7 +101,7 @@
   mask: var(--vpf-star) center / contain no-repeat;
 }
 :root .vpf.vpf--staff .vpf-intro > div {
-  font-size: 15.5px;
+  font-size: var(--vp-p2-size, 14px);
   line-height: var(--vp-lh-body, 1.6);
   color: var(--vpf-text);
 }
