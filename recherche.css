@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Urban Rust · résultats de recherche
+   - sujets (search_results_topics) : lignes comme la liste d'un forum
+   - messages (search_results_posts) : deux colonnes, infos | aperçu du message
+   ========================================================================== */
+
+/* titre : plus petit que celui d'un forum, la phrase est longue */
+:root .ur-title--search { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; max-width: 32ch; }
+
+/* ---------- sujets ---------- */
+:root .ur-topics--search .ur-row__info > span { display: inline-flex; gap: .35em; align-items: baseline; }
+:root .ur-topics--search .ur-row__info { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+:root .ur-topics--search .ur-row__info > span:empty { display: none; }
+
+/* ---------- messages ---------- */
+:root .ur-hits { display: grid; gap: 18px; margin-top: 8px; }
+
+:root .ur-hit {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+:root .ur-hit__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 22px 22px 24px;
+  border-right: 1px solid var(--ur-line, rgba(255, 255, 255, .08));
+  background: rgba(255, 255, 255, .02);
+  font-size: 13px;
+  line-height: 1.45;
+  min-width: 0;
+}
+:root .ur-hit__by { font-size: 14px; }
+:root .ur-hit__by .ur-label { display: block; margin-bottom: 3px; }
+:root .ur-hit__date { margin-top: -8px; font-size: 12px; color: var(--ur-muted, #9aa); }
+
+:root .ur-hit__meta {
+  display: grid;
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ur-line, rgba(255, 255, 255, .08));
+}
+:root .ur-hit__meta .ur-label { display: block; margin-bottom: 1px; }
+:root .ur-hit__meta a { overflow-wrap: anywhere; }
+:root .ur-hit__nums { display: flex; gap: 14px; font-size: 12px; color: var(--ur-muted, #9aa); }
+:root .ur-hit__nums b { color: var(--ur-text, #eee); font-weight: 600; }
+:root .ur-hit__info .ur-btn { align-self: flex-start; margin-top: auto; }
+
+/* colonne du message : un aperçu, coupé en fondu s'il est long */
+:root .ur-hit__body { position: relative; min-width: 0; padding: 22px 28px 26px; }
+:root .ur-hit__title { margin: 0 0 12px; font-size: 22px; line-height: 1.2; }
+:root .ur-hit__title a { text-decoration: none; }
+:root .ur-hit__msg {
+  position: relative;
+  max-height: 230px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+:root .ur-hit__msg img { max-width: 100%; height: auto; }
+
+/* une fiche entière dans un aperçu : on la réduit à son bandeau */
+:root .ur-hit__msg .vpf { zoom: .62; pointer-events: none; }
+
+:root .ur-hit:hover .ur-hit__title a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* sélecteur de forum : il ne doit pas déborder */
+:root .ur-misc form fieldset { max-width: 100%; flex-wrap: wrap; }
+:root .ur-misc select { max-width: 100%; }
+
+@media (max-width: 760px) {
+  :root .ur-hit { grid-template-columns: minmax(0, 1fr); }
+  :root .ur-hit__info { border-right: 0; border-bottom: 1px solid var(--ur-line, rgba(255, 255, 255, .08)); padding: 16px 18px; }
+  :root .ur-hit__date { margin-top: -6px; }
+  :root .ur-hit__body { padding: 18px 18px 22px; }
+  :root .ur-hit__msg { max-height: 190px; }
+}
