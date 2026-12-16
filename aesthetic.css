@@ -1,0 +1,280 @@
+/* ==========================================================================
+   vanishing point : codes aesthetic
+   Chaque code a un dessin à elle : pas deux effets qui se ressemblent.
+   Elles suivent la grille de typo.css et les variables du forum
+   (--ur-text, --ur-accent, --ur-accent-2, --ur-line, --grp-2 à --grp-5).
+   Chaque code est une balise courte : <vx>texte</vx>. Pas de class.
+   Liste et mode d'emploi : sujet « Aesthetic ».
+   ========================================================================== */
+
+/* ---- TEXTE ------------------------------------------------------------ */
+
+/* Étiquette : Geist Mono, capitales espacées */
+:root et {
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+}
+
+/* Voix : Instrument Serif italique, pour une pensée ou un souffle */
+:root vx {
+  font-family: var(--vp-serif);
+  font-style: italic;
+  font-size: 1.15em;
+  line-height: 1.3;
+}
+
+/* Lettrine : première lettre du paragraphe */
+:root ll {
+  float: left;
+  font-family: var(--vp-serif);
+  font-size: 3.4em;
+  line-height: .8;
+  padding: .06em .12em 0 0;
+  color: var(--ur-accent, #ceb6ae);
+}
+
+/* Rouille : dégradé de l'accent vers le rouge du groupe 3 */
+:root ro {
+  background: linear-gradient(90deg, var(--ur-accent, #ceb6ae), rgb(var(--grp-3, 176,94,88)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Fondu : le texte s'efface, comme un point de fuite */
+:root fo {
+  background: linear-gradient(90deg, var(--ur-text, #ece6e2) 15%, transparent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Lueur : halo de lanterne autour du texte */
+:root lu {
+  color: var(--ur-photo-accent, #e9d6cf);
+  text-shadow: 0 0 .5em rgba(var(--ur-accent-rgb, 206,182,174), .7),
+               0 0 1.4em rgba(var(--ur-accent-rgb, 206,182,174), .35);
+}
+
+/* Censure : bande noire, lisible au survol ou au toucher */
+:root ce {
+  background: var(--ur-raised, #4c3a3a);
+  color: transparent;
+  border-radius: 2px;
+  padding: 0 .2em;
+  cursor: help;
+  transition: background .2s ease, color .2s ease;
+}
+:root ce:hover,
+:root ce:focus,
+:root ce:active {
+  background: transparent;
+  color: inherit;
+}
+
+/* Tampon : cachet incliné, double contour */
+:root ta {
+  display: inline-block;
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+  color: rgb(var(--grp-3, 176,94,88));
+  border: 2px solid currentColor;
+  box-shadow: inset 0 0 0 2px var(--ur-bg, #0b1313), inset 0 0 0 3px currentColor;
+  border-radius: 3px;
+  padding: .25em .8em;
+  transform: rotate(-4deg);
+  opacity: .9;
+}
+
+/* CW : fond rayé d'avertissement */
+:root cw {
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+  padding: .15em .7em;
+  background: repeating-linear-gradient(135deg,
+    rgba(var(--grp-3, 176,94,88), .18) 0 6px, transparent 6px 12px);
+}
+
+/* ---- COULEURS --------------------------------------------------------- */
+
+:root ac { color: var(--ur-accent, #ceb6ae); }
+:root se { color: var(--ur-accent-2, #8fb0b3); }
+:root g2  { color: rgb(var(--grp-2, 140,177,152)); }
+:root g3  { color: rgb(var(--grp-3, 176,94,88)); }
+:root g4  { color: rgb(var(--grp-4, 127,156,195)); }
+:root g5  { color: rgb(var(--grp-5, 170,151,181)); }
+
+/* ---- BLOCS ------------------------------------------------------------ */
+
+/* Citation : grand guillemet d'accent, texte serif */
+:root ci {
+  margin: 1.2em 0;
+  font-family: var(--vp-serif);
+  font-style: italic;
+  font-size: var(--vp-h4-size);
+  line-height: 1.3;
+}
+:root ci::before {
+  content: '\201C';
+  display: block;
+  font-size: 3em;
+  line-height: .6;
+  height: .45em;
+  color: var(--ur-accent, #ceb6ae);
+}
+
+/* Dialogue : le nom en colonne, la réplique à côté */
+:root di {
+  display: grid;
+  grid-template-columns: minmax(4.5em, 8em) 1fr;
+  gap: 0 1.2em;
+  margin: .8em 0;
+}
+:root di > qui {
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ur-accent, #ceb6ae);
+  padding-top: .35em;
+  text-align: right;
+}
+
+/* Dossier : quatre coins comme un cadrage */
+:root dos {
+  --c: var(--ur-accent, #ceb6ae);
+  margin: 1.2em 0;
+  padding: 1.2em 1.5em;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 16px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 16px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 16px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 16px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 16px no-repeat;
+}
+
+/* Scène : lieu, date et heure en bandeau (mettre les valeurs en <b>) */
+:root sc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.4em;
+  align-items: baseline;
+  padding: .6em 0;
+  margin: 1.2em 0;
+  border-top: 1px solid var(--ur-line, rgba(206,182,174,.18));
+  border-bottom: 1px solid var(--ur-line, rgba(206,182,174,.18));
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+  color: var(--ur-muted, #b6b2af);
+}
+:root sc b { color: var(--ur-accent, #ceb6ae); font-weight: 400; }
+
+/* Horizon : une ligne qui s'efface aux deux bouts, un point au centre */
+:root hz {
+  position: relative;
+  height: 1px;
+  margin: 1.8em 0;
+  background: linear-gradient(90deg, transparent, var(--ur-accent, #ceb6ae), transparent);
+}
+:root hz::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--ur-bg, #0b1313);
+  border: 1px solid var(--ur-accent, #ceb6ae);
+}
+
+/* SMS : <sms> bulle reçue, <sms2> bulle envoyée */
+:root sms,
+:root sms2 {
+  display: block;
+  width: fit-content;
+  max-width: 80%;
+  margin: .4em 0;
+  padding: .6em .9em;
+  background: var(--ur-surface, #172222);
+  border: 1px solid var(--ur-line, rgba(206,182,174,.18));
+  border-radius: 14px 14px 14px 3px;
+}
+:root sms2 {
+  margin-left: auto;
+  background: rgba(var(--ur-accent-rgb, 206,182,174), .14);
+  border-radius: 14px 14px 3px 14px;
+}
+
+/* Radio : message de transmission, en mono */
+:root rad {
+  margin: 1em 0;
+  padding: .8em 1.1em;
+  background: rgba(var(--ur-bg-rgb, 11,19,19), .6);
+  border: 1px solid var(--ur-line, rgba(206,182,174,.18));
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-meta);
+  line-height: 1.6;
+  color: var(--ur-accent-2, #8fb0b3);
+}
+:root rad::before {
+  content: '\25CF  TRANSMISSION';
+  display: block;
+  margin-bottom: .6em;
+  letter-spacing: var(--vp-track-caps);
+  color: rgb(var(--grp-3, 176,94,88));
+}
+
+/* Carnet : feuille réglée, marge rouge, pour un journal */
+:root car {
+  margin: 1.2em 0;
+  padding: 0 1em 0 2.6em;
+  font-family: var(--vp-serif);
+  font-style: italic;
+  font-size: 1.15em;
+  line-height: 1.6em;
+  border-left: 1px solid rgba(var(--grp-3, 176,94,88), .6);
+  background: linear-gradient(transparent calc(1.6em - 1px), var(--ur-line, rgba(206,182,174,.18)) 1px) 0 0 / 100% 1.6em;
+}
+
+/* Pli : <details><summary>titre</summary>texte</details> */
+:root details {
+  margin: 1em 0;
+  border-top: 1px solid var(--ur-line, rgba(206,182,174,.18));
+  border-bottom: 1px solid var(--ur-line, rgba(206,182,174,.18));
+  padding: .7em 0;
+}
+:root details > summary {
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--vp-mono);
+  font-size: var(--vp-meta-size);
+  letter-spacing: var(--vp-track-caps);
+  text-transform: uppercase;
+  color: var(--ur-accent, #ceb6ae);
+}
+:root details > summary::-webkit-details-marker { display: none; }
+:root details > summary::before { content: '+  '; }
+:root details[open] > summary::before { content: '\2013  '; }
+:root details[open] > summary { margin-bottom: .7em; }
+
+/* ---- AFFICHAGE : balises inconnues = inline par défaut ----------------- */
+:root ci, :root di, :root dos, :root sc, :root hz, :root rad, :root car { display: block; }
+:root sms, :root sms2 { display: block; }
+:root di > qui, :root di > dit { display: block; }
