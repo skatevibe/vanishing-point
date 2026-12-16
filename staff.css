@@ -9,8 +9,8 @@
 
 /* --- En-tête : deux icônes carrées à gauche, titre + barre à droite --- */
 :root .vpf.vpf--staff .vpf-head { grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
-:root .vpf.vpf--staff .vpf-ico2 { display: flex; gap: 8px; }
-:root .vpf.vpf--staff .vpf-ban { flex: none; width: 88px; height: 88px; min-height: 0; padding: 12px 6px 6px 12px; }
+:root .vpf.vpf--staff .vpf-ico2 { display: flex; gap: 10px; }
+:root .vpf.vpf--staff .vpf-ban { flex: none; width: clamp(84px, 19cqi, 140px); height: auto; aspect-ratio: 1; min-height: 0; padding: 12px 6px 6px 12px; }
 :root .vpf.vpf--staff .vpf-ban::before { inset: 0 5px 5px 0; border-radius: 14px; }
 :root .vpf.vpf--staff .vpf-ban::after { inset: 5px 0 0 5px; border-radius: 14px; }
 :root .vpf.vpf--staff .vpf-ban img,
