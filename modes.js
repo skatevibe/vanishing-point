@@ -43,6 +43,8 @@
     dock.insertBefore(b, apres ? apres.nextSibling : null);
   }
 
+  var minuteur = 0;
+
   // bouton « Mode lecture » : en haut du sujet, à côté de « Répondre au sujet »
   function boutonLecture() {
     if (!document.querySelector(".ur-post") || document.querySelector(".vd-read")) return;
@@ -58,6 +60,14 @@
       b.title = on ? "Quitter le mode lecture" : "Mode lecture : profil réduit, moins de décor";
     }
     b.addEventListener("click", function () {
+      // animation : la classe vp-switching dure 1 s (pas si le membre a demandé « moins de mouvement »)
+      var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!calme) {
+        R.classList.add("vp-switching");
+        void R.offsetWidth;
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function () { R.classList.remove("vp-switching"); }, 1000);
+      }
       var on = R.classList.toggle("vp-read");
       ecrire("vp-read", on ? "on" : "off");
       maj();

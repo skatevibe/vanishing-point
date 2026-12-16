@@ -32,7 +32,7 @@
 :root.vp-read:has(.ur-post) .ur-post__profile { align-items: center; gap: 0; padding: 22px 6px 22px 0; }
 /* tout le reste de la colonne (avatar, rang, panneau de champs, liens, contact…) disparaît */
 :root.vp-read:has(.ur-post) .ur-post__profile::after,
-:root.vp-read:has(.ur-post) .ur-post__profile > :not(.ur-post__name) { display: none !important; }
+:root.vp-read:has(.ur-post) .ur-post__profile > :not(.ur-post__name) { display: none !important; opacity: 0; }
 :root.vp-read:has(.ur-post) .ur-post__name {
   max-height: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; line-height: 1.2;
@@ -44,10 +44,10 @@
 :root.vp-read:has(.ur-post) .ur-annexes,
 :root.vp-read:has(.ur-post) #page-footer,
 :root.vp-read:has(.ur-post) .vblur,
-:root.vp-read:has(.ur-post) #vp-bg { display: none; }
+:root.vp-read:has(.ur-post) #vp-bg { display: none; opacity: 0; }
 /* dock : on garde seulement les boutons de réglage */
 :root.vp-read:has(.ur-post) .vdock > a.vd,
-:root.vp-read:has(.ur-post) .vdock > .vd-sep { display: none; }
+:root.vp-read:has(.ur-post) .vdock > .vd-sep { display: none; opacity: 0; }
 
 /* écran étroit : le profil devient une ligne avec le nom à l'horizontale */
 @media (max-width: 860px) {
@@ -55,6 +55,33 @@
   :root.vp-read:has(.ur-post) .ur-post__profile { justify-content: flex-start; padding: 10px 0; border-bottom: 1px solid var(--ur-line); }
   :root.vp-read:has(.ur-post) .ur-post__name { max-height: none; writing-mode: horizontal-tb; transform: none; }
 }
+
+
+/* ---------- 2 bis. Animation de l'entrée et de la sortie du mode lecture ----------
+   La classe .vp-switching est posée par modes.js pendant une seconde, juste au moment du clic :
+   la colonne de profil glisse vers sa nouvelle largeur (le message s'élargit en douceur),
+   ce qui disparaît s'efface en fondu et le nom se réaffiche. Rien ne bouge au chargement de la page. */
+:root.vp-switching:has(.ur-post) .ur-post__grid { transition: grid-template-columns .55s cubic-bezier(.2, .7, .2, 1); }
+:root.vp-switching:has(.ur-post) .ur-post__profile { overflow: hidden; }
+:root.vp-switching:has(.ur-post) .ur-post__profile > :not(.ur-post__name),
+:root.vp-switching:has(.ur-post) .ur-annexes,
+:root.vp-switching:has(.ur-post) #page-footer,
+:root.vp-switching:has(.ur-post) .vblur,
+:root.vp-switching:has(.ur-post) #vp-bg,
+:root.vp-switching:has(.ur-post) .vdock > a.vd,
+:root.vp-switching:has(.ur-post) .vdock > .vd-sep { transition: opacity .35s ease, display .35s allow-discrete; }
+@starting-style {
+  :root.vp-switching:has(.ur-post) .ur-post__profile > :not(.ur-post__name),
+  :root.vp-switching:has(.ur-post) .ur-annexes,
+  :root.vp-switching:has(.ur-post) #page-footer,
+  :root.vp-switching:has(.ur-post) .vblur,
+  :root.vp-switching:has(.ur-post) #vp-bg,
+  :root.vp-switching:has(.ur-post) .vdock > a.vd,
+  :root.vp-switching:has(.ur-post) .vdock > .vd-sep { opacity: 0; }
+}
+@keyframes vp-nom { from { opacity: 0; } to { opacity: 1; } }
+:root.vp-switching:has(.ur-post) .ur-post__name { animation: vp-nom .5s ease .1s backwards; }
+:root.vp-switching:has(.ur-post) .vd-read { transition: color .3s, border-color .3s, background .3s; }
 
 
 /* ---------- 3. Boutons : animations (dock) et mode lecture (haut du sujet) ---------- */
