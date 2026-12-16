@@ -13,7 +13,7 @@
        du forum, d'ordinaire invisibles, servent d'étincelles) ------------- */
 :root .login-tabbed,
 :root #frmAgreement > .panel,
-:root #ucp > .panel {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel {
   --au-rgb: var(--ur-accent-rgb, 206, 182, 174);
   position: relative;
   max-width: 480px;
@@ -31,7 +31,7 @@
 
 :root .login-tabbed::before,
 :root #frmAgreement > .panel:first-of-type::before,
-:root #ucp > .panel::before {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel::before {
   content: "";
   position: absolute;
   inset: 0 7px 7px 0;
@@ -42,7 +42,7 @@
 }
 :root .login-tabbed::after,
 :root #frmAgreement > .panel:first-of-type::after,
-:root #ucp > .panel::after {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel::after {
   content: "";
   position: absolute;
   inset: 7px 0 0 7px;
@@ -55,7 +55,7 @@
 }
 :root .login-tabbed > .inner,
 :root #frmAgreement > .panel:first-of-type > .inner,
-:root #ucp > .panel > .inner {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel > .inner {
   position: relative;
   z-index: 2;
   padding: 34px 34px 32px 41px;
@@ -68,8 +68,8 @@
 :root .login-tabbed .corners-bottom,
 :root #frmAgreement > .panel:first-of-type .corners-top,
 :root #frmAgreement > .panel:first-of-type .corners-bottom,
-:root #ucp > .panel .corners-top,
-:root #ucp > .panel .corners-bottom {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel .corners-top,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel .corners-bottom {
   display: block;
   position: absolute;
   z-index: 3;
@@ -86,20 +86,20 @@
 }
 :root .login-tabbed .corners-top,
 :root #frmAgreement > .panel:first-of-type .corners-top,
-:root #ucp > .panel .corners-top { top: 12px; right: -4px; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel .corners-top { top: 12px; right: -4px; }
 :root .login-tabbed .corners-bottom,
 :root #frmAgreement > .panel:first-of-type .corners-bottom,
-:root #ucp > .panel .corners-bottom { bottom: 10px; left: 2px; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel .corners-bottom { bottom: 10px; left: 2px; }
 :root .login-tabbed .corners-top span,
 :root .login-tabbed .corners-bottom span,
 :root #frmAgreement .corners-top span,
 :root #frmAgreement .corners-bottom span,
-:root #ucp .corners-top span,
-:root #ucp .corners-bottom span { display: none; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .corners-top span,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .corners-bottom span { display: none; }
 
 /* --- titres ---------------------------------------------------------- */
 :root .login-tabbed .h3,
-:root #ucp .page-title,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .page-title,
 :root #frmAgreement .ur-pagehead .ur-title {
   margin: 0 0 6px;
   text-align: center;
@@ -115,8 +115,8 @@
   font: 400 14px/1.5 var(--ur-font-sans, inherit);
   color: var(--ur-muted);
 }
-:root #ucp .page-title { max-width: 480px; margin: 8px auto 4px; }
-:root #ucp .page-title::after {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .page-title { max-width: 480px; margin: 8px auto 4px; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .page-title::after {
   content: "Quelques informations, puis la ville vous ouvre ses portes.";
   display: block;
   margin: 12px auto 26px;
@@ -124,7 +124,7 @@
   font: 400 14px/1.5 var(--ur-font-sans, inherit);
   color: var(--ur-muted);
 }
-:root #ucp > .panel > .inner > p:first-of-type {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel > .inner > p:first-of-type {
   margin: 0 0 18px;
   text-align: center;
   font: 400 11px/1.4 var(--ur-font-mono, monospace);
@@ -170,10 +170,10 @@
 
 /* --- champs : intitulé au-dessus, pleine largeur ---------------------- */
 :root .login-body fieldset,
-:root #ucp fieldset,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) fieldset,
 :root #frmAgreement fieldset { margin: 0; padding: 0; border: 0; }
 :root .login-body dl,
-:root #ucp .panel dl {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
@@ -183,12 +183,12 @@
 }
 :root .login-body dt,
 :root .login-body dd,
-:root #ucp .panel dt,
-:root #ucp .panel dd { float: none; width: auto; margin: 0; padding: 0; min-width: 0; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dt,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dd { float: none; width: auto; margin: 0; padding: 0; min-width: 0; }
 :root .login-body dt:empty,
-:root #ucp .panel dt:empty { display: none; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dt:empty { display: none; }
 :root .login-body dt label,
-:root #ucp .panel dt label {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dt label {
   display: block;
   font: 600 10px/1.2 var(--ur-font-mono, monospace);
   letter-spacing: .16em;
@@ -199,7 +199,7 @@
 :root .login-body input[type="text"],
 :root .login-body input[type="password"],
 :root .login-body input[type="email"],
-:root #ucp input.inputbox {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input.inputbox {
   display: block;
   width: 100%;
   max-width: none;
@@ -214,7 +214,7 @@
   transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
 }
 :root .login-body input.inputbox:focus,
-:root #ucp input.inputbox:focus {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input.inputbox:focus {
   outline: 0;
   border-color: rgb(var(--ur-accent-rgb));
   box-shadow: 0 0 0 4px rgba(var(--ur-accent-rgb), .16);
@@ -242,8 +242,8 @@
 }
 :root .login-body dd a:hover { color: var(--ur-text); border-color: rgb(var(--ur-accent-rgb)); }
 :root .login-body label[for="autologin"],
-:root #ucp label[for],
-:root #ucp dd > label {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) label[for],
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) dd > label {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -253,13 +253,13 @@
   cursor: pointer;
 }
 :root .login-body input[type="checkbox"],
-:root #ucp input[type="checkbox"],
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="checkbox"],
 :root #frmAgreement input[type="checkbox"] { flex: none; }
 :root .login-hint { margin: 0 0 18px; font-size: 13.5px; line-height: 1.5; color: var(--ur-muted); text-align: center; }
 
 /* --- boutons : un seul gros bouton par formulaire -------------------- */
 :root .login-body input[type="submit"],
-:root #ucp input[type="submit"],
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="submit"],
 :root #frmAgreement input[type="submit"] {
   display: block;
   width: 100%;
@@ -276,7 +276,7 @@
   transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, background .25s ease;
 }
 :root .login-body input[type="submit"]:hover,
-:root #ucp input[type="submit"]:hover,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="submit"]:hover,
 :root #frmAgreement input[type="submit"]:hover {
   background: var(--ur-text);
   border-color: var(--ur-text);
@@ -346,9 +346,9 @@
 }
 
 /* --- inscription ------------------------------------------------------ */
-:root #ucp .panel dd[style*="flex"] { display: grid !important; gap: 10px; }
-:root #ucp #cont_pwd { display: flex; gap: 6px; float: none; margin: 0; }
-:root #ucp .pwd_img {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dd[style*="flex"] { display: grid !important; gap: 10px; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) #cont_pwd { display: flex; gap: 6px; float: none; margin: 0; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .pwd_img {
   flex: 1;
   padding: 5px 0;
   border-radius: 8px;
@@ -359,10 +359,10 @@
   text-transform: uppercase;
   color: var(--ur-muted);
 }
-:root #ucp .social_btn:has(.ti-connect:empty) { display: none; }
-:root #ucp dl:has(.ti-connect:empty) { display: none !important; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .social_btn:has(.ti-connect:empty) { display: none; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) dl:has(.ti-connect:empty) { display: none !important; }
 /* le panneau du centre de profil qui entoure le formulaire : on le retire, la carte du formulaire suffit */
-:root .panel:has(> .inner > #cp-main > #ucp) {
+:root .panel:has(> .inner > #cp-main > #ucp:where(:not(:has(input[name="mode"][value="editprofile"])))) {
   padding: 0;
   background: none;
   border: 0;
@@ -370,8 +370,8 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-:root #ucp .panel dd { position: relative; }
-:root #ucp .show_hide_pwd {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .panel dd { position: relative; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .show_hide_pwd {
   position: absolute;
   top: 17px;
   right: 16px;
@@ -381,7 +381,7 @@
   cursor: pointer;
   filter: invert(1);
 }
-:root #ucp .submit-buttons {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .submit-buttons {
   max-width: 480px;
   margin: 0 auto 40px;
   padding: 0 7px 0 0;
@@ -390,8 +390,8 @@
   gap: 10px;
   text-align: center;
 }
-:root #ucp .submit-buttons input[type="submit"] { width: 100%; justify-self: stretch; }
-:root #ucp .submit-buttons input[type="reset"] {
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .submit-buttons input[type="submit"] { width: 100%; justify-self: stretch; }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .submit-buttons input[type="reset"] {
   width: auto;
   justify-self: center;
   height: auto;
@@ -404,7 +404,7 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-:root #ucp .submit-buttons input[type="reset"]:hover { color: var(--ur-text); }
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .submit-buttons input[type="reset"]:hover { color: var(--ur-text); }
 
 /* --- conditions d'utilisation ----------------------------------------- */
 :root #frmAgreement .ur-pagehead { margin: 8px auto 26px; text-align: center; }
@@ -460,7 +460,7 @@
 
 /* cases à cocher : carrées arrondies, remplies à la couleur du thème une fois cochées */
 :root .login-body input[type="checkbox"],
-:root #ucp input[type="checkbox"],
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="checkbox"],
 :root #frmAgreement input[type="checkbox"] {
   -webkit-appearance: none;
   appearance: none;
@@ -476,7 +476,7 @@
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 :root .login-body input[type="checkbox"]::after,
-:root #ucp input[type="checkbox"]::after,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="checkbox"]::after,
 :root #frmAgreement input[type="checkbox"]::after {
   content: "";
   width: 9px;
@@ -488,29 +488,29 @@
   transition: transform .2s ease;
 }
 :root .login-body input[type="checkbox"]:checked,
-:root #ucp input[type="checkbox"]:checked,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="checkbox"]:checked,
 :root #frmAgreement input[type="checkbox"]:checked { background: rgb(var(--ur-accent-rgb)); border-color: rgb(var(--ur-accent-rgb)); }
 :root .login-body input[type="checkbox"]:checked::after,
-:root #ucp input[type="checkbox"]:checked::after,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="checkbox"]:checked::after,
 :root #frmAgreement input[type="checkbox"]:checked::after { transform: rotate(-45deg) scale(1); }
 :root .login-body input[type="checkbox"]:focus-visible,
-:root #ucp input[type="checkbox"]:focus-visible,
+:root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input[type="checkbox"]:focus-visible,
 :root #frmAgreement input[type="checkbox"]:focus-visible { outline: 0; box-shadow: 0 0 0 4px rgba(var(--ur-accent-rgb), .2); }
 
 /* --- petits écrans ---------------------------------------------------- */
 @media (max-width: 560px) {
   :root .login-tabbed > .inner,
-  :root #ucp > .panel > .inner { padding: 26px 20px 24px 27px; }
+  :root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) > .panel > .inner { padding: 26px 20px 24px 27px; }
   :root #frmAgreement > .panel:first-of-type > .inner { padding: 24px 20px 24px 27px; }
   :root .login-tabbed .h3,
-  :root #ucp .page-title,
+  :root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) .page-title,
   :root #frmAgreement .ur-pagehead .ur-title { font-size: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root .login-tabs .login-tab,
   :root .login-body input,
-  :root #ucp input,
+  :root #ucp:where(:not(:has(input[name="mode"][value="editprofile"]))) input,
   :root #frmAgreement input,
   :root .login-tabbed ~ .panel a.button2 { transition: none; }
 }
