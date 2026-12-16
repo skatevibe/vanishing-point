@@ -1,57 +1,63 @@
 /* ==========================================================================
    vanishing point — liste des membres (membres.css)
    --------------------------------------------------------------------------
-   Cartes portrait : grand avatar en arche, prénom nom par-dessus le bas de
-   l'image (couleur du groupe), puis faceclaim, joueur·se, dernière connexion
-   et inscription. Le faceclaim et le pseudo du joueur sont lus sur les profils
-   par un petit script de la page (memberlist_body).
+   Cartes plein cadre : l'avatar remplit toute la carte et la délimite.
+   Toujours visibles : prénom nom (couleur du groupe) et faceclaim.
+   Au survol : joueur·se, dernière connexion, inscription.
+   Le faceclaim et le pseudo du joueur sont lus sur les profils par un petit
+   script de la page (memberlist_body).
    ========================================================================== */
 
 :root .ur-members {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 :root .ur-members__head { display: none; }
 
-/* la carte */
+/* la carte : l'avatar est le cadre */
 :root .ur-members .ur-member {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-content: start;
-  gap: 0 14px;
-  padding: 12px 12px 16px;
-  text-align: left;
-  overflow: hidden;
-  transition: border-color .25s, transform .35s cubic-bezier(.16, 1, .3, 1);
-}
-:root .ur-members .ur-member:hover { border-color: var(--ur-line-strong); transform: translateY(-3px); }
-
-/* avatar en arche, sur toute la largeur */
-:root .ur-members .ur-member .ur-portrait {
   position: relative;
-  grid-column: 1 / -1;
+  display: block;
+  aspect-ratio: 3 / 4.3;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  text-align: left;
+  isolation: isolate;
+  transition: border-color .25s, transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s;
+}
+:root .ur-members .ur-member:hover,
+:root .ur-members .ur-member:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--ur-line-strong);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
+}
+
+/* avatar plein cadre */
+:root .ur-members .ur-member .ur-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4.1;
+  height: 100%;
   margin: 0;
   padding: 0;
   border: 0;
   background: rgba(255, 255, 255, .04);
   box-shadow: none;
   overflow: hidden;
-  border-radius: 999px 999px 16px 16px;
+  border-radius: 0;
 }
 :root .ur-members .ur-member .ur-portrait::before { display: none; }
-/* fondu vers le bas, pour que le nom se lise sur l'image */
 :root .ur-members .ur-member .ur-portrait::after {
   content: "";
   display: block;
   position: absolute;
-  inset: auto 0 0 0;
-  height: 58%;
-  background: linear-gradient(to top, rgba(12, 14, 13, .96) 8%, rgba(12, 14, 13, .55) 55%, transparent);
+  inset: 0;
+  height: 100%;
+  background: linear-gradient(to top, rgba(10, 12, 11, .94) 0%, rgba(10, 12, 11, .55) 32%, transparent 58%);
   pointer-events: none;
 }
 :root .ur-members .ur-member .ur-portrait img {
@@ -62,28 +68,33 @@
   max-height: none !important;
   object-fit: cover;
   border-radius: 0;
-  transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+  transition: transform .7s cubic-bezier(.16, 1, .3, 1), filter .5s;
 }
-:root .ur-members .ur-member:hover .ur-portrait img { transform: scale(1.04); }
+:root .ur-members .ur-member:hover .ur-portrait img { transform: scale(1.05); filter: brightness(.7); }
+:root .ur-members .ur-member:hover .ur-portrait::after,
+:root .ur-members .ur-member:focus-within .ur-portrait::after {
+  background: linear-gradient(to top, rgba(10, 12, 11, .97) 0%, rgba(10, 12, 11, .82) 48%, rgba(10, 12, 11, .2) 85%);
+}
 
-/* nom, par-dessus le bas de l'image */
-:root .ur-members .ur-member__id {
-  grid-column: 1 / -1;
-  position: relative;
+/* bloc d'infos collé en bas, par-dessus l'avatar */
+:root .ur-members .ur-member__info {
+  position: absolute;
+  inset: auto 0 0 0;
   z-index: 1;
   display: grid;
   gap: 4px;
-  margin: -58px 0 14px;
-  padding: 0 8px;
-  text-align: center;
+  padding: 18px;
+  pointer-events: none;
 }
+:root .ur-members .ur-member__info a { pointer-events: auto; }
+:root .ur-members .ur-member__id { display: grid; gap: 3px; min-width: 0; }
 :root .ur-members .ur-member__name {
   margin: 0;
   font-family: var(--ur-font-display, "Instrument Serif", serif);
   font-size: 28px;
   font-weight: 400;
   line-height: 1.05;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .65);
 }
 :root .ur-members .ur-member__name a { text-decoration: none; }
 :root .ur-members .ur-member__name strong { font-weight: 400; }
@@ -92,53 +103,84 @@
   font-size: 10px;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--ur-muted);
+  color: rgba(255, 255, 255, .6);
 }
 :root .ur-members .ur-member__grp:empty { display: none; }
 
-/* infos : intitulé au-dessus de la valeur */
-:root .ur-members .ur-mcell { display: grid; gap: 2px; min-width: 0; padding: 0 4px; }
-:root .ur-members .ur-mcell__l {
+/* faceclaim : toujours visible, sous le nom */
+:root .ur-members .ur-mcell--face { display: block; min-width: 0; padding: 0; border: 0; }
+:root .ur-members .ur-mcell--face .ur-mcell__l { display: none; }
+:root .ur-members .ur-mcell--face .ur-mcell__v {
   display: block;
+  font-size: 13px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, .78);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .ur-members .ur-mcell--face .ur-mcell__v:empty { display: none; }
+
+/* détails : apparaissent au survol, sous le nom */
+:root .ur-members .ur-member__more {
+  display: grid;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  transition: max-height .45s cubic-bezier(.16, 1, .3, 1), opacity .3s, margin-top .3s;
+}
+:root .ur-members .ur-member:hover .ur-member__more,
+:root .ur-members .ur-member:focus-within .ur-member__more {
+  max-height: 150px;
+  opacity: 1;
+  margin-top: 12px;
+}
+:root .ur-members .ur-member__more .ur-mcell {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+:root .ur-members .ur-member__more .ur-mcell__l {
+  display: block;
+  flex: none;
   font-family: var(--ur-font-mono, "Geist Mono", monospace);
   font-size: 10px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--ur-muted);
+  color: rgba(255, 255, 255, .55);
 }
-:root .ur-members .ur-mcell__v {
-  font-size: 14px;
-  line-height: 1.35;
-  color: var(--ur-text);
-  overflow-wrap: anywhere;
+:root .ur-members .ur-member__more .ur-mcell__v {
+  min-width: 0;
+  text-align: right;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #fff;
   white-space: normal;
   text-overflow: clip;
+  overflow-wrap: anywhere;
 }
-:root .ur-members .ur-mcell__v:empty::before { content: "—"; color: var(--ur-muted); }
+:root .ur-members .ur-mcell__v:empty::before { content: "—"; opacity: .5; }
 
-/* faceclaim / joueur·se */
-:root .ur-members .ur-mcell[data-f] { padding-bottom: 12px; }
-/* dates, filet au-dessus */
-:root .ur-members .ur-mcell--time {
-  padding-top: 11px;
-  border-top: 1px solid var(--ur-line);
-}
-:root .ur-members .ur-mcell--time .ur-mcell__v {
-  font-family: var(--ur-font-mono, "Geist Mono", monospace);
-  font-size: 12px;
-  color: var(--ur-muted);
+/* écrans tactiles : pas de survol, les détails restent affichés */
+@media (hover: none) {
+  :root .ur-members .ur-member__more { max-height: 150px; opacity: 1; margin-top: 10px; }
+  :root .ur-members .ur-member .ur-portrait img { filter: brightness(.8); }
 }
 
 @media (max-width: 520px) {
   :root .ur-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  :root .ur-members .ur-member { grid-template-columns: minmax(0, 1fr); padding: 8px 8px 12px; }
-  :root .ur-members .ur-member__name { font-size: 22px; }
-  :root .ur-members .ur-member__id { margin: -46px 0 10px; }
-  :root .ur-members .ur-mcell[data-f] { padding-bottom: 8px; }
-  :root .ur-members .ur-mcell--time { margin-top: 2px; }
+  :root .ur-members .ur-member { aspect-ratio: 3 / 5; border-radius: 14px; }
+  :root .ur-members .ur-member__info { padding: 12px; }
+  :root .ur-members .ur-member__name { font-size: 21px; }
+  :root .ur-members .ur-member__more .ur-mcell { flex-direction: column; gap: 1px; padding: 5px 0; }
+  :root .ur-members .ur-member__more .ur-mcell__v { text-align: left; font-size: 11.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root .ur-members .ur-member, :root .ur-members .ur-portrait img { transition: none; }
+  :root .ur-members .ur-member, :root .ur-members .ur-portrait img, :root .ur-members .ur-member__more { transition: none; }
   :root .ur-members .ur-member:hover, :root .ur-members .ur-member:hover .ur-portrait img { transform: none; }
 }
