@@ -1,13 +1,16 @@
 <div class="vpf vpf--staff">
 <!-- Modèle de post de staff : ne changez que les TEXTES, jamais les balises ni les class="...". Ces commentaires sont invisibles. -->
 <!-- ATTENTION : ne mettez AUCUN espace en début de ligne (pas d'indentation). Le forum les transforme en espaces insécables et la mise en page se décale. -->
-<!-- Couleur : elle suit le groupe de l'auteur. Pour la choisir à la main, changez la 1re ligne en <div class="vpf vpf-g3"> : vpf-g2 vert, vpf-g3 rouge, vpf-g4 bleu, vpf-g5 violet. -->
+<!-- Couleur : elle suit le groupe de l'auteur. Pour la choisir à la main, changez la 1re ligne en <div class="vpf vpf--staff vpf-g3"> : vpf-g2 vert, vpf-g3 rouge, vpf-g4 bleu, vpf-g5 violet. -->
 
-<!-- ===== EN-TÊTE : gif à gauche, titre à droite ===== -->
+<!-- ===== EN-TÊTE : deux icônes à gauche, titre à droite ===== -->
 <div class="vpf-head">
 
-<!-- GIF : remplacez ADRESSE-DU-GIF. Gardez cette ligne sur UNE seule ligne. -->
-<div class="vpf-ban"><img src="ADRESSE-DU-GIF" alt=""><span class="vpf-tint"></span><span class="vpf-sp"></span><span class="vpf-sp"></span></div>
+<!-- Deux petites images (adresse dans src). Chaque ligne sur UNE seule ligne. -->
+<div class="vpf-ico2">
+<div class="vpf-ban"><img src="ADRESSE-IMAGE-1" alt=""><span class="vpf-tint"></span><span class="vpf-sp"></span><span class="vpf-sp"></span></div>
+<div class="vpf-ban"><img src="ADRESSE-IMAGE-2" alt=""><span class="vpf-tint"></span><span class="vpf-sp"></span><span class="vpf-sp"></span></div>
+</div>
 
 <div class="vpf-id">
 <div class="vpf-logo">
@@ -16,11 +19,10 @@
 <div class="vpf-nom vpf-l2">fait peau neuve</div>
 </div>
 
-
-<!-- Type d'annonce (note, patch, maj, règlement, événement...) et date -->
+<!-- Type d'annonce (note, patch, maj, règlement, événement...) et date en RP (facultative : à retirer avec sa ligne si inutile, mais gardez alors <div class="vpf-bar"> avec UN seul champ) -->
 <div class="vpf-bar">
 <div><span>Type d'annonce</span><b>Mise à jour</b></div>
-<div><span>Date</span><b>14 déc. 2026</b></div>
+<div><span>Date RP</span><b>Semaine 1</b></div>
 </div>
 </div>
 
@@ -28,8 +30,7 @@
 
 <div class="vpf-sep"><span></span></div>
 
-
-<!-- ===== SECTION : une ligne = l'intitulé dans <span>, le texte dans <div>. Copiez une ligne pour en ajouter. ===== -->
+<!-- ===== NOUVEAUTÉS : une carte par ligne (intitulé dans <span>, texte dans <div>). Copiez une ligne pour en ajouter. ===== -->
 <div class="vpf-box">
 <p class="vpf-t"><span class="vpf-tl"><i>L</i>es nouveautés</span></p>
 <div class="vpf-lst">
@@ -39,7 +40,7 @@
 </div>
 </div>
 
-<!-- ===== SECTION EN PETITES CARTES : un titre et un texte par ligne ===== -->
+<!-- ===== À SAVOIR : un titre et un texte par carte ===== -->
 <div class="vpf-box">
 <p class="vpf-t"><span class="vpf-tl"><i>À</i> savoir</span></p>
 <div class="vpf-anec">
@@ -47,5 +48,9 @@
 <div><b class="vpf-st">Questions</b><p>Répondez dans ce sujet ou écrivez au staff.</p></div>
 </div>
 </div>
+
+<!-- ===== PIED DE MESSAGE ===== -->
+<div class="vpf-sep"><span></span></div>
+<p class="vpf-foot">Le staff · vanishing point</p>
 
 </div>
