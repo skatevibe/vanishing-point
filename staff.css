@@ -7,8 +7,8 @@
    ========================================================================== */
 
 /* Titre plus petit, collé à gauche (pas de décalage de la 2e ligne), il peut passer à la ligne */
-:root .vpf--staff .vpf-logo { white-space: normal; padding-top: 4px; }
-:root .vpf--staff .vpf-nom { font-size: clamp(26px, 5.4cqi, 38px); }
-:root .vpf--staff .vpf-l1 > .vpf-nom:only-of-type::first-letter { font-size: 1.6em; }
-:root .vpf--staff .vpf-l2 { margin-left: 0; }
-:root .vpf--staff .vpf-id { align-content: space-between; }
+:root .vpf.vpf--staff .vpf-logo { white-space: normal; padding-top: 4px; }
+:root .vpf.vpf--staff .vpf-nom { font-size: clamp(26px, 5.4cqi, 38px); }
+:root .vpf.vpf--staff .vpf-l1 > .vpf-nom:only-of-type::first-letter { font-size: 1.6em; }
+:root .vpf.vpf--staff .vpf-l2 { margin-left: 0; }
+:root .vpf.vpf--staff .vpf-id { align-content: space-between; }
