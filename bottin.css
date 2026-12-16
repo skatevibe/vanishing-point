@@ -1,0 +1,92 @@
+/* ==========================================================================
+   vanishing point — bottin d'avatars (bottin.css)
+   --------------------------------------------------------------------------
+   Variante du post de staff : <div class="vpf vpf--staff"> avec une grille de
+   cartes (.vpb-*). Charger avec fiche.css et staff.css. Le HTML est dans
+   modele-bottin-avatars.html.
+   ========================================================================== */
+
+/* Grille : autant de colonnes que la largeur du message le permet */
+:root .vpf.vpf--staff .vpb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 14px;
+}
+
+/* Carte : portrait, puis nom et faceclaim dessous */
+:root .vpf.vpf--staff .vpb-card {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--vpf-line);
+  border-radius: 12px;
+  background: var(--vpf-well);
+}
+:root .vpf.vpf--staff .vpb-img {
+  position: relative;
+  margin-bottom: 8px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid rgba(var(--vpf-grp), .55);
+  border-radius: 8px;
+  background: var(--vpf-bg-deep);
+}
+:root .vpf.vpf--staff .vpb-img img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+}
+/* léger dégradé de groupe dans les coins, comme les icônes */
+:root .vpf.vpf--staff .vpb-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, rgba(var(--vpf-grp), .35), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(var(--vpf-grp), .35), transparent 45%);
+}
+:root .vpf.vpf--staff .vpb-card > b {
+  font-family: var(--vp-serif, "Instrument Serif", serif);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+:root .vpf.vpf--staff .vpb-card > span {
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--vpf-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Pastille d'état sur l'image : libre (couleur du groupe) ou pris (discret) */
+:root .vpf.vpf--staff .vpb-card > em {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 2px 8px;
+  border: 1px solid var(--vpf-accent);
+  border-radius: 999px;
+  background: rgba(11, 19, 19, .78);
+  font-style: normal;
+  font-family: var(--vp-mono, "Geist Mono", monospace);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--vpf-accent);
+}
+:root .vpf.vpf--staff .vpb-card--pris { opacity: .72; }
+:root .vpf.vpf--staff .vpb-card--pris > em { border-color: var(--vpf-line-strong); color: var(--vpf-muted); }
+:root .vpf.vpf--staff .vpb-card--pris .vpb-img img { filter: grayscale(.85); }
