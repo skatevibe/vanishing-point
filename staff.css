@@ -168,3 +168,14 @@
     rgba(var(--vpf-grp), .05);
 }
 :root .vpf.vpf--staff .vpf-intro > span::before { background: rgb(var(--vp-staff-2)); }
+
+
+/* Mode clair : contraste. L'accent du staff (rouille) sert aussi aux petits libellés
+   (« Type d'annonce », « Introduction », mois de la date) posés sur des fonds teintés :
+   on l'assombrit un peu pour rester au-dessus de 4,5:1. Les contours et fonds ne changent pas. */
+:root.ur-light .vpf.vpf--staff {
+  --vpf-accent: color-mix(in srgb, rgb(var(--vpf-grp)) 62%, #2a201e);
+}
+:root.ur-light .ur-post:has(.vpf--staff) .ur-date {
+  --ur-accent: color-mix(in srgb, rgb(var(--vp-staff)) 62%, #2a201e);
+}
