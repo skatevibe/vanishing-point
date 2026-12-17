@@ -79,3 +79,15 @@
 
 /* Profil : « Côté joueuse » sous les stats, sans grand vide */
 :root .ur-profile__main > [data-ur-player] { margin-top: 28px; }
+
+
+/* Menu de recherche : le bouton loupe fait 36px, mais le style générique des boutons
+   lui imposait min-height:40px (il débordait de 4px vers le bas dans le champ de 48px).
+   On le recentre verticalement dans le champ. */
+:root #search_menu .input-wrap button {
+  min-height: 0;
+  height: 36px;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
