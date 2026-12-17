@@ -1,0 +1,17 @@
+/* ==========================================================================
+   vanishing point — GIF en noir et blanc (gifnb.css)
+   --------------------------------------------------------------------------
+   La classe « vp-nb » est posée par gifnb.js quand le champ de profil
+   « Noir et blanc » vaut « Oui ». Le cadre et le voile aux couleurs du groupe
+   gardent leur couleur : seule l'image passe en noir et blanc.
+   ========================================================================== */
+
+:root .ur-profile.vp-nb .ur-profile__gif img,
+:root .ur-post.vp-nb .vpf-ban img,
+:root .ur-post.vp-nb .vpf-aes-gif img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Le champ lui-même n'est pas à afficher */
+:root .ur-box[data-ur-field][hidden],
+:root .ur-field[hidden] { display: none !important; }
