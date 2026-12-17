@@ -1,39 +1,62 @@
 /* ==========================================================================
    vanishing point — panneau de notifications (notifs.css)
    --------------------------------------------------------------------------
-   Cloche « Notifications » de la barre du haut + panneau déroulant, construits
+   Cloche ronde (à côté de la pastille avatar + nom) + panneau déroulant, construits
    par notifs.js. Même esprit que le menu de recherche : surface du thème,
    contour fin, coins arrondis. Clair et sombre suivent les variables --ur-*.
    ========================================================================== */
 
-/* --- La cloche (reprend le style des liens de la barre) --- */
-:root .ur-topbar__nav a.mainmenu.vp-notif {
-  --ur-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6'/%3E%3Cpath d='M9 17v1a3 3 0 0 0 6 0v-1'/%3E%3C/svg%3E");
+/* --- La cloche : bouton rond, jumeau de la pastille avatar + nom --- */
+:root .vp-notif-wrap { position: relative; flex: 0 0 auto; }
+:root a.vp-notif {
   position: relative;
-}
-:root .ur-topbar__nav a.mainmenu.vp-notif.is-open { color: var(--ur-text); background: rgba(var(--ur-accent-rgb), .14); }
-:root .ur-topbar__nav a.mainmenu.vp-notif.has-unread::before { color: var(--ur-accent); }
-
-/* --- Pastille du nombre de non lues --- */
-:root .vp-notif__n {
-  display: inline-grid;
+  display: grid;
   place-items: center;
-  min-width: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ur-line);
+  color: var(--ur-muted);
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+:root a.vp-notif::before {
+  content: "";
+  width: 18px;
   height: 18px;
-  padding: 0 5px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6'/%3E%3Cpath d='M9 17v1a3 3 0 0 0 6 0v-1'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6'/%3E%3Cpath d='M9 17v1a3 3 0 0 0 6 0v-1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root a.vp-notif:hover,
+:root a.vp-notif.is-open { color: var(--ur-text); background: rgba(var(--ur-accent-rgb), .12); border-color: rgba(var(--ur-accent-rgb), .45); }
+:root a.vp-notif.has-unread { color: var(--ur-accent); border-color: rgba(var(--ur-accent-rgb), .45); }
+:root a.vp-notif:focus-visible { outline: 2px solid var(--ur-accent); outline-offset: 2px; }
+
+/* --- Pastille du nombre de non lues (coin haut droit de la cloche) --- */
+:root .vp-notif__n {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--ur-accent);
   color: var(--ur-bg);
-  font: 700 11px/1 var(--ur-font-mono, monospace);
+  font: 700 10px/1 var(--ur-font-mono, monospace);
   letter-spacing: 0;
+  box-shadow: 0 0 0 2px var(--ur-bg);
 }
 :root .vp-notif__n[hidden] { display: none; }
 
 /* --- Le panneau --- */
-:root .ur-topbar__nav .vp-notif__menu {
+:root .vp-notif__menu {
   position: absolute;
-  top: 100%;
-  right: 32px;
+  top: calc(100% + 8px);
+  right: 0;
   z-index: 70;
   width: min(380px, calc(100vw - 24px));
   max-height: min(70vh, 520px);
@@ -49,7 +72,7 @@
   text-transform: none;
   color: var(--ur-text);
 }
-:root .ur-topbar__nav .vp-notif__menu[hidden] { display: none; }
+:root .vp-notif__menu[hidden] { display: none; }
 
 :root .vp-notif__head {
   display: flex;
@@ -119,7 +142,8 @@
 
 /* --- Petits écrans : le panneau prend la largeur de l'écran --- */
 @media (max-width: 760px) {
-  :root .ur-topbar__nav .vp-notif__menu { right: 12px; left: 12px; width: auto; }
+  :root .vp-notif-wrap { position: static; }
+  :root .vp-notif__menu { position: fixed; top: 60px; right: 12px; left: 12px; width: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

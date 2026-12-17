@@ -17,9 +17,9 @@
   var essais = 0;
 
   function trouver() {
-    var nav = document.querySelector(".ur-topbar__nav");
+    var moi = document.getElementById("ur-me");
     var liste = document.getElementById("notif_list");
-    if (nav && liste) return demarrer(nav, liste);
+    if (moi && liste) return demarrer(moi, liste);
     if (++essais < 60) setTimeout(trouver, 150);
   }
 
@@ -30,20 +30,18 @@
     return e;
   }
 
-  function demarrer(nav, liste) {
+  function demarrer(moi, liste) {
     if (document.querySelector(".vp-notif")) return;
 
-    var li = el("li");
-    var bouton = el("a", "mainmenu vp-notif");
+    var li = el("div", "vp-notif-wrap");
+    var bouton = el("a", "vp-notif");
     bouton.href = "#";
     bouton.setAttribute("role", "button");
     bouton.setAttribute("aria-haspopup", "true");
     bouton.setAttribute("aria-expanded", "false");
     bouton.title = "Notifications";
-    var libelle = el("span", "vp-notif__label", "Notifications");
     var pastille = el("span", "vp-notif__n");
     pastille.hidden = true;
-    bouton.appendChild(libelle);
     bouton.appendChild(pastille);
 
     var panneau = el("div", "vp-notif__menu");
@@ -61,11 +59,8 @@
     li.appendChild(bouton);
     li.appendChild(panneau);
 
-    /* juste avant « Déconnexion » s'il existe, sinon à la fin */
-    var sortie = nav.querySelector('a[href*="logout"]');
-    var apres = sortie && sortie.closest("li");
-    if (apres && apres.parentNode === nav) nav.insertBefore(li, apres);
-    else nav.appendChild(li);
+    /* juste avant la pastille « avatar + nom » */
+    moi.parentNode.insertBefore(li, moi);
 
     function nombreNonLus() {
       var n = document.getElementById("notif_unread");
