@@ -129,3 +129,42 @@
   --ur-accent-rgb: var(--vp-staff);
   --ur-accent: rgb(var(--vp-staff));
 }
+
+
+/* ==========================================================================
+   Staff bicolore : accent du thème + vert, avec des dégradés d'une couleur à l'autre
+   --------------------------------------------------------------------------
+   --vp-staff   : couleur 1 (accent du thème, voir plus haut)
+   --vp-staff-2 : couleur 2, le vert du thème (plus profond en mode clair)
+   Pour changer le vert : modifier --vp-staff-2 (R, V, B), ici et dans le bloc « clair ».
+   ========================================================================== */
+:root { --vp-staff-2: 140, 177, 152; }
+:root.ur-light { --vp-staff-2: 86, 128, 100; }
+
+/* Grand conteneur : lueur couleur 1 en haut à gauche, couleur 2 en bas à droite, bordure en dégradé */
+:root .vpf.vpf--staff {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(var(--vpf-grp), .22), transparent 64%) padding-box,
+    radial-gradient(120% 65% at 100% 100%, rgba(var(--vp-staff-2), .34), transparent 68%) padding-box,
+    linear-gradient(180deg, rgba(var(--vpf-grp), .05), rgba(var(--vp-staff-2), .05) 50%, rgba(var(--vp-staff-2), .12)) padding-box,
+    linear-gradient(var(--vpf-bg-deep), var(--vpf-bg-deep)) padding-box,
+    linear-gradient(135deg, rgba(var(--vpf-grp), .65), rgba(var(--vpf-grp), .12) 40%, rgba(var(--vp-staff-2), .9)) border-box;
+}
+
+/* Icônes : dégradé des coins (couleur 1 en haut à gauche, couleur 2 en bas à droite) et cadre discret en vert */
+:root .vpf.vpf--staff .vpf-ban .vpf-tint {
+  background:
+    radial-gradient(circle at 0 0, rgba(var(--vpf-grp), .62), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(var(--vp-staff-2), .62), transparent 42%);
+}
+:root .vpf.vpf--staff .vpf-ban::before { border-color: rgba(var(--vp-staff-2), .75); }
+
+/* Introduction : lueur couleur 1 en haut à gauche, couleur 2 en bas à droite, étoile verte */
+:root .vpf.vpf--staff .vpf-intro {
+  border-color: rgba(var(--vpf-grp), .4);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--vpf-grp), .2), transparent 70%),
+    radial-gradient(120% 160% at 100% 100%, rgba(var(--vp-staff-2), .3), transparent 72%),
+    rgba(var(--vpf-grp), .05);
+}
+:root .vpf.vpf--staff .vpf-intro > span::before { background: rgb(var(--vp-staff-2)); }
