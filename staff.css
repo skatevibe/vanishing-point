@@ -114,11 +114,12 @@
    Couleur par défaut des posts de staff (staff, chronologie, bottin)
    --------------------------------------------------------------------------
    Elle est indépendante de la couleur de groupe de l'auteur : un post de staff
-   garde toujours cette couleur. Pour la changer : modifier --vp-staff (R, V, B).
+   garde toujours cette couleur. Par défaut elle suit l'accent du thème (beige rosé en sombre, brun rouille en clair).
+   Pour une couleur fixe : --vp-staff: R, V, B.
    Pour forcer la couleur d'un groupe sur un post précis : ajouter vpf-g2 à vpf-g5
    à côté de « vpf vpf--staff » (ces classes l'emportent sur ce réglage).
    ========================================================================== */
-:root { --vp-staff: 140, 177, 152; }
+:root { --vp-staff: var(--ur-accent-rgb, 143, 82, 68); }
 :root .vpf.vpf--staff { --vpf-grp: var(--vp-staff); }
 
 
@@ -127,7 +128,4 @@
 :root .ur-post:has(.vpf--staff) .ur-date {
   --ur-accent-rgb: var(--vp-staff);
   --ur-accent: rgb(var(--vp-staff));
-}
-:root.ur-light .ur-post:has(.vpf--staff) .ur-date {
-  --ur-accent: color-mix(in srgb, rgb(var(--vp-staff)) 62%, #000);
 }
