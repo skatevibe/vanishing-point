@@ -91,3 +91,9 @@
   bottom: auto;
   transform: translateY(-50%);
 }
+
+
+/* Groupe « They are watching » (le staff) : il prend la couleur par défaut du staff,
+   c'est-à-dire l'accent du thème (beige rosé en sombre, brun rouille en clair).
+   Passe devant la valeur --grp-2 du CSS du forum (:root:root). */
+:root:root { --grp-2: var(--ur-accent-rgb, 143, 82, 68); }
