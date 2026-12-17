@@ -299,3 +299,21 @@
   :root .ur-members .ur-member *, :root .ur-members .ur-member::before, :root .ur-members .ur-member::after { transition: none !important; }
   :root .ur-members .ur-member:hover .ur-portrait img { transform: none; }
 }
+
+
+/* ==========================================================================
+   Mode clair : le double cadre des cartes n'a plus de fond presque noir
+   (même traitement que les fiches : fond blanc translucide, contour discret
+   plus doux). Le dégradé sombre sous le texte, sur l'avatar, reste inchangé.
+   ========================================================================== */
+:root.ur-light .ur-members .ur-member::before {
+  border-color: rgba(var(--m-grp), .28);
+}
+:root.ur-light .ur-members .ur-member::after {
+  background: rgba(255, 255, 255, .85);
+  border-color: rgba(var(--m-grp), .75);
+}
+:root.ur-light .ur-members .ur-member:hover::after,
+:root.ur-light .ur-members .ur-member:focus-within::after {
+  box-shadow: 0 0 22px -6px rgba(var(--m-grp), .45);
+}
