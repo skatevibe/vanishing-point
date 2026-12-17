@@ -1,0 +1,127 @@
+/* ==========================================================================
+   vanishing point — panneau de notifications (notifs.css)
+   --------------------------------------------------------------------------
+   Cloche « Notifications » de la barre du haut + panneau déroulant, construits
+   par notifs.js. Même esprit que le menu de recherche : surface du thème,
+   contour fin, coins arrondis. Clair et sombre suivent les variables --ur-*.
+   ========================================================================== */
+
+/* --- La cloche (reprend le style des liens de la barre) --- */
+:root .ur-topbar__nav a.mainmenu.vp-notif {
+  --ur-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6'/%3E%3Cpath d='M9 17v1a3 3 0 0 0 6 0v-1'/%3E%3C/svg%3E");
+  position: relative;
+}
+:root .ur-topbar__nav a.mainmenu.vp-notif.is-open { color: var(--ur-text); background: rgba(var(--ur-accent-rgb), .14); }
+:root .ur-topbar__nav a.mainmenu.vp-notif.has-unread::before { color: var(--ur-accent); }
+
+/* --- Pastille du nombre de non lues --- */
+:root .vp-notif__n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ur-accent);
+  color: var(--ur-bg);
+  font: 700 11px/1 var(--ur-font-mono, monospace);
+  letter-spacing: 0;
+}
+:root .vp-notif__n[hidden] { display: none; }
+
+/* --- Le panneau --- */
+:root .ur-topbar__nav .vp-notif__menu {
+  position: absolute;
+  top: 100%;
+  right: 32px;
+  z-index: 70;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(70vh, 520px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ur-surface);
+  border: 1px solid var(--ur-line);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45);
+  font-size: var(--ur-fs-m, 14px);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ur-text);
+}
+:root .ur-topbar__nav .vp-notif__menu[hidden] { display: none; }
+
+:root .vp-notif__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--ur-line);
+}
+:root .vp-notif__title {
+  font: 700 var(--ur-fs-xs, 12px)/1 var(--ur-font-mono, monospace);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ur-muted);
+}
+:root .vp-notif__count { font-size: var(--ur-fs-xs, 12px); color: var(--ur-accent); }
+
+:root .vp-notif__list { list-style: none; margin: 0; padding: 6px 0; overflow-y: auto; overscroll-behavior: contain; }
+:root .vp-notif__empty { padding: 20px 16px; color: var(--ur-muted); text-align: center; }
+
+:root .vp-notif__item {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 10px 40px 10px 16px;
+  border-left: 3px solid transparent;
+}
+:root .vp-notif__item + .vp-notif__item { border-top: 1px solid var(--ur-line); }
+:root .vp-notif__item.is-unread {
+  border-left-color: var(--ur-accent);
+  background: rgba(var(--ur-accent-rgb), .08);
+}
+:root .vp-notif__text { line-height: 1.45; overflow-wrap: anywhere; }
+:root .vp-notif__text a { color: var(--ur-text); text-decoration: underline; text-decoration-color: rgba(var(--ur-accent-rgb), .5); text-underline-offset: 2px; }
+:root .vp-notif__text a:hover { text-decoration-color: currentColor; }
+:root .vp-notif__text hr { display: none; }
+:root .vp-notif__time { font-size: var(--ur-fs-xs, 12px); color: var(--ur-muted); }
+
+/* --- Petite croix pour retirer une notification --- */
+:root .vp-notif__x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ur-muted);
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .2s, background .2s, color .2s;
+}
+:root .vp-notif__x::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root .vp-notif__item:hover .vp-notif__x,
+:root .vp-notif__x:focus-visible { opacity: 1; background: rgba(var(--ur-accent-rgb), .12); color: var(--ur-text); }
+
+/* --- Petits écrans : le panneau prend la largeur de l'écran --- */
+@media (max-width: 760px) {
+  :root .ur-topbar__nav .vp-notif__menu { right: 12px; left: 12px; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .vp-notif__x { transition: none; }
+}
