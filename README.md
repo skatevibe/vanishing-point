@@ -66,7 +66,7 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/typo.css");
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/fiche.css");
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/ajustements.css");
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.40.0/aesthetic.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.41.0/aesthetic.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.

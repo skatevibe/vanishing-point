@@ -1,6 +1,6 @@
 /* ==========================================================================
    vanishing point : codes aesthetic
-   Chaque code est une balise au nom parlant : <gras>texte</gras>.
+   Chaque code est une balise au nom parlant : <gras>texte</gras>, <ita>texte</ita>.
    Couleurs : ajouter -rose, -bleu, -rouge ou -gris (<gras-rouge>).
    Les teintes viennent de la palette du thème et suivent le mode clair.
    Liste et mode d'emploi : sujet « Aesthetic ».
@@ -29,96 +29,96 @@
 :root gras-gris { color: var(--a-gris); }
 
 /* Italique : Instrument Serif */
-:root italique,
-:root italique-rose,
-:root italique-bleu,
-:root italique-rouge,
-:root italique-gris,
+:root ita,
+:root ita-rose,
+:root ita-bleu,
+:root ita-rouge,
+:root ita-gris,
 :root vx {
   font-family: var(--vp-serif);
   font-style: italic;
   font-size: 1.15em;
   line-height: 1.3;
 }
-:root italique-rose { color: var(--a-rose); }
-:root italique-bleu { color: var(--a-bleu); }
-:root italique-rouge { color: var(--a-rouge); }
-:root italique-gris { color: var(--a-gris); }
+:root ita-rose { color: var(--a-rose); }
+:root ita-bleu { color: var(--a-bleu); }
+:root ita-rouge { color: var(--a-rouge); }
+:root ita-gris { color: var(--a-gris); }
 
 /* Capitales : Geist Mono espacé */
-:root capitales,
-:root capitales-rose,
-:root capitales-bleu,
-:root capitales-rouge,
-:root capitales-gris,
+:root maj,
+:root maj-rose,
+:root maj-bleu,
+:root maj-rouge,
+:root maj-gris,
 :root et {
   font-family: var(--vp-mono);
   font-size: var(--vp-meta-size);
   letter-spacing: var(--vp-track-caps);
   text-transform: uppercase;
 }
-:root capitales-rose { color: var(--a-rose); }
-:root capitales-bleu { color: var(--a-bleu); }
-:root capitales-rouge { color: var(--a-rouge); }
-:root capitales-gris { color: var(--a-gris); }
+:root maj-rose { color: var(--a-rose); }
+:root maj-bleu { color: var(--a-bleu); }
+:root maj-rouge { color: var(--a-rouge); }
+:root maj-gris { color: var(--a-gris); }
 
 /* Souligné */
-:root souligne,
-:root souligne-rose,
-:root souligne-bleu,
-:root souligne-rouge,
-:root souligne-gris,
+:root sou,
+:root sou-rose,
+:root sou-bleu,
+:root sou-rouge,
+:root sou-gris,
 :root so {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: .28em;
 }
-:root souligne-rose { text-decoration-color: var(--a-rose); }
-:root souligne-bleu { text-decoration-color: var(--a-bleu); }
-:root souligne-rouge { text-decoration-color: var(--a-rouge); }
-:root souligne-gris { text-decoration-color: var(--a-gris); }
+:root sou-rose { text-decoration-color: var(--a-rose); }
+:root sou-bleu { text-decoration-color: var(--a-bleu); }
+:root sou-rouge { text-decoration-color: var(--a-rouge); }
+:root sou-gris { text-decoration-color: var(--a-gris); }
 
 /* Ondulé : souligné en vague */
-:root ondule,
-:root ondule-rose,
-:root ondule-bleu,
-:root ondule-rouge,
-:root ondule-gris,
+:root vague,
+:root vague-rose,
+:root vague-bleu,
+:root vague-rouge,
+:root vague-gris,
 :root on {
   text-decoration: underline wavy;
   text-decoration-thickness: 1px;
   text-underline-offset: .3em;
 }
-:root ondule-rose { text-decoration-color: var(--a-rose); }
-:root ondule-bleu { text-decoration-color: var(--a-bleu); }
-:root ondule-rouge { text-decoration-color: var(--a-rouge); }
-:root ondule-gris { text-decoration-color: var(--a-gris); }
+:root vague-rose { text-decoration-color: var(--a-rose); }
+:root vague-bleu { text-decoration-color: var(--a-bleu); }
+:root vague-rouge { text-decoration-color: var(--a-rouge); }
+:root vague-gris { text-decoration-color: var(--a-gris); }
 
 /* Barré */
-:root barre,
-:root barre-rose,
-:root barre-bleu,
-:root barre-rouge,
-:root barre-gris,
+:root bar,
+:root bar-rose,
+:root bar-bleu,
+:root bar-rouge,
+:root bar-gris,
 :root ba {
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
-:root barre-rose { text-decoration-color: var(--a-rose); }
-:root barre-bleu { text-decoration-color: var(--a-bleu); }
-:root barre-rouge { text-decoration-color: var(--a-rouge); }
-:root barre-gris { text-decoration-color: var(--a-gris); }
-:root barre-rose { color: var(--a-rose); }
-:root barre-bleu { color: var(--a-bleu); }
-:root barre-rouge { color: var(--a-rouge); }
-:root barre-gris { color: var(--a-gris); }
+:root bar-rose { text-decoration-color: var(--a-rose); }
+:root bar-bleu { text-decoration-color: var(--a-bleu); }
+:root bar-rouge { text-decoration-color: var(--a-rouge); }
+:root bar-gris { text-decoration-color: var(--a-gris); }
+:root bar-rose { color: var(--a-rose); }
+:root bar-bleu { color: var(--a-bleu); }
+:root bar-rouge { color: var(--a-rouge); }
+:root bar-gris { color: var(--a-gris); }
 
 /* Pastille : fond plein, texte sombre */
-:root pastille,
-:root pastille-rose,
-:root pastille-bleu,
-:root pastille-rouge,
-:root pastille-gris,
+:root fond,
+:root fond-rose,
+:root fond-bleu,
+:root fond-rouge,
+:root fond-gris,
 :root pa,
 :root pb {
   display: inline-block;
@@ -132,10 +132,10 @@
   padding: 0 .55em;
   border-radius: 2px;
 }
-:root pastille-rose { background: var(--a-rose); }
-:root pastille-bleu { background: var(--a-bleu); }
-:root pastille-rouge { background: var(--a-rouge); }
-:root pastille-gris { background: var(--a-gris); }
+:root fond-rose { background: var(--a-rose); }
+:root fond-bleu { background: var(--a-bleu); }
+:root fond-rouge { background: var(--a-rouge); }
+:root fond-gris { background: var(--a-gris); }
 :root pa { background: var(--a-rose); }
 :root pb { background: var(--a-bleu); }
 
@@ -145,10 +145,10 @@
 :root bleu, :root se { color: var(--a-bleu); }
 :root rouge { color: var(--a-rouge); }
 :root gris, :root mu { color: var(--a-gris); }
-:root groupe2, :root g2 { color: rgb(var(--grp-2, 96,120,196)); }
-:root groupe3, :root g3 { color: rgb(var(--grp-3, 224,122,110)); }
-:root groupe4, :root g4 { color: rgb(var(--grp-4, 68,162,160)); }
-:root groupe5, :root g5 { color: rgb(var(--grp-5, 124,142,72)); }
+:root g2 { color: rgb(var(--grp-2, 96,120,196)); }
+:root g3 { color: rgb(var(--grp-3, 224,122,110)); }
+:root g4 { color: rgb(var(--grp-4, 68,162,160)); }
+:root g5 { color: rgb(var(--grp-5, 124,142,72)); }
 
 /* ---- AUTRES STYLES ---------------------------------------------------- */
 
@@ -168,7 +168,7 @@
 }
 
 /* Lettrine : première lettre du paragraphe */
-:root lettrine, :root ll {
+:root let, :root ll {
   float: left;
   font-family: var(--vp-serif);
   font-size: 3.4em;
@@ -188,7 +188,7 @@
 }
 
 /* Dégradé : du rose au rouge */
-:root degrade, :root ro {
+:root deg, :root ro {
   background: linear-gradient(90deg, var(--a-rose), var(--a-rouge));
   -webkit-background-clip: text;
   background-clip: text;
@@ -197,14 +197,14 @@
 }
 
 /* Lueur : halo de lanterne autour du texte */
-:root lueur, :root lu {
+:root halo, :root lu {
   color: var(--ur-photo-accent, #e9d6cf);
   text-shadow: 0 0 .5em rgba(var(--ur-accent-rgb, 206,182,174), .7),
                0 0 1.4em rgba(var(--ur-accent-rgb, 206,182,174), .35);
 }
 
 /* Censure : bande sombre, lisible au survol ou au toucher */
-:root censure, :root ce {
+:root cache, :root ce {
   background: var(--ur-raised, #4c3a3a);
   color: transparent;
   border-radius: 2px;
@@ -212,7 +212,7 @@
   cursor: help;
   transition: background .2s ease, color .2s ease;
 }
-:root censure:hover, :root censure:focus, :root censure:active,
+:root cache:hover, :root cache:focus, :root cache:active,
 :root ce:hover, :root ce:focus, :root ce:active {
   background: transparent;
   color: inherit;
@@ -221,7 +221,7 @@
 /* ---- BLOCS ------------------------------------------------------------ */
 
 /* Citation : grand guillemet, texte serif */
-:root citation, :root ci {
+:root cit, :root ci {
   display: block;
   margin: 1.2em 0;
   font-family: var(--vp-serif);
@@ -229,7 +229,7 @@
   font-size: var(--vp-h4-size);
   line-height: 1.3;
 }
-:root citation::before, :root ci::before {
+:root cit::before, :root ci::before {
   content: '\201C';
   display: block;
   font-size: 3em;
@@ -257,7 +257,7 @@
 :root scene b, :root sc b { color: var(--a-rose); font-weight: 400; }
 
 /* SMS : bulle reçue et bulle envoyée */
-:root sms-recu, :root sms-envoye, :root sms, :root sms2 {
+:root sms, :root sms2 {
   display: block;
   width: fit-content;
   max-width: 80%;
@@ -267,7 +267,7 @@
   border: 1px solid var(--ur-line, rgba(206,182,174,.18));
   border-radius: 14px 14px 14px 3px;
 }
-:root sms-envoye, :root sms2 {
+:root sms2 {
   margin-left: auto;
   background: rgba(var(--ur-accent-rgb, 206,182,174), .14);
   border-radius: 14px 14px 3px 14px;
