@@ -1,7 +1,8 @@
 /* ==========================================================================
    vanishing point : codes aesthetic
-   Chaque code est une balise au nom parlant : <gras>texte</gras>, <ita>texte</ita>.
-   Couleurs : ajouter -rose, -bleu, -rouge ou -gris (<gras-rouge>).
+   Chaque code est une balise courte : <b1>texte</b1>.
+   Une lettre pour le style (b gras, i italique, m majuscules, s souligné,
+   v vague, st barré, f fond, c couleur) et un numéro pour la teinte.
    Les teintes viennent de la palette du thème et suivent le mode clair.
    Liste et mode d'emploi : sujet « Aesthetic ».
    ========================================================================== */
@@ -15,110 +16,118 @@
   --a-gris: var(--ur-muted, #b6b2af);
 }
 
-/* ---- FAMILLES EN COULEURS --------------------------------------------- */
+/* ---- FAMILLES NUMÉROTÉES ----------------------------------------------
+   1 rose, 2 bleu, 3 rouge, 4 gris, 5 couleur du texte. */
 
-/* Gras */
-:root gras,
-:root gras-rose,
-:root gras-bleu,
-:root gras-rouge,
-:root gras-gris { font-weight: 700; }
-:root gras-rose { color: var(--a-rose); }
-:root gras-bleu { color: var(--a-bleu); }
-:root gras-rouge { color: var(--a-rouge); }
-:root gras-gris { color: var(--a-gris); }
+/* b : gras */
+:root b1,
+:root b2,
+:root b3,
+:root b4,
+:root b5 { font-weight: 700; }
+:root b1 { color: var(--a-rose); }
+:root b2 { color: var(--a-bleu); }
+:root b3 { color: var(--a-rouge); }
+:root b4 { color: var(--a-gris); }
+:root b5 { color: var(--ur-text, #ece6e2); }
 
-/* Italique : Instrument Serif */
-:root ita,
-:root ita-rose,
-:root ita-bleu,
-:root ita-rouge,
-:root ita-gris,
+/* i : italique, Instrument Serif */
+:root i1,
+:root i2,
+:root i3,
+:root i4,
+:root i5,
 :root vx {
   font-family: var(--vp-serif);
   font-style: italic;
   font-size: 1.15em;
   line-height: 1.3;
 }
-:root ita-rose { color: var(--a-rose); }
-:root ita-bleu { color: var(--a-bleu); }
-:root ita-rouge { color: var(--a-rouge); }
-:root ita-gris { color: var(--a-gris); }
+:root i1 { color: var(--a-rose); }
+:root i2 { color: var(--a-bleu); }
+:root i3 { color: var(--a-rouge); }
+:root i4 { color: var(--a-gris); }
+:root i5 { color: var(--ur-text, #ece6e2); }
 
-/* Capitales : Geist Mono espacé */
-:root maj,
-:root maj-rose,
-:root maj-bleu,
-:root maj-rouge,
-:root maj-gris,
+/* m : majuscules, Geist Mono espacé */
+:root m1,
+:root m2,
+:root m3,
+:root m4,
+:root m5,
 :root et {
   font-family: var(--vp-mono);
   font-size: var(--vp-meta-size);
   letter-spacing: var(--vp-track-caps);
   text-transform: uppercase;
 }
-:root maj-rose { color: var(--a-rose); }
-:root maj-bleu { color: var(--a-bleu); }
-:root maj-rouge { color: var(--a-rouge); }
-:root maj-gris { color: var(--a-gris); }
+:root m1 { color: var(--a-rose); }
+:root m2 { color: var(--a-bleu); }
+:root m3 { color: var(--a-rouge); }
+:root m4 { color: var(--a-gris); }
+:root m5 { color: var(--ur-text, #ece6e2); }
 
-/* Souligné */
-:root sou,
-:root sou-rose,
-:root sou-bleu,
-:root sou-rouge,
-:root sou-gris,
+/* s : souligné */
+:root s1,
+:root s2,
+:root s3,
+:root s4,
+:root s5,
 :root so {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: .28em;
 }
-:root sou-rose { text-decoration-color: var(--a-rose); }
-:root sou-bleu { text-decoration-color: var(--a-bleu); }
-:root sou-rouge { text-decoration-color: var(--a-rouge); }
-:root sou-gris { text-decoration-color: var(--a-gris); }
+:root s1 { text-decoration-color: var(--a-rose); }
+:root s2 { text-decoration-color: var(--a-bleu); }
+:root s3 { text-decoration-color: var(--a-rouge); }
+:root s4 { text-decoration-color: var(--a-gris); }
+:root s5 { text-decoration-color: var(--ur-text, #ece6e2); }
 
-/* Ondulé : souligné en vague */
-:root vague,
-:root vague-rose,
-:root vague-bleu,
-:root vague-rouge,
-:root vague-gris,
+/* v : souligné en vague */
+:root v1,
+:root v2,
+:root v3,
+:root v4,
+:root v5,
 :root on {
   text-decoration: underline wavy;
   text-decoration-thickness: 1px;
   text-underline-offset: .3em;
 }
-:root vague-rose { text-decoration-color: var(--a-rose); }
-:root vague-bleu { text-decoration-color: var(--a-bleu); }
-:root vague-rouge { text-decoration-color: var(--a-rouge); }
-:root vague-gris { text-decoration-color: var(--a-gris); }
+:root v1 { text-decoration-color: var(--a-rose); }
+:root v2 { text-decoration-color: var(--a-bleu); }
+:root v3 { text-decoration-color: var(--a-rouge); }
+:root v4 { text-decoration-color: var(--a-gris); }
+:root v5 { text-decoration-color: var(--ur-text, #ece6e2); }
 
-/* Barré */
-:root bar,
-:root bar-rose,
-:root bar-bleu,
-:root bar-rouge,
-:root bar-gris,
+/* st : barré */
+:root st1,
+:root st2,
+:root st3,
+:root st4,
+:root st5,
 :root ba {
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
-:root bar-rose { text-decoration-color: var(--a-rose); }
-:root bar-bleu { text-decoration-color: var(--a-bleu); }
-:root bar-rouge { text-decoration-color: var(--a-rouge); }
-:root bar-gris { text-decoration-color: var(--a-gris); }
-:root bar-rose { color: var(--a-rose); }
-:root bar-bleu { color: var(--a-bleu); }
-:root bar-rouge { color: var(--a-rouge); }
-:root bar-gris { color: var(--a-gris); }
+:root st1 { text-decoration-color: var(--a-rose); }
+:root st2 { text-decoration-color: var(--a-bleu); }
+:root st3 { text-decoration-color: var(--a-rouge); }
+:root st4 { text-decoration-color: var(--a-gris); }
+:root st5 { text-decoration-color: var(--ur-text, #ece6e2); }
+:root st1 { color: var(--a-rose); }
+:root st2 { color: var(--a-bleu); }
+:root st3 { color: var(--a-rouge); }
+:root st4 { color: var(--a-gris); }
+:root st5 { color: var(--ur-text, #ece6e2); }
 
-/* Pastille : fond plein, texte sombre */
-:root fond,
-:root fond-rose,
-:root fond-bleu,
-:root fond-rouge,
-:root fond-gris,
+/* f : fond plein, texte sombre */
+:root f1,
+:root f2,
+:root f3,
+:root f4,
+:root f5,
 :root pa,
 :root pb {
   display: inline-block;
@@ -128,23 +137,23 @@
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ur-bg, #0b1313);
-  background: var(--ur-text, #ece6e2);
   padding: 0 .55em;
   border-radius: 2px;
 }
-:root fond-rose { background: var(--a-rose); }
-:root fond-bleu { background: var(--a-bleu); }
-:root fond-rouge { background: var(--a-rouge); }
-:root fond-gris { background: var(--a-gris); }
+:root f1 { background: var(--a-rose); }
+:root f2 { background: var(--a-bleu); }
+:root f3 { background: var(--a-rouge); }
+:root f4 { background: var(--a-gris); }
+:root f5 { background: var(--ur-text, #ece6e2); }
 :root pa { background: var(--a-rose); }
 :root pb { background: var(--a-bleu); }
 
 /* ---- COULEUR SEULE ---------------------------------------------------- */
 
-:root rose, :root ac { color: var(--a-rose); }
-:root bleu, :root se { color: var(--a-bleu); }
-:root rouge { color: var(--a-rouge); }
-:root gris, :root mu { color: var(--a-gris); }
+:root c1, :root ac { color: var(--a-rose); }
+:root c2, :root se { color: var(--a-bleu); }
+:root c3 { color: var(--a-rouge); }
+:root c4, :root mu { color: var(--a-gris); }
 :root g2 { color: rgb(var(--grp-2, 96,120,196)); }
 :root g3 { color: rgb(var(--grp-3, 224,122,110)); }
 :root g4 { color: rgb(var(--grp-4, 68,162,160)); }

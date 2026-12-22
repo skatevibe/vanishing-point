@@ -66,7 +66,7 @@ En première ligne du CSS principal (Affichage > Images et Couleurs > CSS princi
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/typo.css");
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/fiche.css");
 @import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.14.0/ajustements.css");
-@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.41.0/aesthetic.css");
+@import url("https://cdn.jsdelivr.net/gh/skatevibe/vanishing-point@v1.42.0/aesthetic.css");
 ```
 
 `@import` doit rester avant toute autre règle. Comme il passe avant les règles du thème, tous les sélecteurs de `typo.css` sont préfixés par `:root` pour gagner en spécificité : à conserver pour toute nouvelle règle. GitHub brut (`raw.githubusercontent.com`) ne convient pas : le fichier y est servi en texte brut et le navigateur le refuse comme feuille de style.
@@ -97,7 +97,7 @@ Pour un nouveau groupe N : ajouter `--grp-N` dans le CSS du forum, puis recopier
 
 ## Codes aesthetic (aesthetic.css)
 
-`aesthetic.css` donne aux membres des balises aux noms parlants pour mettre en forme leurs messages, sans `class` : `<gras>texte</gras>`. Gras, italique, capitales, souligné, ondulé, barré et pastille existent en couleurs (`-rose`, `-bleu`, `-rouge`, `-gris`), tirées de la palette du thème. Les anciens noms courts (`<vx>`, `<et>`…) restent reconnus. La liste est dans le sujet « Aesthetic » du forum. Elles demandent le réglage « HTML non protégé ».
+`aesthetic.css` donne aux membres des balises courtes pour mettre en forme leurs messages, sans `class` : `<b1>texte</b1>`. Une lettre pour le style (`b` gras, `i` italique, `m` majuscules, `s` souligné, `v` vague, `st` barré, `f` fond, `c` couleur) et un numéro pour la teinte (1 rose, 2 bleu, 3 rouge, 4 gris, 5 texte). La liste est dans le sujet « Aesthetic » du forum. Elles demandent le réglage « HTML non protégé ».
 
 ## Publier une nouvelle version
 
